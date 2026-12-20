@@ -8,10 +8,9 @@
 
     /* EasyMDE / CodeMirror Customization for Clean Write Mode */
     .EasyMDEContainer .CodeMirror {
-        background-color: #ffffff !important;
-        color: #1f2937 !important;
-        /* Dark text */
-        border: 1px solid #cbd5e1 !important;
+        background-color: var(--color-bg-card) !important;
+        color: var(--color-text-primary) !important;
+        border: 1px solid var(--color-border) !important;
         border-radius: 8px !important;
         font-family: 'Space Mono', monospace;
         line-height: 1.6;
@@ -22,22 +21,21 @@
     }
 
     .EasyMDEContainer .editor-toolbar {
-        background-color: #f8fafc !important;
-        /* Very light gray for toolbar */
-        border: 1px solid #cbd5e1 !important;
+        background-color: var(--color-bg-secondary) !important;
+        border: 1px solid var(--color-border) !important;
         border-bottom: none !important;
         border-top-left-radius: 8px;
         border-top-right-radius: 8px;
-        color: #475569 !important;
+        color: var(--color-text-secondary) !important;
     }
 
     .EasyMDEContainer .editor-toolbar i:not(.separator) {
-        color: #475569 !important;
+        color: var(--color-text-secondary) !important;
         transition: color 0.2s;
     }
 
     .EasyMDEContainer .editor-toolbar i.separator {
-        border-right: 1px solid #cbd5e1 !important;
+        border-right: 1px solid var(--color-border) !important;
         border-left: none !important;
         color: transparent !important;
         margin: 0 8px !important;
@@ -55,7 +53,7 @@
 
     .EasyMDEContainer .editor-statusbar {
         padding: 8px 10px;
-        color: #64748b !important;
+        color: var(--color-text-secondary) !important;
     }
 
     /* Clean Input Styles (Used for Profile, Tweets, Modals) */
@@ -63,11 +61,10 @@
     .modal-form-input {
         width: 100%;
         padding: 12px 16px;
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1;
+        background: var(--color-bg-card) !important;
+        border: 1px solid var(--color-border);
         border-radius: 8px;
-        color: #1e293b;
-        /* Dark text */
+        color: var(--color-text-primary);
         font-family: var(--font-body);
         font-size: 15px;
         transition: all 0.2s;
@@ -83,6 +80,7 @@
     /* Tabs - Clean No Background */
     .tabs {
         display: flex;
+        flex-wrap: wrap;
         gap: 0.5rem;
         margin-bottom: 2rem;
         padding: 0;
@@ -116,7 +114,7 @@
 
     .tab-btn.active {
         background: var(--color-accent);
-        color: #fff;
+        color: var(--color-on-accent);
         box-shadow: 0 4px 12px var(--color-accent-glow);
     }
 
@@ -154,13 +152,13 @@
 
     .btn-pill:hover {
         background: rgba(255, 255, 255, 0.2);
-        color: #fff;
+        color: var(--color-on-accent);
         transform: translateY(-2px);
     }
 
     .btn-pill.primary {
         background: var(--color-accent);
-        color: #ffffff;
+        color: var(--color-on-accent);
         box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
     }
 
@@ -172,9 +170,9 @@
     /* Modal - Solid White Window & Centered */
     /* Modal - Solid White Window & Centered */
     dialog {
-        background: #ffffff !important;
+        background: var(--color-bg-card) !important;
         /* Pure White Solid */
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--color-border);
         border-radius: 16px;
         padding: 5rem 8rem;
         /* Large Padding */
@@ -182,7 +180,7 @@
         /* Max width constraint */
         width: 85%;
         /* Natural side margins */
-        color: #1e293b;
+        color: var(--color-text-primary);
 
         /* Centering Magic */
         position: fixed;
@@ -212,7 +210,7 @@
         font-family: 'Archivo', sans-serif;
         font-weight: 700;
         font-size: 2rem;
-        color: #0f172a;
+        color: var(--color-text-primary);
         margin: 0;
     }
 
@@ -224,7 +222,7 @@
         width: 48px;
         height: 48px;
         font-size: 24px;
-        color: #64748b;
+        color: var(--color-text-secondary);
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -253,14 +251,14 @@
         margin-bottom: 0.8rem;
         font-size: 14px;
         font-weight: 600;
-        color: #475569;
+        color: var(--color-text-secondary);
         text-transform: uppercase;
         letter-spacing: 0.05em;
     }
 
     .btn-pill.danger {
-        background: #ef4444;
-        color: #ffffff;
+        background: #b23f43;
+        color: #fff;
         box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
     }
 
@@ -319,8 +317,8 @@
         left: 0;
         right: 0;
         margin-top: 0.2rem;
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border);
         border-radius: 8px;
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
         max-height: 200px;
@@ -335,7 +333,7 @@
 
     .autocomplete-item {
         padding: 0.5rem 1rem;
-        color: #1e293b;
+        color: var(--color-text-primary);
         font-size: 14px;
         cursor: pointer;
         transition: background 0.2s;
@@ -358,7 +356,14 @@
 <section class="hero section-header" style="padding-bottom: 2rem;">
     <div class="container">
         <h1>Content Manager</h1>
-        <p class="lead">Create, Edit, Publish.</p>
+        <p class="lead">Save a draft, open a preview, then prepare the files for GitHub.</p>
+        <div class="editor-actions" aria-label="Preview and publishing">
+            <a class="btn-pill" href="/preview/index.html" target="_blank" rel="noopener">Preview homepage</a>
+            <a class="btn-pill" href="/preview/blogs.html" target="_blank" rel="noopener">Preview blog</a>
+            <a class="btn-pill" href="/preview/work.html" target="_blank" rel="noopener">Preview projects</a>
+            <button type="button" class="btn-pill primary" onclick="prepareSite(this)">Prepare GitHub changes</button>
+        </div>
+        <p id="editor-status" role="status"></p>
     </div>
 </section>
 
@@ -368,15 +373,15 @@
     <!-- Tabs -->
     <div class="tabs"
         style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; justify-content: center;">
-        <button class="tab-btn active" onclick="showTab('profile')">Profile</button>
-        <button class="tab-btn" onclick="showTab('blogs')">Blogs</button>
-        <button class="tab-btn" onclick="showTab('projects')">Projects</button>
-        <button class="tab-btn" onclick="showTab('tweets')">Tweets</button>
+        <button class="tab-btn active" data-editor-tab="profile" onclick="showTab('profile')">Profile</button>
+        <button class="tab-btn" data-editor-tab="blogs" onclick="showTab('blogs')">Blogs</button>
+        <button class="tab-btn" data-editor-tab="projects" onclick="showTab('projects')">Projects</button>
+        <button class="tab-btn" data-editor-tab="tweets" onclick="showTab('tweets')">Tweets</button>
     </div>
 
     <!-- PROFILE (Simple Form, no modal needed) -->
     <div id="tab-profile" class="tab-content">
-        <form id="profile-form" class="card">
+        <form id="profile-form" class="card" onsubmit="event.preventDefault(); saveProfile();">
             <h3>Edit Profile</h3>
             <div class="grid-2">
                 <div class="form-group">
@@ -414,8 +419,7 @@
                 </div>
             </div>
             <button type="button" onclick="saveProfile()" class="btn-pill primary"
-                style="padding: 0.8rem 2rem; width: 100%; justify-content: center; font-size: 16px;">Save
-                Profile</button>
+                style="padding: 0.8rem 2rem; width: 100%; justify-content: center; font-size: 16px;">Save profile draft</button>
         </form>
     </div>
 
@@ -429,6 +433,7 @@
                 style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem;">
                 <div>
                     <strong style="font-size: 1.1em; display: block; margin-bottom: 4px;">{{ blog.title }}</strong>
+                    <span class="editor-state">{{ "Draft only" if blog.status == "draft" else "Ready to publish" }}</span>
                     <div style="font-size: 13px; color: var(--color-text-secondary); display: flex; gap: 10px;">
                         <span>📅 {{ blog.date }}</span>
                         <span>🏷️ {{ blog.category }}</span>
@@ -453,6 +458,7 @@
                 style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem;">
                 <div>
                     <strong style="font-size: 1.1em; display: block; margin-bottom: 4px;">{{ proj.title }}</strong>
+                    <span class="editor-state">{{ "Draft only" if proj.status == "draft" else "Ready to publish" }}</span>
                     <div style="font-size: 13px; color: var(--color-text-secondary);">🏷️ {{ proj.category }}</div>
                 </div>
                 <div style="display: flex; gap: 0.5rem;">
@@ -469,8 +475,12 @@
         <div class="card" style="margin-bottom: 2rem;">
             <h3>Post Tweet</h3>
             <div class="form-group">
-                <textarea id="new-tweet-content" placeholder="What's happening?" class="form-input" rows="5"
+                <textarea id="new-tweet-content" placeholder="Write a tweet or share a public X post" class="form-input" rows="5"
                     style="resize: vertical; font-size: 16px; line-height: 1.6; padding: 16px; font-family: 'Space Mono', monospace;"></textarea>
+                <label for="new-note-x-url">Public X post URL (optional)</label>
+                <input type="url" id="new-note-x-url" class="form-input" placeholder="https://x.com/account/status/…">
+                <label><input type="checkbox" id="new-note-x-url-publish"> Include when publishing</label>
+
                 <button type="button" class="emoji-picker-btn" onclick="insertEmojiAttr(this)"
                     data-target="new-tweet-content">😊</button>
             </div>
@@ -480,7 +490,7 @@
                         autocomplete="off">
                     <div id="new-tweet-category-dropdown" class="autocomplete-dropdown"></div>
                 </div>
-                <button onclick="quickPostTweet()" class="btn-pill primary">Post Tweet</button>
+                <button onclick="quickPostTweet()" class="btn-pill primary">Save tweet draft</button>
             </div>
         </div>
         <div id="tweets-list">
@@ -488,7 +498,8 @@
             <div class="card tweet-item" style="margin-bottom: 1rem;">
                 <div class="flex-between" style="align-items: flex-start;">
                     <div>
-                        <div style="font-weight: 500; font-size: 1.05rem; margin-bottom: 6px;">{{ tweet.content }}</div>
+                        <div style="font-weight: 500; font-size: 1.05rem; margin-bottom: 6px;">{{ tweet.content or tweet.x_post_url }}</div>
+                        <span class="editor-state">{{ "Draft only" if tweet.status == "draft" else "Ready to publish" }}</span>
                         <div style="font-size: 12px; color: var(--color-text-secondary);">{{ tweet.date }} | {{
                             tweet.category }}</div>
                     </div>
@@ -547,17 +558,14 @@
                 <textarea id="blog-content"></textarea>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <span id="blog-draft-status" style="font-size: 13px; color: #64748b;"></span>
-                <div style="display: flex; gap: 0.5rem;">
-                    <button type="button" class="btn-pill" onclick="loadDraft('blog')">Load Draft</button>
-                    <button type="button" class="btn-pill" onclick="saveDraft('blog')">Save Draft</button>
-                    <button type="button" class="btn-pill danger" onclick="clearDraft('blog')">Clear Draft</button>
-                </div>
+            <div class="modal-form-group">
+                <label><input id="blog-publish" type="checkbox"> Include when publishing</label>
             </div>
-
-            <button class="btn-pill primary" style="width: 100%; justify-content: center; padding: 1rem;">Save
-                Blog</button>
+            <div class="editor-actions">
+                <button type="button" class="btn-pill" onclick="loadDraft('blog')">Recover old browser draft</button>
+                <button class="btn-pill primary" type="submit">Save post draft</button>
+            </div>
+            <p id="blog-draft-status" role="status"></p>
         </form>
     </div>
 </dialog>
@@ -572,8 +580,8 @@
 
         <div class="text-center" style="margin-bottom: 2rem;">
             <div id="proj-cover-preview"
-                style="width: 100%; height: 200px; background: #e2e8f0; border-radius: 12px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px dashed #cbd5e1;">
-                <span style="color: #64748b;">No Cover Image</span>
+                style="width: 100%; height: 200px; background: #e2e8f0; border-radius: 12px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px dashed var(--color-border);">
+                <span style="color: var(--color-text-secondary);">No Cover Image</span>
             </div>
             <button class="btn-pill" onclick="document.getElementById('proj-cover-input').click()">Upload Cover Image
                 (Optional)</button>
@@ -600,7 +608,7 @@
                 </div>
                 <div class="modal-form-group" style="margin-bottom: 0;">
                     <label class="modal-form-label">Link</label>
-                    <input type="text" id="proj-link" class="modal-form-input" placeholder="https://...">
+                    <input type="text" id="proj-link" class="modal-form-input" placeholder="https://github.com/owner/repository">
                 </div>
             </div>
 
@@ -614,17 +622,14 @@
                 <textarea id="proj-details"></textarea>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <span id="proj-draft-status" style="font-size: 13px; color: #64748b;"></span>
-                <div style="display: flex; gap: 0.5rem;">
-                    <button type="button" class="btn-pill" onclick="loadDraft('proj')">Load Draft</button>
-                    <button type="button" class="btn-pill" onclick="saveDraft('proj')">Save Draft</button>
-                    <button type="button" class="btn-pill danger" onclick="clearDraft('proj')">Clear Draft</button>
-                </div>
+            <div class="modal-form-group">
+                <label><input id="proj-publish" type="checkbox"> Include when publishing</label>
             </div>
-
-            <button class="btn-pill primary" style="width: 100%; justify-content: center; padding: 1rem;">Save
-                Project</button>
+            <div class="editor-actions">
+                <button type="button" class="btn-pill" onclick="loadDraft('proj')">Recover old browser draft</button>
+                <button class="btn-pill primary" type="submit">Save project draft</button>
+            </div>
+            <p id="proj-draft-status" role="status"></p>
         </form>
     </div>
 </dialog>
@@ -645,13 +650,17 @@
             </div>
 
             <div class="modal-form-group">
-                <label class="modal-form-label">Content (Markdown supported)</label>
+                <label class="modal-form-label" for="tweet-content">Tweet</label>
                 <textarea id="tweet-content" class="modal-form-input" rows="10"
                     style="font-family: 'Space Mono', monospace; font-size: 16px; line-height: 1.6; padding: 16px;"></textarea>
+                <label for="edit-note-x-url">Public X post URL (optional)</label>
+                <input type="url" id="edit-note-x-url" class="form-input" placeholder="https://x.com/account/status/…">
+                <label><input type="checkbox" id="edit-note-x-url-publish"> Include when publishing</label>
+
             </div>
 
-            <button class="btn-pill primary" style="width: 100%; justify-content: center; padding: 1rem;">Post
-                Tweet</button>
+            <button class="btn-pill primary" style="width: 100%; justify-content: center; padding: 1rem;">Save tweet draft</button>
+            <p id="tweet-draft-status" role="status"></p>
         </form>
     </div>
 </dialog>
@@ -664,11 +673,23 @@
             spellChecker: false,
             uploadImage: true,
             imageUploadFunction: uploadImageHandler,
-            toolbar: ["bold", "italic", "heading", "|", "quote", "unordered-list", "ordered-list", "|", "link", "image", "|", "preview", "side-by-side", "fullscreen", "|", "guide"],
+            toolbar: ["bold", "italic", "heading", "|", "quote", "unordered-list", "ordered-list", "|", "link", "image", "|", "fullscreen", "|", "guide"],
             status: false,
         };
-        blogEditor = new EasyMDE({ element: document.getElementById("blog-content"), ...commonOptions });
-        projEditor = new EasyMDE({ element: document.getElementById("proj-details"), ...commonOptions });
+        const makeEditor = id => {
+            const element = document.getElementById(id);
+            if (typeof EasyMDE !== "undefined") return new EasyMDE({ element, ...commonOptions });
+            element.classList.add("modal-form-input");
+            element.rows = 9;
+            return {
+                value(text) {
+                    if (text !== undefined) element.value = text;
+                    return element.value;
+                }
+            };
+        };
+        blogEditor = makeEditor("blog-content");
+        projEditor = makeEditor("proj-details");
 
         // Generate unique categories
         const extractCategories = (dataArray) => [...new Set(dataArray.map(item => item.category).filter(Boolean))];
@@ -729,9 +750,11 @@
 
     async function uploadImageHandler(file, onSuccess, onError) {
         const formData = new FormData();
+        formData.append('file', file);
         try {
             const res = await fetch('/api/upload', { method: 'POST', body: formData });
             const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Upload failed.');
             onSuccess(data.url);
         } catch (e) {
             onError(e.message);
@@ -739,51 +762,7 @@
     }
 
     // --- DRAFT BOX LOGIC ---
-    let autoSaveInterval = null;
-
-    function startAutoSave(type) {
-        if (autoSaveInterval) clearInterval(autoSaveInterval);
-        autoSaveInterval = setInterval(() => {
-            saveDraft(type, true);
-        }, 10000); // 10 seconds
-    }
-
-    function stopAutoSave() {
-        if (autoSaveInterval) {
-            clearInterval(autoSaveInterval);
-            autoSaveInterval = null;
-        }
-    }
-
-    function saveDraft(type, isAuto = false) {
-        let draftData = {};
-        if (type === 'blog') {
-            draftData = {
-                title: document.getElementById('blog-title').value,
-                category: document.getElementById('blog-category').value,
-                date: document.getElementById('blog-date').value,
-                content: blogEditor.value()
-            };
-        } else if (type === 'proj') {
-            draftData = {
-                title: document.getElementById('proj-title').value,
-                category: document.getElementById('proj-category').value,
-                description: document.getElementById('proj-desc').value,
-                link: document.getElementById('proj-link').value,
-                cover_url: document.getElementById('proj-cover-url').value,
-                details: projEditor.value()
-            };
-        }
-
-        localStorage.setItem(`draft_${type}`, JSON.stringify(draftData));
-
-        const statusEl = document.getElementById(`${type}-draft-status`);
-        if (statusEl) {
-            const time = new Date().toLocaleTimeString();
-            statusEl.innerText = `${isAuto ? 'Auto-saved' : 'Saved'} draft at ${time}`;
-            setTimeout(() => { if (statusEl.innerText.includes(time)) statusEl.innerText = ''; }, 5000);
-        }
-    }
+    let revision = {{ revision | tojson }};
 
     function loadDraft(type) {
         const draftStr = localStorage.getItem(`draft_${type}`);
@@ -806,7 +785,7 @@
                 if (draftData.cover_url !== undefined) {
                     document.getElementById('proj-cover-url').value = draftData.cover_url;
                     if (draftData.cover_url) {
-                        document.getElementById('proj-cover-preview').innerHTML = `<img src="${draftData.cover_url}" style="width:100%; height:100%; object-fit:cover;">`;
+                        showProjectCover(draftData.cover_url);
                     }
                 }
                 if (draftData.details !== undefined) projEditor.value(draftData.details);
@@ -818,24 +797,15 @@
         }
     }
 
-    function clearDraft(type) {
-        if (confirm('Are you sure you want to clear the saved draft?')) {
-            localStorage.removeItem(`draft_${type}`);
-            const statusEl = document.getElementById(`${type}-draft-status`);
-            if (statusEl) statusEl.innerText = '';
-            alert('Draft cleared!');
-        }
-    }
-
     // --- Modal Logic ---
     function closeAdminModal(id) {
         document.getElementById(id).close();
-        stopAutoSave();
     }
 
     function openBlogModal(blog = null) {
         const modal = document.getElementById('blog-modal');
         document.getElementById('blog-id').value = blog ? blog.id : '';
+        document.getElementById('blog-publish').checked = !!blog && blog.status !== 'draft';
         document.getElementById('blog-title').value = blog ? blog.title : '';
         document.getElementById('blog-category').value = blog ? blog.category : '';
         document.getElementById('blog-date').value = blog ? blog.date : new Date().toISOString().split('T')[0];
@@ -843,36 +813,36 @@
         blogEditor.value(blog ? blog.content : '');
         // Refresh easyMDE after modal opens (sometimes it needs a redraw)
         setTimeout(() => {
-            blogEditor.codemirror.refresh();
+            blogEditor.codemirror?.refresh();
         }, 200);
 
         document.getElementById('blog-draft-status').innerText = '';
-        startAutoSave('blog');
         modal.showModal();
     }
 
     function openProjectModal(proj = null) {
         const modal = document.getElementById('project-modal');
         document.getElementById('proj-id').value = proj ? proj.id : '';
+        document.getElementById('proj-publish').checked = !!proj && proj.status !== 'draft';
         document.getElementById('proj-title').value = proj ? proj.title : '';
         document.getElementById('proj-category').value = proj ? proj.category : '';
         document.getElementById('proj-desc').value = proj ? proj.description : '';
+        document.getElementById('proj-date').value = proj?.date || '';
         document.getElementById('proj-link').value = proj ? proj.link : '';
         document.getElementById('proj-cover-url').value = proj && proj.cover_url ? proj.cover_url : '';
 
         if (proj && proj.cover_url) {
-            document.getElementById('proj-cover-preview').innerHTML = `<img src="${proj.cover_url}" style="width:100%; height:100%; object-fit:cover;">`;
+            showProjectCover(proj.cover_url);
         } else {
-            document.getElementById('proj-cover-preview').innerHTML = `<span style="color: #64748b;">No Cover Image</span>`;
+            document.getElementById('proj-cover-preview').innerHTML = `<span style="color: var(--color-text-secondary);">No Cover Image</span>`;
         }
 
         projEditor.value(proj ? proj.details : '');
         setTimeout(() => {
-            projEditor.codemirror.refresh();
+            projEditor.codemirror?.refresh();
         }, 200);
 
         document.getElementById('proj-draft-status').innerText = '';
-        startAutoSave('proj');
         modal.showModal();
     }
 
@@ -886,118 +856,141 @@
     // --- Avatar Upload ---
     async function uploadAvatar(input) {
         const file = input.files[0];
+        if (!file) return;
         const formData = new FormData();
         formData.append('file', file);
         try {
-            const res = await fetch('/api/upload/avatar', { method: 'POST', body: formData });
+            const res = await fetch('/api/upload', { method: 'POST', body: formData });
             const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Upload failed.');
             document.getElementById('profile-avatar-url').value = data.url;
             input.previousElementSibling.src = data.url;
         } catch (e) { console.error(e); alert("Upload failed"); }
     }
 
     // --- Cover Upload for Project ---
+    function showProjectCover(url) {
+        const image = document.createElement('img');
+        image.src = url;
+        image.alt = '';
+        image.style.cssText = 'width:100%; height:100%; object-fit:cover;';
+        document.getElementById('proj-cover-preview').replaceChildren(image);
+    }
+
     async function uploadCover(input) {
         const file = input.files[0];
         if (!file) return;
         const formData = new FormData();
         formData.append('file', file);
         try {
-            document.getElementById('proj-cover-preview').innerHTML = `<span style="color: #64748b;">Uploading...</span>`;
+            document.getElementById('proj-cover-preview').innerHTML = `<span style="color: var(--color-text-secondary);">Uploading...</span>`;
             const res = await fetch('/api/upload', { method: 'POST', body: formData });
             const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Upload failed.');
             document.getElementById('proj-cover-url').value = data.url;
-            document.getElementById('proj-cover-preview').innerHTML = `<img src="${data.url}" style="width:100%; height:100%; object-fit:cover;">`;
+            showProjectCover(data.url);
         } catch (e) {
             console.error(e);
             document.getElementById('proj-cover-preview').innerHTML = `<span style="color: #ef4444;">Upload Failed</span>`;
         }
     }
 
-    // --- SAVE LOGIC ---
-
-    async function saveProfile() {
-        const formData = new FormData(document.getElementById('profile-form'));
-        await fetch('/api/save/profile', {
+    async function editorRequest(url, data) {
+        const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(Object.fromEntries(formData.entries()))
+            body: JSON.stringify({ ...data, revision })
         });
-        alert('Profile Saved');
+        if (!response.ok) {
+            const failure = await response.json();
+            throw new Error(typeof failure.detail === 'string' ? failure.detail : 'Check the fields and try again.');
+        }
+        return response;
     }
 
-    async function saveBlog() {
-        const id = document.getElementById('blog-id').value;
-        const newBlog = {
-            id: id ? parseInt(id) : Date.now(), // Generate ID if new
-            title: document.getElementById('blog-title').value,
-            date: document.getElementById('blog-date').value,
-            category: document.getElementById('blog-category').value,
-            content: blogEditor.value()
-        };
-
-        // Update local list
-        let idx = blogsData.findIndex(b => b.id == newBlog.id);
-        if (idx >= 0) blogsData[idx] = newBlog;
-        else blogsData.unshift(newBlog);
-
-        await fetch('/api/save/blogs', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(blogsData)
-        });
-
-        localStorage.removeItem('draft_blog');
-        location.reload();
-    }
-
-    async function saveProject() {
-        const id = document.getElementById('proj-id').value;
-        const newProj = {
-            id: id ? parseInt(id) : Date.now(),
-            title: document.getElementById('proj-title').value,
-            category: document.getElementById('proj-category').value,
-            description: document.getElementById('proj-desc').value,
-            link: document.getElementById('proj-link').value,
-            cover_url: document.getElementById('proj-cover-url').value,
-            details: projEditor.value()
-        };
-
-        let idx = projectsData.findIndex(p => p.id == newProj.id);
-        if (idx >= 0) projectsData[idx] = newProj;
-        else projectsData.unshift(newProj);
-
-        await fetch('/api/save/projects', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(projectsData)
-        });
-        localStorage.removeItem('draft_proj');
-        location.reload();
-    }
-
-    async function deleteItem(type, id) {
-        if (!confirm('Delete this?')) return;
-
-        let data = (type === 'blogs') ? blogsData : (type === 'projects' ? projectsData : (type === 'tweets' ? tweetsData : null));
-
-        if (data) {
-            data = data.filter(i => i.id != id);
-            // Update global var
-            if (type === 'blogs') blogsData = data;
-            if (type === 'projects') projectsData = data;
-            if (type === 'tweets') tweetsData = data;
-
-            await fetch(`/api/save/${type}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
-            location.reload();
+    async function saveSection(section, data, statusId = 'editor-status', reload = true) {
+        const status = document.getElementById(statusId);
+        status.textContent = 'Saving…';
+        try {
+            const response = await editorRequest('/api/save/' + section, { data });
+            revision = (await response.json()).revision;
+            status.textContent = 'Draft saved.';
+            if (reload) {
+                sessionStorage.setItem('editor-feedback', 'Draft saved.');
+                location.reload();
+            }
+        } catch (error) {
+            status.textContent = error.message;
         }
     }
 
-    // --- TWEET LOGIC ---
+    async function prepareSite(button) {
+        if (!confirm('Prepare the last saved draft for GitHub? Only entries marked for publishing will be included.')) return;
+        const status = document.getElementById('editor-status');
+        button.disabled = true;
+        status.textContent = 'Preparing changes…';
+        try {
+            const response = await editorRequest('/api/prepare', {});
+            revision = (await response.json()).revision;
+            status.textContent = 'Changes are ready. Review and commit them from Source Control in Codespaces.';
+        } catch (error) {
+            status.textContent = error.message;
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    function withEntry(items, entry) {
+        return items.some(item => item.id === entry.id)
+            ? items.map(item => item.id === entry.id ? entry : item)
+            : [entry, ...items];
+    }
+
+    function saveProfile() {
+        const formData = new FormData(document.getElementById('profile-form'));
+        return saveSection('profile', Object.fromEntries(formData), 'editor-status', false);
+    }
+
+    function field(id) {
+        return document.getElementById(id).value;
+    }
+
+    function saveBlog() {
+        const id = Number(field('blog-id')) || Date.now();
+        const entry = {
+            ...blogsData.find(item => item.id === id),
+            id,
+            title: field('blog-title'),
+            date: field('blog-date'),
+            category: field('blog-category'),
+            content: blogEditor.value(),
+            status: document.getElementById('blog-publish').checked ? 'published' : 'draft'
+        };
+        return saveSection('blogs', withEntry(blogsData, entry), 'blog-draft-status');
+    }
+
+    function saveProject() {
+        const id = Number(field('proj-id')) || Date.now();
+        const entry = {
+            ...projectsData.find(item => item.id === id),
+            id,
+            title: field('proj-title'),
+            date: field('proj-date'),
+            category: field('proj-category'),
+            description: field('proj-desc'),
+            link: field('proj-link').trim(),
+            cover_url: field('proj-cover-url'),
+            details: projEditor.value(),
+            status: document.getElementById('proj-publish').checked ? 'published' : 'draft'
+        };
+        return saveSection('projects', withEntry(projectsData, entry), 'proj-draft-status');
+    }
+
+    function deleteItem(type, id) {
+        if (!confirm('Remove this entry from the working draft?')) return;
+        const items = { blogs: blogsData, projects: projectsData, tweets: tweetsData }[type];
+        return saveSection(type, items.filter(item => item.id !== id));
+    }
 
     function getPreciseTime() {
         const now = new Date();
@@ -1014,6 +1007,8 @@
         document.getElementById('tweet-id').value = tweet ? tweet.id : '';
         document.getElementById('tweet-date').value = tweet ? tweet.date : getPreciseTime();
         document.getElementById('tweet-content').value = tweet ? tweet.content : '';
+        document.getElementById('edit-note-x-url').value = tweet?.x_post_url || '';
+        document.getElementById('edit-note-x-url-publish').checked = !!tweet && tweet.status !== 'draft';
 
         modal.showModal();
     }
@@ -1023,21 +1018,14 @@
         const id = document.getElementById('tweet-id').value;
         const newTweet = {
             id: id ? parseInt(id) : Date.now(),
-            content: document.getElementById('tweet-content').value,
+            content: field('tweet-content'),
+            x_post_url: field('edit-note-x-url').trim(),
+            status: document.getElementById('edit-note-x-url-publish').checked ? 'published' : 'draft',
             date: document.getElementById('tweet-date').value || getPreciseTime(),
             category: "General" // Modal doesn't have category input in current HTML, maybe add later if needed, or default
         };
 
-        let idx = tweetsData.findIndex(t => t.id == newTweet.id);
-        if (idx >= 0) tweetsData[idx] = newTweet;
-        else tweetsData.unshift(newTweet);
-
-        await fetch('/api/save/tweets', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(tweetsData)
-        });
-        location.reload();
+        await saveSection('tweets', withEntry(tweetsData, newTweet), 'tweet-draft-status');
     }
 
     async function quickPostTweet() {
@@ -1045,23 +1033,19 @@
         const content = document.getElementById('new-tweet-content').value;
         const category = document.getElementById('new-tweet-category').value || "General";
 
-        if (!content) return alert("Write something!");
+        const xPostUrl = field("new-note-x-url").trim();
+        if (!content.trim() && !xPostUrl) return alert("Write a tweet or add a public X post URL.");
 
         const newTweet = {
             id: Date.now(),
             content: content,
             category: category,
+            x_post_url: xPostUrl,
+            status: document.getElementById('new-note-x-url-publish').checked ? 'published' : 'draft',
             date: getPreciseTime()
         };
 
-        tweetsData.unshift(newTweet);
-
-        await fetch('/api/save/tweets', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(tweetsData)
-        });
-        location.reload();
+        await saveSection('tweets', [newTweet, ...tweetsData]);
     }
 
     // --- Helper Logic ---
@@ -1127,7 +1111,12 @@
         document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
         document.getElementById('tab-' + id).style.display = 'block';
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
+        document.querySelector('[data-editor-tab="' + id + '"]').classList.add('active');
+        sessionStorage.setItem('editor-tab', id);
     }
+    const openTab = sessionStorage.getItem('editor-tab');
+    if (['profile', 'blogs', 'projects', 'tweets'].includes(openTab)) showTab(openTab);
+    document.getElementById('editor-status').textContent = sessionStorage.getItem('editor-feedback') || '';
+    sessionStorage.removeItem('editor-feedback');
 </script>
 {% endblock %}

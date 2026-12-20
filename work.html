@@ -12,7 +12,7 @@
         // Init theme immediately to prevent flash
         const savedTheme = localStorage.getItem('theme') || 'system';
         document.documentElement.setAttribute('data-theme', savedTheme);
-        
+
         if (savedTheme === 'system') {
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
             if (prefersDark.matches) {
@@ -45,7 +45,7 @@
             transition: background 0.2s;
         }
         .modal-close:hover { background: rgba(255,255,255,0.2); }
-        
+
         /* Filter Chips */
         .filter-container { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 1rem; margin-bottom: 2rem; -webkit-overflow-scrolling: touch; }
         .filter-chip {
@@ -72,12 +72,14 @@
             display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
             color: var(--color-text-primary); text-decoration: none; border-radius: 8px;
             cursor: pointer; transition: background 0.2s; font-size: 14px;
+            width: 100%; border: 0; background: transparent; font-family: inherit; text-align: left;
         }
         .dropdown-item:hover, .dropdown-item.active { background: rgba(255,255,255,0.05); }
         .dropdown-item.active { color: var(--color-accent); }
         .dropdown-item svg { width: 16px; height: 16px; opacity: 0.7; }
         .dropdown-item.active svg { opacity: 1; stroke: var(--color-accent); }
     </style>
+    <link rel="stylesheet" href="/assets/css/theme.css?v=7">
 </head>
 <body>
     <nav class="navbar">
@@ -86,37 +88,35 @@
             <!-- <a href="/" class="nav-logo">...</a> -->
             <div class="nav-links">
                 <a href="index.html" class="nav-link ">Home</a>
-                <a href="work.html" class="nav-link active">Work</a>
-                <a href="blogs.html" class="nav-link ">Blogs</a>
-                <a href="tweets.html" class="nav-link ">Tweets</a>
+                <a href="work.html" class="nav-link active">Projects</a>
+                <a href="blogs.html" class="nav-link ">Writing</a>
                 <div class="dropdown" id="theme-dropdown-container">
-                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Toggle Theme">
+                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Toggle Theme" aria-expanded="false" aria-controls="theme-dropdown">
                         <svg id="theme-icon-system" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                         <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                         <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                     </button>
                     <div class="dropdown-menu" id="theme-dropdown">
-                        <div class="dropdown-item" onclick="setTheme('system')" data-theme-val="system">
+                        <button type="button" class="dropdown-item" onclick="setTheme('system')" data-theme-val="system">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                             System
-                        </div>
-                        <div class="dropdown-item" onclick="setTheme('light')" data-theme-val="light">
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="setTheme('light')" data-theme-val="light">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                             Light
-                        </div>
-                        <div class="dropdown-item" onclick="setTheme('dark')" data-theme-val="dark">
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="setTheme('dark')" data-theme-val="dark">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                             Dark
-                        </div>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="main-content">
-        
-<section class="hero section-header">
+        <main class="main-content">
+        <section class="hero section-header">
     <div class="container">
         <h1>Selected Work</h1>
         <p class="lead">A collection of projects and experiments.</p>
@@ -140,7 +140,7 @@
     }
 
     .category-icon-header {
-        color: #22c55e;
+        color: var(--color-accent);
     }
 
     /* Auto-Avatar SVGs defined as macros or variables not easy in Jinja loop without defining first.
@@ -172,93 +172,84 @@
     <!-- Filter Chips -->
     <div class="filter-container" style="margin-bottom: 2rem;">
         <button class="filter-chip active" onclick="filterSections('all', this)">All</button>
-        
-        
-        <button class="filter-chip" onclick="filterSections('CHIP', this)">CHIP</button>
-        
-        <button class="filter-chip" onclick="filterSections('Code', this)">Code</button>
-        
+                        <button class="filter-chip" data-filter="Networking" onclick="filterSections(this.dataset.filter, this)">Networking</button>
+                <button class="filter-chip" data-filter="Research Tools" onclick="filterSections(this.dataset.filter, this)">Research Tools</button>
+            </div>
+
+        <section class="category-section" data-category="Networking">
+        <h2 class="category-title">
+            <!-- Icon Logic based on Category Name -->
+            <span class="category-icon-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+                            </span>
+            Networking
+        </h2>
+
+        <div class="projects-grid">
+                        <article class="project-card card" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openProjectModal({"category": "Networking", "description": "Automatically updated Shadowrocket rules with routing for Tailscale.", "html": "\u003cp\u003eAutomatically updated Shadowrocket rules with routing for Tailscale.\u003c/p\u003e\n", "id": 3, "link": "https://github.com/Seanyim/tailrocket", "title": "tailrocket"})'
+                style="cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+                                <div class="card-content" style="padding: 1.5rem;">
+                    <h3 class="project-title" style="margin-top: 0;">tailrocket</h3>
+                    <p class="project-desc">Automatically updated Shadowrocket rules with routing for Tailscale.</p>
+                                    </div>
+            </article>
+                    </div>
+    </section>
+        <section class="category-section" data-category="Research Tools">
+        <h2 class="category-title">
+            <!-- Icon Logic based on Category Name -->
+            <span class="category-icon-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+                            </span>
+            Research Tools
+        </h2>
+
+        <div class="projects-grid">
+                        <article class="project-card card" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openProjectModal({"category": "Research Tools", "description": "A financial research assistant that generates analysis drafts for review.", "html": "\u003cp\u003eA financial research assistant that generates analysis drafts for review.\u003c/p\u003e\n", "id": 4, "link": "https://github.com/Seanyim/deepalpha", "title": "deepalpha"})'
+                style="cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+                                <div class="card-content" style="padding: 1.5rem;">
+                    <h3 class="project-title" style="margin-top: 0;">deepalpha</h3>
+                    <p class="project-desc">A financial research assistant that generates analysis drafts for review.</p>
+                                    </div>
+            </article>
+                        <article class="project-card card" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openProjectModal({"category": "Research Tools", "description": "Tools for company valuation and financial data analysis.", "html": "\u003cp\u003eTools for company valuation and financial data analysis.\u003c/p\u003e\n", "id": 5, "link": "https://github.com/Seanyim/Stock-Ward", "title": "Stock-Ward"})'
+                style="cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+                                <div class="card-content" style="padding: 1.5rem;">
+                    <h3 class="project-title" style="margin-top: 0;">Stock-Ward</h3>
+                    <p class="project-desc">Tools for company valuation and financial data analysis.</p>
+                                    </div>
+            </article>
+                    </div>
+    </section>
     </div>
-
-    
-    <section class="category-section" data-category="CHIP">
-        <h2 class="category-title">
-            <!-- Icon Logic based on Category Name -->
-            <span class="category-icon-header">
-                
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-                </svg>
-                
-            </span>
-            CHIP
-        </h2>
-
-        <div class="projects-grid">
-            
-            <article class="project-card card" onclick='openProjectModal({"category": "CHIP", "date": "2024-12-01", "description": "High-Performance Edge Computing Architecture designed for AI inference.", "details": "### Overview\nThis project involves the design and implementation of a 5-stage pipelined RISC-V processor core. The goal was to optimize for performance-per-watt in edge AI scenarios.\n\n### Tech Stack\n- **Verilog/SystemVerilog**\n- **C++**\n- **FPGA (Xilinx)**\n- **Chisel**\n\n### Technical Details\n- **ISA Support**: RV64IMAC (Integer, Multiply, Atomic, Compressed).\n- **Pipeline**: 5-Stage (Fetch, Decode, Execute, Memory, Writeback) with forwarding unit.\n- **Branch Prediction**: Dynamic 2-bit saturating counter + BTB.\n- **Memory System**: Direct-mapped I-Cache and 2-way set-associative D-Cache.\n\n### Outcome\nSuccessfully synthesized on Xilinx Artix-7 FPGA running at 100MHz. Capable of booting custom RTOS and running quantized neural network inference.", "id": 1, "link": "# CHIP", "title": "RISC-V Efficient Core"})'
-                style="cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
-                
-                <div class="card-content" style="padding: 1.5rem;">
-                    <h3 class="project-title" style="margin-top: 0;">RISC-V Efficient Core</h3>
-                    <p class="project-desc">High-Performance Edge Computing Architecture designed for AI inference.</p>
-                </div>
-            </article>
-            
-        </div>
-    </section>
-    
-    <section class="category-section" data-category="Code">
-        <h2 class="category-title">
-            <!-- Icon Logic based on Category Name -->
-            <span class="category-icon-header">
-                
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-                </svg>
-                
-            </span>
-            Code
-        </h2>
-
-        <div class="projects-grid">
-            
-            <article class="project-card card" onclick='openProjectModal({"category": "Code", "date": "2025-05-15", "description": "Quantitative Analysis \u0026 Sentiment Engine for high-frequency trading markets.", "details": "### Overview\nMarket Alpha AI is a proprietary research tool designed to identify arbitrage opportunities in high-frequency trading markets. By combining technical indicators with sentiment analysis from news sources and social media, the system provides a holistic view of market health.\n\n### Tech Stack\n- **Python**\n- **PyTorch**\n- **FastAPI**\n- **React**\n- **PostgreSQL**\n\n### Key Features\n- **Real-time Anomaly Detection**: Identifies price deviations \u003e3\u03c3 using LSTM networks.\n- **Sentiment Polarity Scoring**: NLP pipeline processing 50k+ news items daily.\n- **Backtesting Engine**: Simulate strategies against 10 years of historical tick data.\n\n### Architecture Highlight\nThe core engine uses a distributed microservices architecture. The specialized **Inference Service** is optimized for low-latency (\u003c5ms) predictions, crucial for HFT environments.", "id": 2, "link": "#", "title": "Market Alpha AI"})'
-                style="cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
-                
-                <div class="card-content" style="padding: 1.5rem;">
-                    <h3 class="project-title" style="margin-top: 0;">Market Alpha AI</h3>
-                    <p class="project-desc">Quantitative Analysis & Sentiment Engine for high-frequency trading markets.</p>
-                </div>
-            </article>
-            
-        </div>
-    </section>
-    
-</div>
 
 <dialog id="project-modal" class="project-modal">
     <div class="project-modal-content">
         <button class="project-modal-close" onclick="closeProjectModal()">&times;</button>
         <img id="modal-cover" src=""
             style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem; display: none;">
-        <h2 id="modal-title" style="margin-top: 0; font-size: 2rem; color: #0f172a;"></h2>
+        <h2 id="modal-title" style="margin-top: 0; font-size: 2rem; color: var(--color-text-primary);"></h2>
         <div style="margin-bottom: 1rem;">
-            <span id="modal-category" class="tech-badge" style="background: #e2e8f0; color: #475569;"></span>
+            <span id="modal-category" class="tech-badge" style="background: var(--color-border); color: var(--color-text-secondary);"></span>
         </div>
         <div id="modal-body" style="line-height: 1.6;"></div>
         <div
-            style="margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            style="margin-top: 2rem; border-top: 1px solid var(--color-border); padding-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a id="project-source" class="dialog-link" href="#" hidden>View project ↗</a>
             <button onclick="shareItem('project')" class="btn-primary"
-                style="border: none; cursor: pointer; display: inline-block; text-decoration: none; color: white; background: #22c55e; padding: 0.5rem 1.5rem; border-radius: 99px; font-size: 14px;">Copy
+                style="border: none; cursor: pointer; display: inline-block; text-decoration: none; color: var(--color-on-accent); background: var(--color-accent); padding: 0.5rem 1.5rem; border-radius: 99px; font-size: 14px;">Copy
                 Link</button>
         </div>
     </div>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
-    const projectsData = [{"category": "Code", "date": "2025-05-15", "description": "Quantitative Analysis \u0026 Sentiment Engine for high-frequency trading markets.", "details": "### Overview\nMarket Alpha AI is a proprietary research tool designed to identify arbitrage opportunities in high-frequency trading markets. By combining technical indicators with sentiment analysis from news sources and social media, the system provides a holistic view of market health.\n\n### Tech Stack\n- **Python**\n- **PyTorch**\n- **FastAPI**\n- **React**\n- **PostgreSQL**\n\n### Key Features\n- **Real-time Anomaly Detection**: Identifies price deviations \u003e3\u03c3 using LSTM networks.\n- **Sentiment Polarity Scoring**: NLP pipeline processing 50k+ news items daily.\n- **Backtesting Engine**: Simulate strategies against 10 years of historical tick data.\n\n### Architecture Highlight\nThe core engine uses a distributed microservices architecture. The specialized **Inference Service** is optimized for low-latency (\u003c5ms) predictions, crucial for HFT environments.", "id": 2, "link": "#", "title": "Market Alpha AI"}, {"category": "CHIP", "date": "2024-12-01", "description": "High-Performance Edge Computing Architecture designed for AI inference.", "details": "### Overview\nThis project involves the design and implementation of a 5-stage pipelined RISC-V processor core. The goal was to optimize for performance-per-watt in edge AI scenarios.\n\n### Tech Stack\n- **Verilog/SystemVerilog**\n- **C++**\n- **FPGA (Xilinx)**\n- **Chisel**\n\n### Technical Details\n- **ISA Support**: RV64IMAC (Integer, Multiply, Atomic, Compressed).\n- **Pipeline**: 5-Stage (Fetch, Decode, Execute, Memory, Writeback) with forwarding unit.\n- **Branch Prediction**: Dynamic 2-bit saturating counter + BTB.\n- **Memory System**: Direct-mapped I-Cache and 2-way set-associative D-Cache.\n\n### Outcome\nSuccessfully synthesized on Xilinx Artix-7 FPGA running at 100MHz. Capable of booting custom RTOS and running quantized neural network inference.", "id": 1, "link": "# CHIP", "title": "RISC-V Efficient Core"}];
+    const projectsData = [{"category": "Networking", "description": "Automatically updated Shadowrocket rules with routing for Tailscale.", "html": "\u003cp\u003eAutomatically updated Shadowrocket rules with routing for Tailscale.\u003c/p\u003e\n", "id": 3, "link": "https://github.com/Seanyim/tailrocket", "title": "tailrocket"}, {"category": "Research Tools", "description": "A financial research assistant that generates analysis drafts for review.", "html": "\u003cp\u003eA financial research assistant that generates analysis drafts for review.\u003c/p\u003e\n", "id": 4, "link": "https://github.com/Seanyim/deepalpha", "title": "deepalpha"}, {"category": "Research Tools", "description": "Tools for company valuation and financial data analysis.", "html": "\u003cp\u003eTools for company valuation and financial data analysis.\u003c/p\u003e\n", "id": 5, "link": "https://github.com/Seanyim/Stock-Ward", "title": "Stock-Ward"}];
     let currentSharedItem = null;
     let currentSharedProjectData = null;
 
@@ -278,13 +269,12 @@
             coverImg.src = "";
         }
 
-        // Use Details if available, else Description. Convert newlines to <br> for simple formatting
-        const rawContent = project.details || project.description || "";
-
-        if (typeof marked !== 'undefined') {
-            document.getElementById('modal-body').innerHTML = marked.parse(rawContent);
-        } else {
-            document.getElementById('modal-body').innerHTML = rawContent.replace(/\n/g, '<br>');
+        document.getElementById('modal-body').innerHTML = project.html;
+        const source = document.getElementById('project-source');
+        source.hidden = !project.link;
+        if (project.link) {
+            source.href = project.link;
+            source.textContent = new URL(project.link).hostname === 'github.com' ? 'View on GitHub ↗' : 'View project ↗';
         }
 
         if (updateUrl) {
@@ -402,9 +392,9 @@
     }
 
     .project-modal-content {
-        background: #ffffff;
+        background: var(--color-bg-card);
         /* Explicitly White Background */
-        color: #1e293b;
+        color: var(--color-text-primary);
         /* Dark text for contrast on white */
         padding: 2rem;
         border-radius: 16px;
@@ -421,20 +411,18 @@
         border: none;
         font-size: 2rem;
         cursor: pointer;
-        color: #64748b;
+        color: var(--color-text-secondary);
     }
 
     .project-modal-close:hover {
-        color: #0f172a;
+        color: var(--color-text-primary);
     }
 </style>
-
     </main>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Sean . Crafted with ❤️ and Python.</p>
-        </div>
+            <p>&copy; 2026 Sean Yim. Crafted with ❤️ and Python.</p>        </div>
     </footer>
 
     <!-- Global Modal -->
@@ -471,7 +459,7 @@
         function filterItems(category, itemSelector) {
             document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
             if(event) event.target.classList.add('active');
-            
+
             const items = document.querySelectorAll(itemSelector);
             items.forEach(item => {
                 const itemCat = item.dataset.category;
@@ -484,14 +472,27 @@
         }
 
         function toggleThemeDropdown(event) {
-            document.getElementById('theme-dropdown-container').classList.toggle('open');
+            const isOpen = document.getElementById('theme-dropdown-container').classList.toggle('open');
+            document.getElementById('theme-toggle').setAttribute('aria-expanded', String(isOpen));
             event.stopPropagation();
         }
+
+        function closeThemeDropdown() {
+            document.getElementById('theme-dropdown-container').classList.remove('open');
+            document.getElementById('theme-toggle').setAttribute('aria-expanded', 'false');
+        }
+
+        document.getElementById('theme-dropdown-container').addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && this.classList.contains('open')) {
+                closeThemeDropdown();
+                document.getElementById('theme-toggle').focus();
+            }
+        });
 
         document.addEventListener('click', function(event) {
             const dropdown = document.getElementById('theme-dropdown-container');
             if (dropdown && !dropdown.contains(event.target)) {
-                dropdown.classList.remove('open');
+                closeThemeDropdown();
             }
         });
 
@@ -529,7 +530,7 @@
         function setTheme(newTheme) {
             document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
-            
+
             if (newTheme === 'system') {
                 if (prefersDarkMedia.matches) {
                     document.documentElement.classList.add('system-dark');
@@ -539,16 +540,17 @@
             } else {
                 document.documentElement.classList.remove('system-dark');
             }
-            
+
             updateThemeIcon();
-            document.getElementById('theme-dropdown-container').classList.remove('open');
+            closeThemeDropdown();
+            document.getElementById('theme-toggle').focus();
         }
 
         function toggleSearch() {
             const wrapper = document.getElementById('search-wrapper');
             const input = document.getElementById('search-input');
             if (!wrapper || !input) return;
-            
+
             if (wrapper.classList.contains('active')) {
                 wrapper.classList.remove('active');
                 input.value = "";
@@ -565,7 +567,7 @@
             const wrapper = document.getElementById('search-wrapper');
             const input = document.getElementById('search-input');
             if (!wrapper || !input) return;
-            
+
             if (input.value === "") {
                 wrapper.classList.remove('active');
             }
