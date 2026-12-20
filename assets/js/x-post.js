@@ -1,20 +1,20 @@
 function loadXPost(post) {
     const button = post.querySelector('.x-load');
     if (!button) return;
-    const link = post.querySelector('a').cloneNode(true);
-    const frame = document.createElement('iframe');
-    const quote = document.createElement('blockquote');
-    quote.className = 'twitter-tweet';
-    quote.dataset.dnt = 'true';
+    const link = post.querySelector('a');
+    const postId = new URL(link.href).pathname.split('/').pop();
+    if (!/^\d+$/.test(postId)) return;
     const root = document.documentElement;
-    quote.dataset.theme = root.dataset.theme === 'dark' || root.classList.contains('system-dark')
-        ? 'dark' : 'light';
-    quote.append(link);
+    const darkTheme = root.dataset.theme === 'dark' || root.classList.contains('system-dark');
+    const url = new URL('https://platform.twitter.com/embed/Tweet.html');
+    url.searchParams.set('id', postId);
+    url.searchParams.set('theme', darkTheme ? 'dark' : 'light');
+    url.searchParams.set('dnt', 'true');
+    const frame = document.createElement('iframe');
     frame.title = 'Embedded tweet from X';
-    frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
-    frame.srcdoc = '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-        '<style>body{margin:0}a{color:#4886a8}</style>' +
-        quote.outerHTML + '<script async src="https://platform.twitter.com/widgets.js"></script>';
+    frame.referrerPolicy = 'strict-origin';
+    // X runs in its own origin, outside both the public site and the private editor.
+    frame.src = url.href;
     post.append(frame);
     button.remove();
 }
