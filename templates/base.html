@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sean's Space</title>
+    <title>{% block title %}Sean's Space{% endblock %}</title>
     <link rel="stylesheet" href="./assets/css/apple-style.css?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,55 +72,59 @@
             display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
             color: var(--color-text-primary); text-decoration: none; border-radius: 8px;
             cursor: pointer; transition: background 0.2s; font-size: 14px;
+            width: 100%; border: 0; background: transparent; font-family: inherit; text-align: left;
         }
         .dropdown-item:hover, .dropdown-item.active { background: rgba(255,255,255,0.05); }
         .dropdown-item.active { color: var(--color-accent); }
         .dropdown-item svg { width: 16px; height: 16px; opacity: 0.7; }
         .dropdown-item.active svg { opacity: 1; stroke: var(--color-accent); }
     </style>
-</head>
-<body>
+    <link rel="stylesheet" href="/assets/css/theme.css?v=7">
+{% block page_head %}{% endblock %}</head>
+<body{% block body_attributes %}{% endblock %}>
     <nav class="navbar">
         <div class="nav-container">
             <!-- Logo Removed as per user request -->
             <!-- <a href="/" class="nav-logo">...</a> -->
-            <div class="nav-links">
-                <a href="index.html" class="nav-link {% if active_page == 'index' %}active{% endif %}">Home</a>
-                <a href="work.html" class="nav-link {% if active_page == 'work' %}active{% endif %}">Work</a>
-                <a href="blogs.html" class="nav-link {% if active_page == 'blogs' %}active{% endif %}">Blogs</a>
-                <a href="tweets.html" class="nav-link {% if active_page == 'tweets' %}active{% endif %}">Tweets</a>
-                <div class="dropdown" id="theme-dropdown-container">
-                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Toggle Theme">
+{% block nav_brand %}{% endblock %}            <div class="nav-links">
+{% block nav_links %}                <a href="index.html" class="nav-link {% if active_page == 'index' %}active{% endif %}">Home</a>
+                <a href="work.html" class="nav-link {% if active_page == 'work' %}active{% endif %}">Projects</a>
+                <a href="blogs.html" class="nav-link {% if active_page == 'blogs' %}active{% endif %}">Writing</a>
+{% endblock %}                <div class="dropdown" id="theme-dropdown-container">
+                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Toggle Theme" aria-expanded="false" aria-controls="theme-dropdown">
                         <svg id="theme-icon-system" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                         <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                         <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                     </button>
                     <div class="dropdown-menu" id="theme-dropdown">
-                        <div class="dropdown-item" onclick="setTheme('system')" data-theme-val="system">
+                        <button type="button" class="dropdown-item" onclick="setTheme('system')" data-theme-val="system">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                             System
-                        </div>
-                        <div class="dropdown-item" onclick="setTheme('light')" data-theme-val="light">
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="setTheme('light')" data-theme-val="light">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                             Light
-                        </div>
-                        <div class="dropdown-item" onclick="setTheme('dark')" data-theme-val="dark">
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="setTheme('dark')" data-theme-val="dark">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                             Dark
-                        </div>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
+    {% if preview %}
+    <div class="preview-bar"><strong>Draft preview</strong><span>Includes unpublished entries</span><a href="/admin">Back to editor</a></div>
+    {% endif %}
     <main class="main-content">
         {% block content %}{% endblock %}
     </main>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 {{ profile.name }}. Crafted with ❤️ and Python.</p>
+            {% block footer_content %}<p>&copy; 2026 {{ profile.name }}. Crafted with ❤️ and Python.</p>{% endblock %}
         </div>
     </footer>
 
@@ -171,14 +175,27 @@
         }
 
         function toggleThemeDropdown(event) {
-            document.getElementById('theme-dropdown-container').classList.toggle('open');
+            const isOpen = document.getElementById('theme-dropdown-container').classList.toggle('open');
+            document.getElementById('theme-toggle').setAttribute('aria-expanded', String(isOpen));
             event.stopPropagation();
         }
+
+        function closeThemeDropdown() {
+            document.getElementById('theme-dropdown-container').classList.remove('open');
+            document.getElementById('theme-toggle').setAttribute('aria-expanded', 'false');
+        }
+
+        document.getElementById('theme-dropdown-container').addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && this.classList.contains('open')) {
+                closeThemeDropdown();
+                document.getElementById('theme-toggle').focus();
+            }
+        });
 
         document.addEventListener('click', function(event) {
             const dropdown = document.getElementById('theme-dropdown-container');
             if (dropdown && !dropdown.contains(event.target)) {
-                dropdown.classList.remove('open');
+                closeThemeDropdown();
             }
         });
 
@@ -228,7 +245,8 @@
             }
             
             updateThemeIcon();
-            document.getElementById('theme-dropdown-container').classList.remove('open');
+            closeThemeDropdown();
+            document.getElementById('theme-toggle').focus();
         }
 
         function toggleSearch() {
@@ -263,3 +281,4 @@
     </script>
 </body>
 </html>
+

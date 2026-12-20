@@ -24,7 +24,7 @@
         {% for t in tweets %}
         {% if t.category and t.category not in categories %}
         {% set _ = categories.append(t.category) %}
-        <button class="filter-chip" onclick="filterItemsWithSearch('{{ t.category }}', this)">{{ t.category }}</button>
+        <button class="filter-chip" data-filter="{{ t.category }}" onclick="filterItemsWithSearch(this.dataset.filter, this)">{{ t.category }}</button>
         {% endif %}
         {% endfor %}
     </div>
@@ -46,6 +46,9 @@
         <div class="tweet-content">
             {{ tweet.content }}
         </div>
+        {% if tweet.x_post_url %}
+        {% with note=tweet %}{% include "x-post.html" %}{% endwith %}
+        {% endif %}
         {% if tweet.content|length > 200 %}
         <button onclick="showTweetDetail(this)" class="btn-text"
             style="font-size: 13px; margin-top: 0.5rem; color: var(--color-accent);">Read More</button>
@@ -72,13 +75,11 @@
     {% endif %}
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="./assets/js/x-post.js" defer></script>
 <script>
     function showTweetDetail(btn) {
         const fullContent = btn.nextElementSibling;
-        const rawMarkdown = fullContent.querySelector('.markdown-body').innerText;
-        const htmlContent = fullContent.innerHTML.replace(rawMarkdown, marked.parse(rawMarkdown));
-        openModal(htmlContent);
+        openModal(fullContent.innerHTML);
     }
 
     let currentCategoryFilter = 'all';

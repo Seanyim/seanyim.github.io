@@ -1,15 +1,20 @@
 {% extends "base.html" %}
 
+{% block title %}{{ profile.name }} · Personal Blog{% endblock %}
+{% block page_head %}
+    <link rel="stylesheet" href="./assets/css/home.css?v=7">
+{% endblock %}
+
 {% block content %}
-<section class="hero">
+<section class="hero home-hero">
     <div class="hero-glow"></div>
     <div class="container">
         <!-- Avatar -->
         {% if profile.avatar_url %}
-        <img src="{{ profile.avatar_url }}" alt="{{ profile.name }}" class="avatar-hero-img">
+        <img src="{{ profile.avatar_url }}" alt="" class="avatar-hero-img" width="96" height="96">
         {% else %}
         <div class="avatar">
-            <span class="avatar-text">{{ profile.name[0] }}</span>
+            <span class="avatar-text">{{ (profile.name or 'S')[0] }}</span>
         </div>
         {% endif %}
 
@@ -17,13 +22,13 @@
         <p class="lead">{{ profile.tagline }}</p>
 
         <div class="social-links">
-            {% if profile.github_link %}
+            {% if profile.github_link | web_url %}
             <a href="{{ profile.github_link }}" target="_blank" rel="noopener" class="social-link">
                 <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                 GitHub →
             </a>
             {% endif %}
-            {% if profile.linkedin_link %}
+            {% if profile.linkedin_link | web_url %}
             <a href="{{ profile.linkedin_link }}" target="_blank" rel="noopener" class="social-link">
                 <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                 LinkedIn →
@@ -33,12 +38,42 @@
     </div>
 </section>
 
-<section class="container about-section">
-    <h2>About</h2>
-    <p>{{ profile.about }}</p>
-    <a href="work.html" class="btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        View My Work
-    </a>
-</section>
+<div class="container home-columns">
+    <aside class="home-tweets card" aria-labelledby="tweets-title">
+        <h2 id="tweets-title">Tweets</h2>
+        <ul>
+{% for note in home_notes %}
+            <li>
+                <time datetime="{{ note.date[:10] }}">{{ note.date[:10] }}</time>
+                {% if note.content %}<p>{{ note.content | truncate(180) }}</p>{% endif %}
+                {% if note.x_post_url %}{% include "x-post.html" %}{% endif %}
+            </li>
+{% else %}
+            <li>No tweets yet.</li>
+{% endfor %}
+        </ul>
+        <a class="home-inline-link" href="tweets.html">View all tweets <span aria-hidden="true">→</span></a>
+    </aside>
+    <div class="home-details">
+        <section class="about-section" aria-labelledby="about-title">
+            <h2 id="about-title">About</h2>
+            {% if profile.about %}<p>{{ profile.about }}</p>{% endif %}
+            <a href="work.html" class="btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                View My Work
+            </a>
+        </section>
+        <section class="home-writing" aria-labelledby="writing-title">
+            <h2 id="writing-title">Writing</h2>
+            <ul>
+{% for post in blogs[:3] %}
+                <li><a class="home-inline-link" href="blogs.html?id={{ post.id }}">{{ post.title }} <span aria-hidden="true">→</span></a></li>
+{% else %}
+                <li><a class="home-inline-link" href="blogs.html">Blog archive <span aria-hidden="true">→</span></a></li>
+{% endfor %}
+            </ul>
+        </section>
+    </div>
+</div>
+<script src="./assets/js/x-post.js" defer></script>
 {% endblock %}

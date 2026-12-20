@@ -12,7 +12,7 @@
         // Init theme immediately to prevent flash
         const savedTheme = localStorage.getItem('theme') || 'system';
         document.documentElement.setAttribute('data-theme', savedTheme);
-        
+
         if (savedTheme === 'system') {
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
             if (prefersDark.matches) {
@@ -45,7 +45,7 @@
             transition: background 0.2s;
         }
         .modal-close:hover { background: rgba(255,255,255,0.2); }
-        
+
         /* Filter Chips */
         .filter-container { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 1rem; margin-bottom: 2rem; -webkit-overflow-scrolling: touch; }
         .filter-chip {
@@ -72,12 +72,14 @@
             display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
             color: var(--color-text-primary); text-decoration: none; border-radius: 8px;
             cursor: pointer; transition: background 0.2s; font-size: 14px;
+            width: 100%; border: 0; background: transparent; font-family: inherit; text-align: left;
         }
         .dropdown-item:hover, .dropdown-item.active { background: rgba(255,255,255,0.05); }
         .dropdown-item.active { color: var(--color-accent); }
         .dropdown-item svg { width: 16px; height: 16px; opacity: 0.7; }
         .dropdown-item.active svg { opacity: 1; stroke: var(--color-accent); }
     </style>
+    <link rel="stylesheet" href="/assets/css/theme.css?v=7">
 </head>
 <body>
     <nav class="navbar">
@@ -86,37 +88,35 @@
             <!-- <a href="/" class="nav-logo">...</a> -->
             <div class="nav-links">
                 <a href="index.html" class="nav-link ">Home</a>
-                <a href="work.html" class="nav-link ">Work</a>
-                <a href="blogs.html" class="nav-link ">Blogs</a>
-                <a href="tweets.html" class="nav-link active">Tweets</a>
+                <a href="work.html" class="nav-link ">Projects</a>
+                <a href="blogs.html" class="nav-link ">Writing</a>
                 <div class="dropdown" id="theme-dropdown-container">
-                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Toggle Theme">
+                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Toggle Theme" aria-expanded="false" aria-controls="theme-dropdown">
                         <svg id="theme-icon-system" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                         <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                         <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                     </button>
                     <div class="dropdown-menu" id="theme-dropdown">
-                        <div class="dropdown-item" onclick="setTheme('system')" data-theme-val="system">
+                        <button type="button" class="dropdown-item" onclick="setTheme('system')" data-theme-val="system">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                             System
-                        </div>
-                        <div class="dropdown-item" onclick="setTheme('light')" data-theme-val="light">
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="setTheme('light')" data-theme-val="light">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                             Light
-                        </div>
-                        <div class="dropdown-item" onclick="setTheme('dark')" data-theme-val="dark">
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="setTheme('dark')" data-theme-val="dark">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                             Dark
-                        </div>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="main-content">
-        
-<section class="hero section-header">
+        <main class="main-content">
+        <section class="hero section-header">
     <div class="container">
         <h1>Tweets</h1>
         <p class="lead">Short updates and random thoughts.</p>
@@ -135,38 +135,39 @@
 
     <div class="filter-container">
         <button class="filter-chip active" onclick="filterItemsWithSearch('all', this)">All</button>
-        
-        
-        
-        
-        <button class="filter-chip" onclick="filterItemsWithSearch('tech', this)">tech</button>
-        
-        
-        
-        
-        
-        
-        <button class="filter-chip" onclick="filterItemsWithSearch('General', this)">General</button>
-        
-        
-        
-        
-        <button class="filter-chip" onclick="filterItemsWithSearch('Life', this)">Life</button>
-        
-        
-        
-        
-    </div>
+                                        <button class="filter-chip" data-filter="Repost" onclick="filterItemsWithSearch(this.dataset.filter, this)">Repost</button>
+                                        <button class="filter-chip" data-filter="tech" onclick="filterItemsWithSearch(this.dataset.filter, this)">tech</button>
+                                                        <button class="filter-chip" data-filter="General" onclick="filterItemsWithSearch(this.dataset.filter, this)">General</button>
+                                        <button class="filter-chip" data-filter="Life" onclick="filterItemsWithSearch(this.dataset.filter, this)">Life</button>
+                                    </div>
 
-    
-    <div class="card tweet-card" data-category="tech">
+        <div class="card tweet-card" data-category="Repost">
         <div class="tweet-header">
             <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean "
+                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
             </div>
             <div class="tweet-meta">
-                <span class="tweet-name">Sean </span>
+                <span class="tweet-name">Sean Yim</span>
+                <span class="tweet-date">2026-09-14 22:46</span>
+                <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">Repost</span>
+            </div>
+        </div>
+        <div class="tweet-content">
+            Shared from @XBusiness
+        </div>
+                <div class="x-post">
+    <a href="https://x.com/XBusiness/status/2099630869304451454" rel="noopener noreferrer" target="_blank">Open to repost on X ↗</a>
+    <button type="button" class="x-load">Show embedded tweet</button>
+</div>                    </div>
+        <div class="card tweet-card" data-category="tech">
+        <div class="tweet-header">
+            <div class="tweet-avatar">
+                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
+                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+            </div>
+            <div class="tweet-meta">
+                <span class="tweet-name">Sean Yim</span>
                 <span class="tweet-date">2026-02-20 13:30</span>
                 <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">tech</span>
             </div>
@@ -174,17 +175,15 @@
         <div class="tweet-content">
             Web is now able to auto-update
         </div>
-        
-    </div>
-    
-    <div class="card tweet-card" data-category="tech">
+                    </div>
+        <div class="card tweet-card" data-category="tech">
         <div class="tweet-header">
             <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean "
+                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
             </div>
             <div class="tweet-meta">
-                <span class="tweet-name">Sean </span>
+                <span class="tweet-name">Sean Yim</span>
                 <span class="tweet-date">2026-02-12 23:32</span>
                 <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">tech</span>
             </div>
@@ -192,17 +191,15 @@
         <div class="tweet-content">
             working on static web turning into dynamic web
         </div>
-        
-    </div>
-    
-    <div class="card tweet-card" data-category="General">
+                    </div>
+        <div class="card tweet-card" data-category="General">
         <div class="tweet-header">
             <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean "
+                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
             </div>
             <div class="tweet-meta">
-                <span class="tweet-name">Sean </span>
+                <span class="tweet-name">Sean Yim</span>
                 <span class="tweet-date">2026-02-11 11:18</span>
                 <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">General</span>
             </div>
@@ -210,17 +207,15 @@
         <div class="tweet-content">
             My first tweet from phone! Connected by Tailscale 🔥
         </div>
-        
-    </div>
-    
-    <div class="card tweet-card" data-category="Life">
+                    </div>
+        <div class="card tweet-card" data-category="Life">
         <div class="tweet-header">
             <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean "
+                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
             </div>
             <div class="tweet-meta">
-                <span class="tweet-name">Sean </span>
+                <span class="tweet-name">Sean Yim</span>
                 <span class="tweet-date">2026-02-10</span>
                 <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">Life</span>
             </div>
@@ -228,17 +223,15 @@
         <div class="tweet-content">
             this is my first tweet here!
         </div>
-        
-    </div>
-    
-    <div class="card tweet-card" data-category="Life">
+                    </div>
+        <div class="card tweet-card" data-category="Life">
         <div class="tweet-header">
             <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean "
+                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
             </div>
             <div class="tweet-meta">
-                <span class="tweet-name">Sean </span>
+                <span class="tweet-name">Sean Yim</span>
                 <span class="tweet-date">2026-02-10</span>
                 <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">Life</span>
             </div>
@@ -246,20 +239,15 @@
         <div class="tweet-content">
             Hello World from Streamlit!
         </div>
-        
+                    </div>
+
     </div>
-    
 
-    
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="./assets/js/x-post.js" defer></script>
 <script>
     function showTweetDetail(btn) {
         const fullContent = btn.nextElementSibling;
-        const rawMarkdown = fullContent.querySelector('.markdown-body').innerText;
-        const htmlContent = fullContent.innerHTML.replace(rawMarkdown, marked.parse(rawMarkdown));
-        openModal(htmlContent);
+        openModal(fullContent.innerHTML);
     }
 
     let currentCategoryFilter = 'all';
@@ -290,13 +278,11 @@
         });
     }
 </script>
-
     </main>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Sean . Crafted with ❤️ and Python.</p>
-        </div>
+            <p>&copy; 2026 Sean Yim. Crafted with ❤️ and Python.</p>        </div>
     </footer>
 
     <!-- Global Modal -->
@@ -333,7 +319,7 @@
         function filterItems(category, itemSelector) {
             document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
             if(event) event.target.classList.add('active');
-            
+
             const items = document.querySelectorAll(itemSelector);
             items.forEach(item => {
                 const itemCat = item.dataset.category;
@@ -346,14 +332,27 @@
         }
 
         function toggleThemeDropdown(event) {
-            document.getElementById('theme-dropdown-container').classList.toggle('open');
+            const isOpen = document.getElementById('theme-dropdown-container').classList.toggle('open');
+            document.getElementById('theme-toggle').setAttribute('aria-expanded', String(isOpen));
             event.stopPropagation();
         }
+
+        function closeThemeDropdown() {
+            document.getElementById('theme-dropdown-container').classList.remove('open');
+            document.getElementById('theme-toggle').setAttribute('aria-expanded', 'false');
+        }
+
+        document.getElementById('theme-dropdown-container').addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && this.classList.contains('open')) {
+                closeThemeDropdown();
+                document.getElementById('theme-toggle').focus();
+            }
+        });
 
         document.addEventListener('click', function(event) {
             const dropdown = document.getElementById('theme-dropdown-container');
             if (dropdown && !dropdown.contains(event.target)) {
-                dropdown.classList.remove('open');
+                closeThemeDropdown();
             }
         });
 
@@ -391,7 +390,7 @@
         function setTheme(newTheme) {
             document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
-            
+
             if (newTheme === 'system') {
                 if (prefersDarkMedia.matches) {
                     document.documentElement.classList.add('system-dark');
@@ -401,16 +400,17 @@
             } else {
                 document.documentElement.classList.remove('system-dark');
             }
-            
+
             updateThemeIcon();
-            document.getElementById('theme-dropdown-container').classList.remove('open');
+            closeThemeDropdown();
+            document.getElementById('theme-toggle').focus();
         }
 
         function toggleSearch() {
             const wrapper = document.getElementById('search-wrapper');
             const input = document.getElementById('search-input');
             if (!wrapper || !input) return;
-            
+
             if (wrapper.classList.contains('active')) {
                 wrapper.classList.remove('active');
                 input.value = "";
@@ -427,7 +427,7 @@
             const wrapper = document.getElementById('search-wrapper');
             const input = document.getElementById('search-input');
             if (!wrapper || !input) return;
-            
+
             if (input.value === "") {
                 wrapper.classList.remove('active');
             }

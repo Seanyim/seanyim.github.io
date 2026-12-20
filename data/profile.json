@@ -1,8 +1,8 @@
 {
-    "name": "Sean ",
-    "tagline": "Building the future with Techs.",
-    "about": "Hi, I'm Sean Yim. I'm a software engineer passionate about building beautiful, functional, and scalable applications. I specialize in Python, Streamlit, and modern web technologies. I love turning complex problems into simple, elegant solutions.",
+    "name": "Sean Yim",
+    "tagline": "Notes on what I’m learning and making.",
+    "about": "",
     "avatar_url": "/assets/img/avatar.jpeg",
     "github_link": "https://github.com/Seanyim",
-    "linkedin_link": "https://www.linkedin.com/"
+    "linkedin_link": ""
 }
