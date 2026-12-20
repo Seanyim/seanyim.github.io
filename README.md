@@ -1,0 +1,13 @@
+# Sean Yim’s homepage
+
+[Open the site editor in GitHub Codespaces](https://codespaces.new/Seanyim/seanyim.github.io) or [resume an existing Codespace](https://github.com/codespaces).
+
+The first link creates a GitHub-hosted workspace. After setup, open the **Site editor** browser tab. If it doesn’t open, select **Site editor** from the Codespace’s **Ports** panel. Keep access set to **Private**. Reuse the same Codespace for drafts you want to keep.
+
+1. Edit a profile, post, project, or tweet and save the draft. For a repost, paste a public X post URL under **Tweets** and add a comment if you want one.
+2. Use the editor’s **Preview** links. Select **Include when publishing** on the entries you want to publish, then save them again.
+3. Choose **Prepare GitHub changes**. Open **Source Control** in Codespaces to review and commit the prepared files. Publish your branch and open a pull request to merge them when ready.
+
+The public site stays on GitHub Pages. The editor prepares files in the current workspace. It keeps drafts and unprepared uploads in the ignored `.editor-drafts/` directory.
+
+Run `python build.py` with `requirements.txt` installed to regenerate static pages from the repository’s approved content.
