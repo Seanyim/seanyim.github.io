@@ -14,5 +14,29 @@
         "date": "2026-02-27",
         "content": "### The Journey to a Bespoke Portfolio\n\nWhen I decided to revamp my personal website, I had a clear goal: keep it fast, minimal, and entirely under my control. Instead of reaching for heavy frameworks or CMS platforms, I built a custom **Static Site Generator (SSG)** using Python and Jinja2.\n\n### The Tech Stack\n\n- **Core Logic:** Python 3\n- **Templating Engine:** Jinja2 (for modularity and reusability)\n- **Styling:** Pure CSS with CSS Variables (Design Tokens)\n- **Content Management:** JSON-based data store\n- **Hosting:** GitHub Pages\n\n### Why a Custom SSG?\n\nBy using `build.py`, I can transform structured JSON data into clean HTML pages in milliseconds. This approach separates the content (stored in `data/*.json`) from the presentation (stored in `templates/*.html`). This means adding a new blog post or a project is as simple as updating a JSON file and running a command.\n\n### Design Philosophy\n\nI opted for a \"Code Dark\" aesthetic, using a deep palette (`#0F172A`) paired with tech-green accents (`#22C55E`). The site supports system-aware theme switching, ensuring a comfortable reading experience whether you prefer light or dark mode.\n\n### Features\n\n- **Dynamic Modals:** Project details and blog posts open in smooth, accessible modals without page reloads.\n- **Expandable Search:** A minimalist search bar that stays hidden until you need it, keeping the UI clean.\n- **Responsive Design:** A mobile-first approach that adapts to any screen size.\n\nBuilding this site wasn't just about having a place to show my work; it was about practicing the philosophy of building lean, efficient, and maintainable software.",
         "status": "draft"
+    },
+    {
+        "id": 4,
+        "title": "Bullish Short-Term, Bearish Long-Term: The Future Remains Uncertain",
+        "category": "Macro",
+        "date": "2024-12-30",
+        "content": "In this December 2024 note, I asked how far easier monetary policy could go while China was dealing with a weak property market, soft consumption, and pressure on local government finances. I looked separately at what could drive a short-term rally and what would have to change for a longer recovery. Japan’s experience offered one comparison.\n\n[Read the original on Medium](https://seanalmanack.medium.com/bullish-short-term-bearish-long-term-the-future-remains-uncertain-823665fb44e5)",
+        "status": "published"
+    },
+    {
+        "id": 5,
+        "title": "Astera Labs: A Comprehensive Analysis of Product Lines and Market Positioning",
+        "category": "Semiconductors",
+        "date": "2024-12-25",
+        "content": "I looked at Astera Labs by starting with the problems its products solve. This December 2024 piece traces where PCIe retimers, active electrical cables, CXL memory controllers, and fabric switches sit in a data center, then asks how changes in server design could affect demand for each.\n\n[Read the original on Medium](https://seanalmanack.medium.com/astera-labs-a-comprehensive-analysis-of-product-lines-and-market-positioning-779ec7df6c62)",
+        "status": "published"
+    },
+    {
+        "id": 6,
+        "title": "How Strong is the US Economy Really After the FOMC Meeting?",
+        "category": "Macro",
+        "date": "2024-12-22",
+        "content": "After the December 2024 FOMC meeting, I compared the Fed’s guidance with the rate cuts investors had been pricing in. I used the available GDP, inflation, and employment data to ask whether the selloff reflected a weaker economy or a change in what markets expected from the Fed.\n\n[Read the original on Medium](https://seanalmanack.medium.com/how-strong-is-the-us-economy-really-after-the-fomc-meeting-8f42505c749d)",
+        "status": "published"
     }
 ]
