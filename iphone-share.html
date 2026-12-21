@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Share X posts from iPhone · Sean Yim</title>
+    <style>
+        :root { color-scheme: light dark; --accent: #166438; --paper: #f5f7f5; --ink: #17251c; }
+        @media (prefers-color-scheme: dark) {
+            :root { --accent: #9cdfa9; --paper: #161f19; --ink: #eaf2eb; }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+        main { max-width: 42rem; padding: 1.75rem 1.25rem 3rem; margin: auto; }
+        h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.12; margin: 1.4rem 0 .6rem; }
+        h2 { font-size: 1.27rem; margin-top: 1.7rem; }
+        a { color: var(--accent); text-underline-offset: .18em; }
+        .button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem .85rem; border: 1px solid; border-radius: .65rem; font-weight: 630; }
+        ol { padding-left: 1.4rem; }
+        li { margin-block: .7rem; }
+        code { font-size: .9em; overflow-wrap: anywhere; }
+        summary { color: var(--accent); cursor: pointer; font-weight: 630; }
+    </style>
+</head>
+<body>
+<main>
+    <a href="/">← Homepage</a>
+    <h1>Share X posts from iPhone</h1>
+    <p>Set up once. After that, publish public X posts and reposts from the iPhone Share menu. Each share appears as a full embed on the homepage and in Tweets.</p>
+
+    <h2>One-time setup</h2>
+    <ol>
+        <li>Install <a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a> on your iPhone. The free app is enough.</li>
+        <li><a class="button" href="/assets/iphone/Share-to-Homepage.scriptable" download>Download Share to Homepage</a><br>In Files or Safari Downloads, open the downloaded file and share it to <strong>Scriptable</strong> to import it.</li>
+        <li>On GitHub, <a href="https://github.com/settings/personal-access-tokens/new?name=Homepage%20iPhone%20Share&amp;target_name=Seanyim&amp;expires_in=90&amp;actions=write">create a fine-grained token</a>. Under <strong>Only select repositories</strong>, pick <strong>seanyim.github.io</strong>. Confirm <strong>Actions → Read and write</strong>, then copy the token.</li>
+        <li><a href="scriptable:///run/Share%20to%20Homepage">Run Share to Homepage in Scriptable</a> and paste the token into the masked prompt. Scriptable stores it in the iPhone Keychain. Run the script again in the app to replace an expired token.</li>
+    </ol>
+
+    <h2>Share from X</h2>
+    <p>Open the original public post and tap <strong>Share Post via… → Run Script → Share to Homepage</strong>. Choose <strong>Share post</strong> or <strong>Share as repost</strong>. If Run Script is hidden, scroll down to <strong>Edit Actions</strong> and enable it. Give the feed a few minutes to refresh.</p>
+
+    <details>
+        <summary>Add Share to Homepage as its own Share menu item</summary>
+        <p>In Apple Shortcuts, create a shortcut named <strong>Share to Homepage</strong> and turn on <strong>Show in Share Sheet</strong> in Details. Accept URLs and Text. Add Scriptable’s <strong>Run Script</strong> action, choose <strong>Share to Homepage</strong> and pass <strong>Shortcut Input</strong> as its parameter. You can then choose Share to Homepage directly from the Share menu.</p>
+    </details>
+    <p><a href="/assets/iphone/share-to-homepage.js">View the script source</a></p>
+</main>
+</body>
+</html>

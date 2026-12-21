@@ -14,6 +14,8 @@ Run `python build.py` with `requirements.txt` installed to regenerate static pag
 
 ## Share an X post from your phone
 
+On iPhone, [set up Share to Homepage](https://seanyim.github.io/iphone-share.html) to publish directly from the iOS Share menu. The steps below also work from a browser.
+
 Copy the link to a public post in X. Open [Share an X post](https://github.com/Seanyim/seanyim.github.io/actions/workflows/share-x-post.yml) in your phone’s browser while signed in to GitHub. Tap **Run workflow**, paste the link under **Public X post link**, and tap **Run workflow** again. For a repost, copy the original post’s link and tick the repost box. The optional comment is public.
 
 The share appears as an embedded post on the homepage and in the Tweets archive once GitHub serves the updated feed. The workflow requires GitHub write access and uses the free public embeds.
@@ -26,6 +28,4 @@ In a blog post or project’s Markdown, paste each URL on its own line with a bl
 
 ## X sidebar sync
 
-The **Sync public X feed** workflow reads @SeanYahn_X once daily. To activate it, create or select an app in the X Developer Console with API access, then add the app-only bearer token as the repository Actions secret `X_BEARER_TOKEN`. Only add the secret if you approve X API usage for the daily sync.
-
-The workflow caches public post IDs and dates, including repost links, in `data/x-feed.json`. The live sidebar reads that file. It uses the existing curated posts while the cache is empty. Use **Actions → Sync public X feed → Run workflow** for the first refresh.
+The paid **Sync public X feed** workflow is disabled. The homepage uses the free individual X embeds published through the site editor or the phone-sharing workflow.
