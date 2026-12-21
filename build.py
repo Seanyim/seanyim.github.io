@@ -5,6 +5,9 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markdown_it import MarkdownIt
+from markdown_it.token import Token
+
+from media import media_source
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ("profile", "blogs", "projects", "tweets")
@@ -34,14 +37,26 @@ def web_url(value):
     return parsed.scheme in ("https", "http") and bool(parsed.hostname)
 
 
-def x_post_url(value):
-    if not isinstance(value, str):
-        return ""
-    match = re.fullmatch(
-        r"https://(?:www\.)?(?:x\.com|twitter\.com)/([A-Za-z0-9_]{1,15}|i/web)/status/(\d{1,22})/?(?:[?#].*)?",
-        value.strip(), flags=re.ASCII | re.IGNORECASE,
-    )
-    return f"https://x.com/{match[1]}/status/{match[2]}" if match else ""
+def render_markdown(text):
+    env = {}
+    tokens = markdown.parse(text, env)
+    rendered = []
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        if token.type == "paragraph_open" and token.level == 0 and index + 2 < len(tokens):
+            inline, close = tokens[index + 1 : index + 3]
+            if inline.type == "inline" and close.type == "paragraph_close":
+                media = media_source(inline.content)
+                if media:
+                    block = Token("html_block", "", 0)
+                    block.content = templates.get_template("media.html").render(media=media) + "\n"
+                    rendered.append(block)
+                    index += 3
+                    continue
+        rendered.append(token)
+        index += 1
+    return markdown.renderer.render(rendered, markdown.options, env)
 
 
 templates.filters["web_url"] = web_url
@@ -68,22 +83,24 @@ def page_context(page, content, preview=False):
     navigation = json.loads((ROOT / "data/navigation.json").read_text(encoding="utf-8"))
     projects = sorted(content["projects"], key=lambda item: item.get("date", ""), reverse=True)
     blogs = sorted(content["blogs"], key=lambda item: item.get("date", ""), reverse=True)
-    notes = [
-        {**item, "x_post_url": x_post_url(item.get("x_post_url", ""))}
-        for item in content["tweets"]
-    ]
+    notes = content["tweets"]
+    if page in ("index.html", "tweets.html"):
+        notes = [
+            {**item, "embed": media_source(item.get("media_url") or item.get("x_post_url"))}
+            for item in notes
+        ]
     return {
         **content,
         "navigation": navigation,
         "active_page": Path(page).stem,
         "preview": preview,
         "projects": [
-            {**item, "html": markdown.render(item.get("details") or item.get("description", "")),
+            {**item, "html": render_markdown(item.get("details") or item.get("description", "")),
              "link": item.get("link", "") if web_url(item.get("link")) else ""}
             for item in projects
         ] if page == "work.html" else projects,
         "blogs": [
-            {**item, "html": markdown.render(item.get("content", ""))}
+            {**item, "html": render_markdown(item.get("content", ""))}
             for item in blogs
         ] if page == "blogs.html" else blogs,
         "tweets": notes,

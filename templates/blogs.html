@@ -219,6 +219,7 @@
     </div>
 </dialog>
 
+<script src="./assets/js/x-post.js?v=10" defer></script>
 <script>
     const blogsData = {{ blogs| tojson }};
     let currentSharedBlog = null;
@@ -238,6 +239,7 @@
         }
 
         modal.showModal();
+        window.observeXPosts?.(modal);
     }
 
     function closeBlogModal() {
