@@ -17,3 +17,9 @@ Run `python build.py` with `requirements.txt` installed to regenerate static pag
 The editor supports public X posts, YouTube videos (including Shorts), Vimeo videos, Spotify media, and direct HTTPS links to supported images, audio, and video files.
 
 In a blog post or project’s Markdown, paste each URL on its own line with a blank line above and below. Use regular Markdown link syntax for links you want to keep as text. Use Markdown image syntax if you want to supply alt text for an image.
+
+## X sidebar sync
+
+The **Sync public X feed** workflow reads @SeanYahn_X once daily. To activate it, create or select an app in the X Developer Console with API access, then add the app-only bearer token as the repository Actions secret `X_BEARER_TOKEN`. Only add the secret if you approve X API usage for the daily sync.
+
+The workflow caches public post IDs and dates, including repost links, in `data/x-feed.json`. The live sidebar reads that file. It uses the existing curated posts while the cache is empty. Use **Actions → Sync public X feed → Run workflow** for the first refresh.

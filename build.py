@@ -123,8 +123,16 @@ def page_context(page, content, preview=False):
             {**item, "embed": media_source(item.get("media_url") or item.get("x_post_url"))}
             for item in notes
         ]
+    featured = []
+    if page == "index.html":
+        recent = {item["id"]: item for item in projects}
+        for selected_id in (7, 3, 5):
+            if selected_id in recent:
+                item = recent[selected_id]
+                featured.append(entry_preview(item, item.get("details") or item.get("description", "")))
     return {
         **content,
+        "featured_projects": featured,
         "navigation": navigation,
         "active_page": Path(page).stem,
         "preview": preview,

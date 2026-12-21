@@ -1,0 +1,36 @@
+name: Sync public X feed
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-x-feed
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public posts
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python3 scripts/update_x_feed.py
+      - name: Save updated feed
+        run: |
+          if git diff --quiet -- data/x-feed.json; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/x-feed.json
+          git commit -m "Refresh public X feed"
+          git pull --rebase origin main
+          git push origin HEAD:main
