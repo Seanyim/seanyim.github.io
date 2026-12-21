@@ -13,6 +13,14 @@ function loadXPost(post) {
     const frame = document.createElement('iframe');
     frame.title = 'Embedded tweet from X';
     frame.referrerPolicy = 'strict-origin';
+    window.addEventListener('message', event => {
+        if (event.origin !== url.origin || event.source !== frame.contentWindow) return;
+        const resize = event.data?.['twttr.embed'];
+        if (resize?.method !== 'twttr.private.resize') return;
+        const height = resize.params?.[0]?.height;
+        if (!Number.isFinite(height) || height < 1 || height > 10000) return;
+        frame.style.height = `${Math.ceil(height)}px`;
+    });
     // X runs in its own origin, outside both the public site and the private editor.
     frame.src = url.href;
     post.append(frame);
