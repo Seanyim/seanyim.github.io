@@ -1,4 +1,5 @@
 import json
+from html import escape
 from html.parser import HTMLParser
 import re
 from urllib.parse import urlsplit
@@ -14,10 +15,24 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ("profile", "blogs", "projects", "tweets")
 PAGES = {
     "index.html": "home.html",
-    "work.html": "work.html",
-    "blogs.html": "blogs.html",
+    "work.html": "archive.html",
+    "blogs.html": "archive.html",
     "tweets.html": "tweets.html",
 }
+ARCHIVES = {
+    "work.html": {
+        "section": "projects", "prefix": "project", "title": "Projects", "title_zh": "项目",
+        "lead": "Projects in networking, research software, and ASIC design.",
+        "lead_zh": "网络、研究软件和 ASIC 设计项目。",
+    },
+    "blogs.html": {
+        "section": "blogs", "prefix": "writing", "title": "Writing", "title_zh": "写作",
+        "lead": "Notes on investing, networks, software, and chip design.",
+        "lead_zh": "关于投资、网络、软件和芯片设计的笔记。",
+    },
+}
+READER_NAME = re.compile(r"(project|writing)-(-?[0-9]+)\.html")
+
 templates = Environment(
     loader=FileSystemLoader(ROOT / "templates"),
     autoescape=select_autoescape(("html",)),
@@ -38,13 +53,44 @@ def web_url(value):
     return parsed.scheme in ("https", "http") and bool(parsed.hostname)
 
 
-def render_markdown(text):
+def reader_url(archive_page, entry_id, preview=False):
+    return f"{'/preview' if preview else ''}/read/{ARCHIVES[archive_page]['prefix']}-{entry_id}.html"
+
+
+def article_source(text):
+    # Medium exports repeat the truncated preview immediately before the opening paragraph.
+    first, separator, rest = text.partition("\n\n")
+    summary = " ".join(first.split()).rstrip("… .")
+    if separator and first.endswith(("…", "...")) and summary and " ".join(rest.split()).startswith(summary):
+        return rest
+    return text
+
+
+def article_tokens(children, preview):
+    for token in children:
+        attr = {"image": "src", "link_open": "href"}.get(token.type)
+        if not attr:
+            continue
+        url = token.attrGet(attr) or ""
+        if url.startswith(("./assets/", "assets/")):
+            token.attrSet(attr, "/" + url.removeprefix("./"))
+        if attr == "href":
+            legacy = re.fullmatch(r"(?:\./|/)?(work\.html|blogs\.html)\?id=(-?[0-9]+)", url)
+            if legacy:
+                token.attrSet(attr, reader_url(legacy[1], legacy[2], preview))
+
+
+def render_markdown(text, *, article=False, preview=False):
     env = {}
     tokens = markdown.parse(text, env)
     rendered = []
     index = 0
     while index < len(tokens):
         token = tokens[index]
+        if article and token.type in {"heading_open", "heading_close"} and token.tag == "h1":
+            token.tag = "h2"
+        if article and token.children:
+            article_tokens(token.children, preview)
         if token.type == "paragraph_open" and token.level == 0 and index + 2 < len(tokens):
             inline, close = tokens[index + 1 : index + 3]
             if inline.type == "inline" and close.type == "paragraph_close":
@@ -55,6 +101,21 @@ def render_markdown(text):
                     rendered.append(block)
                     index += 3
                     continue
+                if article:
+                    children = inline.children or []
+                    article_tokens(children, preview)
+                    kinds = [child.type for child in children]
+                    if kinds in (["image"], ["link_open", "image", "link_close"]):
+                        image = children[0] if kinds == ["image"] else children[1]
+                        image.attrSet("loading", "lazy")
+                        caption = markdown.renderer.renderInlineAsText(image.children or [], markdown.options, env)
+                        image_html = markdown.renderer.renderInline(children, markdown.options, env)
+                        block = Token("html_block", "", 0)
+                        figcaption = f"<figcaption>{escape(caption)}</figcaption>" if caption.strip() else ""
+                        block.content = f"<figure>{image_html}{figcaption}</figure>\n"
+                        rendered.append(block)
+                        index += 3
+                        continue
         rendered.append(token)
         index += 1
     return markdown.renderer.render(rendered, markdown.options, env)
@@ -106,8 +167,8 @@ class CardContent(HTMLParser):
             self.paragraph = None
 
 
-def entry_preview(entry, text):
-    output = render_markdown(text)
+def entry_preview(entry, text, *, article=False, preview=False):
+    output = render_markdown(text, article=article, preview=preview)
     card = CardContent()
     card.feed(output)
     return {**entry, "html": output, "card_image": card.image, "excerpt": card.excerpt}
@@ -128,26 +189,39 @@ def page_context(page, content, preview=False):
         recent = {item["id"]: item for item in projects}
         for selected_id in (7, 3, 5):
             if selected_id in recent:
-                item = recent[selected_id]
-                featured.append(entry_preview(item, item.get("details") or item.get("description", "")))
+                featured.append(archive_entry("work.html", recent[selected_id], preview))
+        blogs = [{**post, "article_url": reader_url("blogs.html", post["id"], preview)} for post in blogs]
+    archive = ARCHIVES.get(page)
+    entries = []
+    if archive:
+        source = projects if page == "work.html" else blogs
+        entries = [archive_entry(page, item, preview) for item in source]
     return {
         **content,
         "featured_projects": featured,
         "navigation": navigation,
         "active_page": Path(page).stem,
         "preview": preview,
-        "projects": [
-            {**entry_preview(item, item.get("details") or item.get("description", "")),
-             "link": item.get("link", "") if web_url(item.get("link")) else ""}
-            for item in projects
-        ] if page == "work.html" else projects,
-        "blogs": [
-            entry_preview(item, item.get("content", ""))
-            for item in blogs
-        ] if page == "blogs.html" else blogs,
+        "page_root": "/preview/" if preview else "/",
+        "projects": projects,
+        "blogs": blogs,
+        "archive": archive,
+        "archive_entries": entries,
         "tweets": notes,
         "home_notes": sorted(notes, key=lambda item: item.get("date", ""), reverse=True)[:3],
     }
+
+
+def archive_entry(page, entry, preview=False):
+    text = (entry.get("details") or entry.get("description", "")) if page == "work.html" else article_source(entry.get("content", ""))
+    item = entry_preview(entry, text, article=True, preview=preview)
+    cover = item.get("card_cover") or item.get("cover_url") or ""
+    if cover.startswith(("./assets/", "assets/")):
+        cover = "/" + cover.removeprefix("./")
+    item["cover"] = cover
+    item["article_url"] = reader_url(page, entry["id"], preview)
+    item["link"] = item.get("link", "") if web_url(item.get("link", "")) else ""
+    return item
 
 
 def render_page(page, content, preview=False):
@@ -155,11 +229,52 @@ def render_page(page, content, preview=False):
     return re.sub(r"(?m)^[ \t]+$", "", output)
 
 
+def render_article(page, item, content, preview=False):
+    context = page_context("read", content, preview)
+    context["active_page"] = Path(page).stem
+    output = templates.get_template("article.html").render(
+        **context, reader=archive_entry(page, item, preview), archive_page=page, collection=ARCHIVES[page]
+    )
+    return re.sub(r"(?m)^[ \t]+$", "", output)
+
+
+def render_reader(filename, content, preview=False):
+    match = READER_NAME.fullmatch(filename)
+    if match:
+        for page, collection in ARCHIVES.items():
+            if collection["prefix"] == match[1]:
+                for item in content[collection["section"]]:
+                    if str(item["id"]) == match[2]:
+                        return render_article(page, item, content, preview)
+    return None
+
+
+def render_site(content):
+    public = public_content(content)
+    pages = {page: render_page(page, public) for page in PAGES}
+    for page, archive in ARCHIVES.items():
+        for item in public[archive["section"]]:
+            path = reader_url(page, item["id"]).lstrip("/")
+            pages[path] = render_article(page, item, public)
+    return pages
+
+
+def obsolete_readers(root, pages):
+    return [
+        path for path in (root / "read").glob("*.html")
+        if READER_NAME.fullmatch(path.name) and path.is_file() and f"read/{path.name}" not in pages
+    ]
+
+
 def build():
-    content = public_content(load_content())
-    for page in PAGES:
-        (ROOT / page).write_text(render_page(page, content), encoding="utf-8", newline="\n")
-        print(f"Generated {page}")
+    pages = render_site(load_content())
+    for name, html in pages.items():
+        path = ROOT / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(html, encoding="utf-8", newline="\n")
+        print(f"Generated {name}")
+    for path in obsolete_readers(ROOT, pages):
+        path.unlink()
 
 
 if __name__ == "__main__":

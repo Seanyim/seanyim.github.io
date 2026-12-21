@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Sean's Space{% endblock %}</title>
-    <link rel="stylesheet" href="./assets/css/apple-style.css?v=5">
+    <link rel="stylesheet" href="/assets/css/apple-style.css?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -89,9 +89,9 @@
             <!-- Logo Removed as per user request -->
             <!-- <a href="/" class="nav-logo">...</a> -->
 {% block nav_brand %}{% endblock %}            <div class="nav-links">
-{% block nav_links %}                <a href="index.html" class="nav-link {% if active_page == 'index' %}active{% endif %}" data-zh="首页">Home</a>
-                <a href="work.html" class="nav-link {% if active_page == 'work' %}active{% endif %}" data-zh="项目">Projects</a>
-                <a href="blogs.html" class="nav-link {% if active_page == 'blogs' %}active{% endif %}" data-zh="写作">Writing</a>
+{% block nav_links %}                <a href="{{ page_root|default("/") }}index.html" class="nav-link {% if active_page == 'index' %}active{% endif %}" data-zh="首页">Home</a>
+                <a href="{{ page_root|default("/") }}work.html" class="nav-link {% if active_page == 'work' %}active{% endif %}" data-zh="项目">Projects</a>
+                <a href="{{ page_root|default("/") }}blogs.html" class="nav-link {% if active_page == 'blogs' %}active{% endif %}" data-zh="写作">Writing</a>
 {% endblock %}                <div class="dropdown" id="theme-dropdown-container">
                     <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Appearance and language" data-zh-label="外观与语言" aria-expanded="false" aria-controls="theme-dropdown">
                         <svg id="theme-icon-system" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>

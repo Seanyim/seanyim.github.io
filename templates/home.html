@@ -53,7 +53,7 @@
             <h2 id="writing-title" data-zh="写作">Writing</h2>
             <ul>
 {% for post in blogs[:3] %}
-                <li><a class="home-inline-link" href="blogs.html?id={{ post.id }}">{{ post.title }} <span aria-hidden="true">→</span></a></li>
+                <li><a class="home-inline-link" href="{{ post.article_url }}">{{ post.title }} <span aria-hidden="true">→</span></a></li>
 {% else %}
                 <li><a class="home-inline-link" href="blogs.html"><span data-zh="文章归档">Blog archive</span> <span aria-hidden="true">→</span></a></li>
 {% endfor %}
@@ -90,7 +90,7 @@
         <ul>
         {% for project in featured_projects %}
             <li>
-                <a href="work.html?id={{ project.id }}">
+                <a href="{{ project.article_url }}">
                     {% if loop.first and project.card_cover %}
                     <img class="home-project-figure entry-cover" src="{{ project.card_cover }}" alt="" width="1000" height="600" loading="lazy">
                     {% elif loop.first and project.card_image %}

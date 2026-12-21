@@ -12,7 +12,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from build import CONTENT, PAGES, ROOT, load_content, page_context, public_content, render_page, templates
+from build import (
+    CONTENT, PAGES, ROOT, load_content, obsolete_readers, page_context,
+    public_content, render_page, render_reader, render_site, templates,
+)
 from media import media_source, x_post_url
 
 EDITOR_PORT = 8000
@@ -170,6 +173,22 @@ def preview(page: str = "index.html"):
     return HTMLResponse(render_page(page, editor_state()["content"], preview=True), headers=NO_STORE)
 
 
+@app.get("/preview/read/{filename}", response_class=HTMLResponse)
+def preview_reader(filename: str):
+    html = render_reader(filename, editor_state()["content"], preview=True)
+    if html is None:
+        raise HTTPException(404)
+    return HTMLResponse(html, headers=NO_STORE)
+
+
+@app.get("/read/{filename}", response_class=HTMLResponse)
+def public_reader(filename: str):
+    html = render_reader(filename, public_content(load_content()))
+    if html is None:
+        raise HTTPException(404)
+    return HTMLResponse(html)
+
+
 def prepare_files(content):
     ready = public_content(content)
     media = {}
@@ -186,7 +205,9 @@ def prepare_files(content):
         serialized = json.dumps(value, ensure_ascii=False)
         ready[section] = json.loads(MEDIA_REFERENCE.sub(public_image, serialized))
 
-    files = {**media, **{ROOT / page: render_page(page, ready).encode("utf-8") for page in PAGES}}
+    pages = render_site(ready)
+    files = {**media, **{ROOT / name: html.encode("utf-8") for name, html in pages.items()}}
+    files.update({path: None for path in obsolete_readers(ROOT, pages)})
     files.update({ROOT / "data" / f"{name}.json": json_bytes(value) for name, value in ready.items()})
     return ready, files
 
@@ -208,7 +229,10 @@ def prepare_site(update: Revision):
         try:
             for path, value in planned.items():
                 if value != originals[path]:
-                    atomic_write(path, value)
+                    if value is None:
+                        path.unlink()
+                    else:
+                        atomic_write(path, value)
                     written.append(path)
         except OSError as error:
             for path in reversed(written):

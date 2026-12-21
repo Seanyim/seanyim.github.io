@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ archive.title }} · {{ profile.name }}{% endblock %}
+{% block page_head %}
+<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+{% endblock %}
+
+{% block content %}
+<section class="archive-page" aria-labelledby="archive-title">
+    <header class="archive-heading">
+        <h1 id="archive-title" data-zh="{{ archive.title_zh }}">{{ archive.title }}</h1>
+        <p data-zh="{{ archive.lead_zh }}">{{ archive.lead }}</p>
+    </header>
+
+    {% if archive_entries %}
+    <div class="archive-tools" role="search">
+        <label class="archive-search" for="archive-search">
+            <span class="visually-hidden" data-zh="搜索">Search</span>
+            <input id="archive-search" type="search" placeholder="Search {{ archive.title|lower }}…" data-zh-placeholder="搜索{{ archive.title_zh }}…" autocomplete="off">
+        </label>
+        <label class="archive-category" for="archive-category">
+            <span class="visually-hidden" data-zh="分类">Category</span>
+            <select id="archive-category">
+                <option value="" data-zh="所有分类">All categories</option>
+                {% for category, _ in archive_entries|groupby('category', default='') %}
+                {% if category %}<option>{{ category }}</option>{% endif %}
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+
+    <ul class="archive-list">
+        {% for entry in archive_entries %}
+        <li data-category="{{ entry.category|default('') }}">
+            <a class="archive-entry" href="{{ entry.article_url }}" data-entry-id="{{ entry.id }}">
+                <div class="archive-entry-copy">
+                    <div class="entry-meta">
+                        {% if entry.category %}<span>{{ entry.category }}</span>{% endif %}
+                        {% if entry.date %}<time datetime="{{ entry.date[:10] }}">{{ entry.date[:10] }}</time>{% endif %}
+                        {% if preview and entry.status == "draft" %}<span class="editor-state" data-zh="草稿">Draft</span>{% endif %}
+                    </div>
+                    <h2>{{ entry.title }}</h2>
+                    {% set summary = (entry.description or entry.excerpt) if archive.section == "projects" else entry.excerpt %}
+                    {% if summary %}<p>{{ summary }}</p>{% endif %}
+                </div>
+                {% if entry.cover or entry.card_image %}
+                <img class="archive-thumb" src="{{ entry.cover or entry.card_image.src }}" alt="" width="200" height="120" loading="lazy">
+                {% endif %}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    <p id="archive-empty" class="archive-empty" role="status" data-zh="未找到匹配条目。" hidden>No matching entries.</p>
+    {% else %}
+    <p class="archive-empty" data-zh="暂无发布内容。">No published entries yet.</p>
+    {% endif %}
+</section>
+<script src="/assets/js/archive.js?v=1" defer></script>
+{% endblock %}

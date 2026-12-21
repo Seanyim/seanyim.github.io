@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock-Ward · Sean Yim</title>
+    <link rel="stylesheet" href="/assets/css/apple-style.css?v=5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        // Init theme immediately to prevent flash
+        const savedTheme = localStorage.getItem('theme') || 'system';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        if (savedTheme === 'system') {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+            if (prefersDark.matches) {
+                document.documentElement.classList.add('system-dark');
+            }
+        }
+    </script>
+    <style>
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px);
+            z-index: 1000; display: none; opacity: 0; transition: opacity 0.3s ease;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content {
+            background: var(--color-bg-card); border: 1px solid var(--color-border);
+            border-radius: 16px; padding: 2rem; max-width: 800px; width: 100%;
+            max-height: 90vh; overflow-y: auto; position: relative;
+            transform: scale(0.95); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-close {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            background: rgba(255,255,255,0.1); border: none; border-radius: 50%;
+            width: 32px; height: 32px; color: var(--color-text-primary);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .modal-close:hover { background: rgba(255,255,255,0.2); }
+
+        /* Filter Chips */
+        .filter-container { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 1rem; margin-bottom: 2rem; -webkit-overflow-scrolling: touch; }
+        .filter-chip {
+            padding: 0.5rem 1rem; border-radius: 9999px; background: rgba(255,255,255,0.05);
+            border: 1px solid var(--color-border); color: var(--color-text-secondary);
+            font-size: 14px; cursor: pointer; white-space: nowrap; transition: all 0.2s;
+        }
+        .filter-chip:hover, .filter-chip.active {
+            background: rgba(34,197,94,0.15); color: var(--color-accent); border-color: var(--color-accent);
+        }
+
+        /* Dropdown Styles */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-menu {
+            display: none; position: absolute; right: 0; top: 100%; margin-top: 0.5rem;
+            background: var(--color-bg-card); border: 1px solid var(--color-border);
+            border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            padding: 0.5rem; z-index: 2000; min-width: 150px;
+            backdrop-filter: blur(10px);
+            opacity: 0; transform: translateY(-10px); transition: opacity 0.2s, transform 0.2s;
+        }
+        .dropdown.open .dropdown-menu { display: block; opacity: 1; transform: translateY(0); }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+            color: var(--color-text-primary); text-decoration: none; border-radius: 8px;
+            cursor: pointer; transition: background 0.2s; font-size: 14px;
+            width: 100%; border: 0; background: transparent; font-family: inherit; text-align: left;
+        }
+        .dropdown-item:hover, .dropdown-item.active { background: rgba(255,255,255,0.05); }
+        .dropdown-item.active { color: var(--color-accent); }
+        .dropdown-item svg { width: 16px; height: 16px; opacity: 0.7; }
+        .dropdown-item.active svg { opacity: 1; stroke: var(--color-accent); }
+    </style>
+    <link rel="stylesheet" href="/assets/css/theme.css?v=10">
+    <script src="/assets/js/site-language.js?v=1" defer></script>
+    <script src="/assets/js/site-motion.js?v=1" defer></script>
+<meta name="description" content="A local, bilingual equity-research terminal that compares providers and shows where each financial figure came from.">
+<meta property="og:title" content="Stock-Ward">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo Removed as per user request -->
+            <!-- <a href="/" class="nav-logo">...</a> -->
+            <div class="nav-links">
+                <a href="/index.html" class="nav-link " data-zh="首页">Home</a>
+                <a href="/work.html" class="nav-link active" data-zh="项目">Projects</a>
+                <a href="/blogs.html" class="nav-link " data-zh="写作">Writing</a>
+                <div class="dropdown" id="theme-dropdown-container">
+                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Appearance and language" data-zh-label="外观与语言" aria-expanded="false" aria-controls="theme-dropdown">
+                        <svg id="theme-icon-system" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                        <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                    </button>
+                    <div class="dropdown-menu" id="theme-dropdown">
+                        <p class="settings-label" data-zh="主题">Theme</p>
+                        <button type="button" class="dropdown-item" onclick="setTheme('system')" data-theme-val="system">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            <span data-zh="跟随系统">System</span>
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="setTheme('light')" data-theme-val="light">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                            <span data-zh="浅色">Light</span>
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="setTheme('dark')" data-theme-val="dark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                            <span data-zh="深色">Dark</span>
+                        </button>
+                        <div class="settings-language" role="group" aria-labelledby="settings-language-label">
+                            <p class="settings-label" id="settings-language-label" data-zh="语言">Language</p>
+                            <button type="button" class="dropdown-item" data-site-language="en" aria-pressed="true" lang="en">English</button>
+                            <button type="button" class="dropdown-item" data-site-language="zh-CN" aria-pressed="false" lang="zh-CN">简体中文</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+        <main class="main-content">
+        <article class="reader">
+    <header class="reader-header">
+        <a class="reader-back" href="/work.html">
+            <span aria-hidden="true">←</span>
+            <span data-zh="返回项目">Back to Projects</span>
+        </a>
+        <div class="entry-meta reader-meta">
+            <span>Research Tools</span>                                </div>
+        <h1>Stock-Ward</h1>
+                <p class="reader-deck">A local, bilingual equity-research terminal that compares providers and shows where each financial figure came from.</p>
+                <p class="reader-byline">Sean Yim</p>
+    </header>
+
+        <img class="reader-cover" src="/assets/img/covers/stock-ward.webp" alt="" width="1000" height="600" fetchpriority="high">
+
+    <div class="article-prose">
+        <h2>Keeping a financial input traceable</h2>
+<p>Stock-Ward puts company statements, watchlists and valuation models in one workspace. I built it around a practical research problem. When two providers give different figures for the same company and period, I want to see which source supplied each one and where to check the underlying statement. The data-quality view compares metrics and reporting periods across providers such as SEC EDGAR, Nasdaq and yfinance.</p>
+<figure><a href="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png"><img src="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png" alt="Stock-Ward’s public NVDA dataset showing first-quarter revenue and net income in fiscal 2025 and 2026" loading="lazy" /></a><figcaption>Stock-Ward’s public NVDA dataset showing first-quarter revenue and net income in fiscal 2025 and 2026</figcaption></figure>
+<h2>A comparison from the bundled dataset</h2>
+<p>I plotted NVIDIA’s Q1 records for fiscal 2025 and 2026 from the public JSON snapshot and checked the plotted figures against NVIDIA’s release. Both groups use USD billions and the same fiscal quarter. Watching the fiscal label matters because NVIDIA’s fiscal 2026 first quarter ended in April 2025. The repository also stores half-year and year-to-date totals, which are useful for a separate comparison with matched periods.</p>
+<p>FastAPI and SQLite handle the local research data. I can inspect a statement behind an input, then carry the chosen value into a valuation and see how the result changes with the other assumptions. The interface can run in a browser or a desktop window with English and Chinese support.</p>
+<h2>How a disputed figure affects a model</h2>
+<p>I start with one ticker, a metric and a fiscal period. If two providers disagree, the Data Quality view shows the underlying observations and their provenance. The repository documents a consensus priority of SEC EDGAR, then Nasdaq, then yfinance. A consensus value can be convenient when building a model, and the underlying figures stay available for review.</p>
+<p>The valuation tools answer different questions. In a forward discounted cash-flow model I supply assumptions about growth and discount rates, then inspect the implied value. In a reverse DCF I start from a market price and ask what growth assumptions it implies. Keeping those calculations next to the reporting-period checks makes it easier to notice a mismatched input before spending time adjusting model assumptions.</p>
+<p><a href="https://github.com/Seanyim/Stock-Ward/blob/main/README.md">Stock-Ward README</a> · <a href="https://github.com/Seanyim/Stock-Ward/blob/4647a4b55332121f1a7bc37dcd319bb139a461f0/financial_data.json">Public JSON used for the figure</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026">NVIDIA fiscal 2026 Q1 release</a></p>
+
+    </div>
+
+    <footer class="reader-footer">
+                <a href="https://github.com/Seanyim/Stock-Ward" data-zh="查看项目来源">View project source <span aria-hidden="true">↗</span></a>
+                <button type="button" data-copy-entry data-zh="复制链接">Copy link</button>
+        <span data-copy-status role="status"></span>
+    </footer>
+</article>
+<script src="/assets/js/x-post.js?v=10" defer></script>
+<script src="/assets/js/reader.js?v=1" defer></script>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Sean Yim. Crafted with ❤️ and Python.</p>        </div>
+    </footer>
+
+    <!-- Global Modal -->
+    <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(contentHtml) {
+            const modal = document.getElementById('modal');
+            const body = document.getElementById('modal-body');
+            body.innerHTML = contentHtml;
+            modal.style.display = 'flex';
+            requestAnimationFrame(() => modal.classList.add('active'));
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== event.currentTarget && !event.target.classList.contains('modal-close')) return;
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // Filter Logic
+        function filterItems(category, itemSelector) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+
+            const items = document.querySelectorAll(itemSelector);
+            items.forEach(item => {
+                const itemCat = item.dataset.category;
+                if (category === 'all' || itemCat === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleThemeDropdown(event) {
+            const isOpen = document.getElementById('theme-dropdown-container').classList.toggle('open');
+            document.getElementById('theme-toggle').setAttribute('aria-expanded', String(isOpen));
+            event.stopPropagation();
+        }
+
+        function closeThemeDropdown() {
+            document.getElementById('theme-dropdown-container').classList.remove('open');
+            document.getElementById('theme-toggle').setAttribute('aria-expanded', 'false');
+        }
+
+        document.getElementById('theme-dropdown-container').addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && this.classList.contains('open')) {
+                closeThemeDropdown();
+                document.getElementById('theme-toggle').focus();
+            }
+        });
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('theme-dropdown-container');
+            if (dropdown && !dropdown.contains(event.target)) {
+                closeThemeDropdown();
+            }
+        });
+
+        const prefersDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        prefersDarkMedia.addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'system' || !localStorage.getItem('theme')) {
+                if (e.matches) {
+                    document.documentElement.classList.add('system-dark');
+                } else {
+                    document.documentElement.classList.remove('system-dark');
+                }
+            }
+        });
+
+        // Theme Toggle Logic
+        function updateThemeIcon() {
+            const currentTheme = localStorage.getItem('theme') || 'system';
+            document.querySelectorAll('[data-theme-val]').forEach(el => el.classList.remove('active'));
+            const activeItem = document.querySelector(`.dropdown-item[data-theme-val="${currentTheme}"]`);
+            if (activeItem) activeItem.classList.add('active');
+
+            document.getElementById('theme-icon-moon').style.display = 'none';
+            document.getElementById('theme-icon-sun').style.display = 'none';
+            document.getElementById('theme-icon-system').style.display = 'none';
+
+            if (currentTheme === 'light') {
+                document.getElementById('theme-icon-sun').style.display = 'block';
+            } else if (currentTheme === 'dark') {
+                document.getElementById('theme-icon-moon').style.display = 'block';
+            } else {
+                document.getElementById('theme-icon-system').style.display = 'block';
+            }
+        }
+
+        function setTheme(newTheme) {
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+
+            if (newTheme === 'system') {
+                if (prefersDarkMedia.matches) {
+                    document.documentElement.classList.add('system-dark');
+                } else {
+                    document.documentElement.classList.remove('system-dark');
+                }
+            } else {
+                document.documentElement.classList.remove('system-dark');
+            }
+
+            updateThemeIcon();
+            closeThemeDropdown();
+            document.getElementById('theme-toggle').focus();
+        }
+
+        function toggleSearch() {
+            const wrapper = document.getElementById('search-wrapper');
+            const input = document.getElementById('search-input');
+            if (!wrapper || !input) return;
+
+            if (wrapper.classList.contains('active')) {
+                wrapper.classList.remove('active');
+                input.value = "";
+                // Trigger search to reset view
+                if (typeof performSearch === 'function') performSearch();
+                input.blur();
+            } else {
+                wrapper.classList.add('active');
+                setTimeout(() => input.focus(), 100);
+            }
+        }
+
+        function handleSearchBlur() {
+            const wrapper = document.getElementById('search-wrapper');
+            const input = document.getElementById('search-input');
+            if (!wrapper || !input) return;
+
+            if (input.value === "") {
+                wrapper.classList.remove('active');
+            }
+        }
+
+        // Run once on mount to set correct icon
+        updateThemeIcon();
+    </script>
+</body>
+</html>

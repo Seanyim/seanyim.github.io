@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ reader.title }} · {{ profile.name }}{% endblock %}
+{% block page_head %}
+<meta name="description" content="{{ (reader.description or reader.excerpt)|truncate(170) }}">
+<meta property="og:title" content="{{ reader.title }}">
+<meta property="og:type" content="article">
+{% if preview %}<meta name="robots" content="noindex">{% endif %}
+<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+{% endblock %}
+
+{% block content %}
+<article class="reader">
+    <header class="reader-header">
+        <a class="reader-back" href="{{ page_root }}{{ archive_page }}">
+            <span aria-hidden="true">←</span>
+            <span data-zh="返回{{ collection.title_zh }}">Back to {{ collection.title }}</span>
+        </a>
+        <div class="entry-meta reader-meta">
+            {% if reader.category %}<span>{{ reader.category }}</span>{% endif %}
+            {% if reader.date %}<time datetime="{{ reader.date[:10] }}">{{ reader.date[:10] }}</time>{% endif %}
+            {% if preview and reader.status == "draft" %}<span class="editor-state" data-zh="草稿">Draft</span>{% endif %}
+        </div>
+        <h1>{{ reader.title }}</h1>
+        {% if collection.section == "projects" and reader.description %}
+        <p class="reader-deck">{{ reader.description }}</p>
+        {% endif %}
+        <p class="reader-byline">{{ profile.name }}</p>
+    </header>
+
+    {% if reader.cover %}
+    <img class="reader-cover" src="{{ reader.cover }}" alt="" width="1000" height="600" fetchpriority="high">
+    {% endif %}
+
+    <div class="article-prose">
+        {{ reader.html|safe }}
+    </div>
+
+    <footer class="reader-footer">
+        {% if reader.link %}
+        <a href="{{ reader.link }}" data-zh="查看项目来源">View project source <span aria-hidden="true">↗</span></a>
+        {% endif %}
+        <button type="button" data-copy-entry data-zh="复制链接">Copy link</button>
+        <span data-copy-status role="status"></span>
+    </footer>
+</article>
+<script src="/assets/js/x-post.js?v=10" defer></script>
+<script src="/assets/js/reader.js?v=1" defer></script>
+{% endblock %}
