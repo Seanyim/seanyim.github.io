@@ -4,7 +4,7 @@
 
 .home-columns {
     display: grid;
-    grid-template-columns: minmax(17rem, .75fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(19rem, .75fr) minmax(0, 1.5fr);
     gap: clamp(1.5rem, 5vw, 4rem);
     align-items: start;
 }
@@ -49,3 +49,7 @@
     .home-columns { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+@media (max-width: 380px) {
+    .home-tweets { padding-inline: .65rem; }
+}
