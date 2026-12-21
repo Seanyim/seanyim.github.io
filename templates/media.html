@@ -1,0 +1,17 @@
+{% if media.kind == "x" %}
+    {% include "x-post.html" %}
+{% else %}
+<div class="media-embed media-embed--{{ media.kind }}">
+    {% if media.kind in ("player", "spotify") %}
+    <iframe src="{{ media.src }}" title="{{ media.label }} player" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    {% elif media.kind == "image" %}
+    <img src="{{ media.src }}" alt="Shared image" loading="lazy">
+    {% elif media.kind == "audio" %}
+    <audio src="{{ media.src }}" controls preload="none"></audio>
+    {% elif media.kind == "video" %}
+    <video src="{{ media.src }}" controls preload="none" playsinline></video>
+    {% endif %}
+    <a href="{{ media.url }}" target="_blank" rel="noopener noreferrer">Open {{ media.label }} ↗</a>
+</div>
+{% endif %}

@@ -475,11 +475,11 @@
         <div class="card" style="margin-bottom: 2rem;">
             <h3>Post Tweet</h3>
             <div class="form-group">
-                <textarea id="new-tweet-content" placeholder="Write a tweet or share a public X post" class="form-input" rows="5"
+                <textarea id="new-tweet-content" placeholder="Write a tweet or share media" class="form-input" rows="5"
                     style="resize: vertical; font-size: 16px; line-height: 1.6; padding: 16px; font-family: 'Space Mono', monospace;"></textarea>
-                <label for="new-note-x-url">Public X post URL (optional)</label>
-                <input type="url" id="new-note-x-url" class="form-input" placeholder="https://x.com/account/status/…">
-                <label><input type="checkbox" id="new-note-x-url-publish"> Include when publishing</label>
+                <label for="new-tweet-media-url">Public media URL (optional)</label>
+                <input type="url" id="new-tweet-media-url" class="form-input" placeholder="X, YouTube, Vimeo, Spotify, or a direct media link">
+                <label><input type="checkbox" id="new-tweet-media-url-publish"> Include when publishing</label>
 
                 <button type="button" class="emoji-picker-btn" onclick="insertEmojiAttr(this)"
                     data-target="new-tweet-content">😊</button>
@@ -498,7 +498,7 @@
             <div class="card tweet-item" style="margin-bottom: 1rem;">
                 <div class="flex-between" style="align-items: flex-start;">
                     <div>
-                        <div style="font-weight: 500; font-size: 1.05rem; margin-bottom: 6px;">{{ tweet.content or tweet.x_post_url }}</div>
+                        <div style="font-weight: 500; font-size: 1.05rem; margin-bottom: 6px;">{{ tweet.content or tweet.media_url or tweet.x_post_url }}</div>
                         <span class="editor-state">{{ "Draft only" if tweet.status == "draft" else "Ready to publish" }}</span>
                         <div style="font-size: 12px; color: var(--color-text-secondary);">{{ tweet.date }} | {{
                             tweet.category }}</div>
@@ -556,6 +556,7 @@
             <div class="modal-form-group">
                 <label class="modal-form-label">Content (Markdown supported, paste images)</label>
                 <textarea id="blog-content"></textarea>
+                <p class="form-help">Paste a public media URL on its own line, with a blank line before and after it.</p>
             </div>
 
             <div class="modal-form-group">
@@ -620,6 +621,7 @@
             <div class="modal-form-group">
                 <label class="modal-form-label">Details (Markdown supported, paste images)</label>
                 <textarea id="proj-details"></textarea>
+                <p class="form-help">Paste a public media URL on its own line, with a blank line before and after it.</p>
             </div>
 
             <div class="modal-form-group">
@@ -653,9 +655,9 @@
                 <label class="modal-form-label" for="tweet-content">Tweet</label>
                 <textarea id="tweet-content" class="modal-form-input" rows="10"
                     style="font-family: 'Space Mono', monospace; font-size: 16px; line-height: 1.6; padding: 16px;"></textarea>
-                <label for="edit-note-x-url">Public X post URL (optional)</label>
-                <input type="url" id="edit-note-x-url" class="form-input" placeholder="https://x.com/account/status/…">
-                <label><input type="checkbox" id="edit-note-x-url-publish"> Include when publishing</label>
+                <label for="edit-tweet-media-url">Public media URL (optional)</label>
+                <input type="url" id="edit-tweet-media-url" class="form-input" placeholder="X, YouTube, Vimeo, Spotify, or a direct media link">
+                <label><input type="checkbox" id="edit-tweet-media-url-publish"> Include when publishing</label>
 
             </div>
 
@@ -1007,8 +1009,8 @@
         document.getElementById('tweet-id').value = tweet ? tweet.id : '';
         document.getElementById('tweet-date').value = tweet ? tweet.date : getPreciseTime();
         document.getElementById('tweet-content').value = tweet ? tweet.content : '';
-        document.getElementById('edit-note-x-url').value = tweet?.x_post_url || '';
-        document.getElementById('edit-note-x-url-publish').checked = !!tweet && tweet.status !== 'draft';
+        document.getElementById('edit-tweet-media-url').value = tweet?.media_url || tweet?.x_post_url || '';
+        document.getElementById('edit-tweet-media-url-publish').checked = !!tweet && tweet.status !== 'draft';
 
         modal.showModal();
     }
@@ -1019,8 +1021,8 @@
         const newTweet = {
             id: id ? parseInt(id) : Date.now(),
             content: field('tweet-content'),
-            x_post_url: field('edit-note-x-url').trim(),
-            status: document.getElementById('edit-note-x-url-publish').checked ? 'published' : 'draft',
+            media_url: field('edit-tweet-media-url').trim(),
+            status: document.getElementById('edit-tweet-media-url-publish').checked ? 'published' : 'draft',
             date: document.getElementById('tweet-date').value || getPreciseTime(),
             category: "General" // Modal doesn't have category input in current HTML, maybe add later if needed, or default
         };
@@ -1033,15 +1035,15 @@
         const content = document.getElementById('new-tweet-content').value;
         const category = document.getElementById('new-tweet-category').value || "General";
 
-        const xPostUrl = field("new-note-x-url").trim();
-        if (!content.trim() && !xPostUrl) return alert("Write a tweet or add a public X post URL.");
+        const mediaUrl = field("new-tweet-media-url").trim();
+        if (!content.trim() && !mediaUrl) return alert("Write a tweet or add a public media URL.");
 
         const newTweet = {
             id: Date.now(),
             content: content,
             category: category,
-            x_post_url: xPostUrl,
-            status: document.getElementById('new-note-x-url-publish').checked ? 'published' : 'draft',
+            media_url: mediaUrl,
+            status: document.getElementById('new-tweet-media-url-publish').checked ? 'published' : 'draft',
             date: getPreciseTime()
         };
 

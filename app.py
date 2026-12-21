@@ -12,7 +12,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from build import CONTENT, PAGES, ROOT, load_content, page_context, public_content, render_page, templates, x_post_url
+from build import CONTENT, PAGES, ROOT, load_content, page_context, public_content, render_page, templates
+from media import media_source, x_post_url
 
 EDITOR_PORT = 8000
 CODESPACE_HOST = ""
@@ -114,6 +115,11 @@ def save_draft(section: str, update: DraftUpdate):
             raise HTTPException(422, "Entry fields must be text.")
     if section == "tweets":
         for note in update.data:
+            if note.get("media_url"):
+                media = media_source(note["media_url"])
+                if not media:
+                    raise HTTPException(422, "Use a public X, YouTube, Vimeo, Spotify, image, audio, or video URL.")
+                note["media_url"] = media["url"]
             if note.get("x_post_url"):
                 normalized = x_post_url(note["x_post_url"])
                 if not normalized:

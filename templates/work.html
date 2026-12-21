@@ -136,6 +136,7 @@
     </div>
 </dialog>
 
+<script src="./assets/js/x-post.js?v=10" defer></script>
 <script>
     const projectsData = {{ projects| tojson }};
     let currentSharedItem = null;
@@ -171,6 +172,7 @@
         }
 
         modal.showModal();
+        window.observeXPosts?.(modal);
     }
 
     function closeProjectModal() {
