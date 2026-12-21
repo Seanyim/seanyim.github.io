@@ -22,36 +22,47 @@
     {
         "category": "Networking",
         "description": "Automatically refreshed Shadowrocket profiles that preserve the upstream rule sets and add consistent Tailscale routing.",
+        "details": "TailRocket tracks an upstream collection of Shadowrocket profiles and applies a small set of common changes, including system DNS, IPv6 preference, and Tailscale routing. Each profile keeps the purpose of its upstream version.\n\nThe update workflow checks the upstream list, retries downloads, and validates each generated profile. GitHub Pages provides the subscription URLs, with GitHub Raw as a fallback.\n\n[Read the TailRocket README](https://github.com/Seanyim/tailrocket/blob/main/README.md)\n\n### How the profiles are built\n\n![How TailRocket builds and checks subscription profiles](/assets/img/diagrams/profile-refresh.png)\n\nThe useful design choice is keeping the upstream profiles distinct. The workflow starts from the upstream release list, downloads each profile, and applies the same small set of network settings. This keeps the project easy to maintain when the upstream collection changes.\n\nThe generated files are validated individually before they’re served through GitHub Pages. The same profiles are available through GitHub Raw as a fallback, so a subscriber can recover without changing the profile they use.",
         "id": 3,
         "link": "https://github.com/Seanyim/tailrocket",
-        "title": "tailrocket",
-        "details": "TailRocket tracks an upstream collection of Shadowrocket profiles and applies a small set of common changes, including system DNS, IPv6 preference, and Tailscale routing. Each profile keeps the purpose of its upstream version.\n\nThe update workflow checks the upstream list, retries downloads, and validates each generated profile. GitHub Pages provides the subscription URLs, with GitHub Raw as a fallback.\n\n[Read the TailRocket README](https://github.com/Seanyim/tailrocket/blob/main/README.md)"
+        "title": "tailrocket"
     },
     {
         "category": "Research Tools",
         "description": "A Claude skill that routes equity, crypto, and macro questions to focused research modules and Python calculators.",
+        "details": "deepalpha identifies the kind of research a question needs and selects the relevant modules. These cover areas such as valuations, filings and earnings, macro conditions, and portfolio positioning.\n\nFor US company fundamentals, it prefers SEC filings when that data connection is available. It produces research drafts in a consistent format so the reader can review the thesis, evidence, and assumptions together.\n\n[Read the deepalpha README](https://github.com/Seanyim/deepalpha/blob/main/README.md)\n\n### How a research question moves through the skill\n\n![How deepalpha routes a question into a reviewable research draft](/assets/img/diagrams/research-router.png)\n\nThe router starts by identifying what the question is really asking. An earnings question and a valuation question need different evidence, so the skill selects the corresponding modules and calculators instead of applying the same checklist to every prompt.\n\nFor U.S. company fundamentals, it prefers SEC filings when the EDGAR connection is available. The output presents the main thesis and supporting evidence so it can be checked against the assumptions and sources.",
         "id": 4,
         "link": "https://github.com/Seanyim/deepalpha",
-        "title": "deepalpha",
-        "details": "deepalpha identifies the kind of research a question needs and selects the relevant modules. These cover areas such as valuations, filings and earnings, macro conditions, and portfolio positioning.\n\nFor US company fundamentals, it prefers SEC filings when that data connection is available. It produces research drafts in a consistent format so the reader can review the thesis, evidence, and assumptions together.\n\n[Read the deepalpha README](https://github.com/Seanyim/deepalpha/blob/main/README.md)"
+        "title": "deepalpha"
     },
     {
         "category": "Research Tools",
         "description": "A local, bilingual equity-research terminal that compares providers and shows where each financial figure came from.",
+        "details": "Stock-Ward brings financial statements, watchlists, company context, and valuation models into one workspace. It compares figures across providers such as SEC EDGAR, Nasdaq, and yfinance, retains each figure’s provenance, and flags disagreements for review.\n\nA FastAPI backend stores research data in SQLite. The interface can run in a browser or a desktop window, with English and Chinese support.\n\n[Read the Stock-Ward README](https://github.com/Seanyim/Stock-Ward/blob/main/README.md)\n\n### From financial statements to research\n\n![How Stock-Ward carries source provenance into the research terminal](/assets/img/diagrams/research-provenance.png)\n\nThe part I find most useful is being able to trace a number back to a source. Stock-Ward compares annual and quarterly figures from several providers by metric and period, retains provenance, and makes disagreements visible in the data-quality view.\n\nThe local SQLite store connects that evidence to watchlists and the valuation tools. A researcher can inspect the statement behind an input, then use the same workspace to test how a valuation changes when assumptions move.",
         "id": 5,
         "link": "https://github.com/Seanyim/Stock-Ward",
-        "title": "Stock-Ward",
-        "details": "Stock-Ward brings financial statements, watchlists, company context, and valuation models into one workspace. It compares figures across providers such as SEC EDGAR, Nasdaq, and yfinance, retains each figure’s provenance, and flags disagreements for review.\n\nA FastAPI backend stores research data in SQLite. The interface can run in a browser or a desktop window, with English and Chinese support.\n\n[Read the Stock-Ward README](https://github.com/Seanyim/Stock-Ward/blob/main/README.md)"
+        "title": "Stock-Ward"
     },
     {
-        "id": 6,
-        "title": "Personal site and private editor",
         "category": "Web",
+        "cover_url": "",
         "date": "",
         "description": "A static GitHub Pages site with a private editor for drafting, previewing, and preparing updates.",
+        "details": "The public site is generated with Python, Jinja, and Markdown. GitHub Pages serves the result. The editing tools run separately in a private GitHub Codespace, where I can preview changes before preparing them for GitHub.\n\nThe editor handles tweets, articles, and project write-ups. It accepts links to X, YouTube, Vimeo, Spotify, and direct media, so a short note and a longer article can use the same embeds.\n\n[Read the site README](https://github.com/Seanyim/seanyim.github.io/blob/main/README.md)\n\n### How the homepage is edited\n\n![How private homepage drafts become a static GitHub Pages site](/assets/img/diagrams/site-publishing.png)\n\nThe editor works from structured content for the profile, projects, posts, and short notes. I can save changes in a private Codespace and preview them with the same templates the public site uses. That makes it possible to check the page in context, including how a linked video or audio player fits.\n\nWhen a change is ready, the static build renders the approved content into HTML. I can review the generated files before they go to GitHub Pages. The public site serves static pages, which keeps the editing workflow separate from what readers load.",
+        "id": 6,
         "link": "https://github.com/Seanyim/seanyim.github.io",
+        "status": "published",
+        "title": "Personal site and private editor"
+    },
+    {
+        "category": "ASIC",
         "cover_url": "",
-        "details": "The public site is generated with Python, Jinja, and Markdown. GitHub Pages serves the result. The editing tools run separately in a private GitHub Codespace, where I can preview changes before preparing them for GitHub.\n\nThe editor handles tweets, articles, and project write-ups. It accepts links to X, YouTube, Vimeo, Spotify, and direct media, so a short note and a longer article can use the same embeds.\n\n[Read the site README](https://github.com/Seanyim/seanyim.github.io/blob/main/README.md)",
-        "status": "published"
+        "date": "",
+        "description": "A 130 nm transistor-level study of a noise-shaping SAR ADC, with a verified pin-to-spectrum measurement workflow.",
+        "details": "## Project context\n\nI used Wang et al.’s noise-shaping successive-approximation ADC as the reference for a 130 nm transistor-level design study. The design combines coarse/fine conversion with residue feedback, mismatch error shaping, and digital prediction. My focus was the measurement chain: how to take the simulated digital pin waveforms and turn them into a result another person can reproduce.\n\n![Conceptual system diagram showing the input, sampled DAC, asynchronous SAR, code outputs, and residue feedback](/assets/img/diagrams/adc-system.png)\n\n## From pins to a spectral result\n\nThe measurement samples the output pins on the conversion grid, checks the validity signal, and rebuilds the signed output words. At 5 MS/s, the 5,000 settled samples span 1 ms. The 25 kHz input tone makes 25 complete cycles in that interval, which gives a coherent FFT record. I calculated the reported result over a 100 kHz bandwidth.\n\n![Measurement workflow from valid output words through the in-band FFT and ENOB calculation](/assets/img/diagrams/adc-measurement.png)\n\nOne saved nominal transistor-level simulation gave **13.8068-bit ENOB** with **84.877 dB SNDR** and **97.685 dBc SFDR**. The largest in-band spur was at **80 kHz**. I checked the decoded words and spectral values independently against the saved waveforms.\n\n## What I’d compare next\n\nA short run with device noise disabled exercised the measurement setup. For design comparisons, I’d use fresh long runs with the same input amplitude, sample rate, and bandwidth, then vary process, temperature, and device-noise seeds explicitly. I’d also keep the reset-based linearity result separate because it covered a central portion of the code range under a different timing condition.\n\nWang et al. report a measured silicon result of 13.25 ENOB at 100 kHz in their paper. The 13.8068-bit figure above is my simulation result under the stated conditions.\n\n[Read my measurement write-up](/blogs.html?id=8) · [Wang et al., ISCAS 2025](https://doi.org/10.1109/ISCAS56072.2025.11043689)",
+        "id": 7,
+        "link": "https://doi.org/10.1109/ISCAS56072.2025.11043689",
+        "status": "published",
+        "title": "Wang-inspired noise-shaping SAR ADC"
     }
 ]
