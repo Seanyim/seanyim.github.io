@@ -4,19 +4,27 @@
 
 .home-columns {
     display: grid;
-    grid-template-columns: minmax(20rem, 1fr) minmax(0, 1.18fr);
-    gap: clamp(1.5rem, 5vw, 4rem);
+    max-width: 1480px;
+    grid-template-columns: minmax(19rem, 1fr) minmax(0, 29rem) minmax(19rem, 1fr);
+    grid-template-areas: "tweets details .";
+    gap: clamp(1.25rem, 3vw, 3rem);
     align-items: start;
 }
 
-.home-tweets { padding: clamp(1rem, 2.8vw, 1.75rem); min-width: 0; }
+.home-details { grid-area: details; min-width: 0; }
+.home-tweets { grid-area: tweets; padding: clamp(.8rem, 1.6vw, 1.5rem); min-width: 0; }
 .home-tweets h2 { font-size: 1.5rem; margin-bottom: .25rem; }
+.home-x-profile a, #public-x-timeline summary { color: var(--color-accent); }
+.home-x-profile a:hover { text-decoration: underline; }
+#public-x-timeline { margin-block: .75rem; }
+#public-x-timeline summary { cursor: pointer; }
 .home-tweets ul, .home-writing ul { list-style: none; }
 .home-tweets li { padding: .9rem 0; border-bottom: 1px solid var(--color-border); }
 .home-tweets time { display: block; color: var(--color-text-secondary); font-size: .82rem; margin-bottom: .25rem; }
 .home-tweets li p { white-space: pre-line; }
-.home-columns .about-section { margin: 0; padding: 0 0 1.6rem; text-align: left; }
-.home-columns .about-section p { max-width: none; margin: 0; white-space: pre-line; }
+.home-columns .about-section { margin: 0; padding: 0 0 1.6rem; text-align: center; }
+.home-columns .about-section p { max-width: none; margin: 0; white-space: pre-line; text-align: left; }
+.home-writing h2 { text-align: center; }
 .home-writing { border-top: 1px solid var(--color-border); padding-top: 1.8rem; }
 .home-inline-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; color: var(--color-accent); }
 .home-inline-link:hover { text-decoration: underline; }
@@ -30,13 +38,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .home-hero .avatar-hero-img, .home-hero .avatar, .home-hero h1,
-    .home-hero .lead, .home-hero .social-links, .home-columns {
+    .home-hero .lead, .home-hero .social-links {
         animation: home-entrance 430ms cubic-bezier(.2, .7, .2, 1) both;
     }
     .home-hero h1 { animation-delay: 65ms; }
     .home-hero .lead { animation-delay: 115ms; }
     .home-hero .social-links { animation-delay: 160ms; }
-    .home-columns { animation-delay: 195ms; }
     .home-hero .hero-glow { animation-iteration-count: 1; }
 }
 
@@ -45,8 +52,12 @@
     .home-hero .avatar-hero-img:hover, .home-inline-link:hover span { transform: none; }
 }
 
-@media (max-width: 740px) {
-    .home-columns { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1100px) {
+    .home-columns {
+        grid-template-columns: minmax(0, 38rem);
+        grid-template-areas: "details" "tweets";
+        justify-content: center;
+    }
 }
 
 

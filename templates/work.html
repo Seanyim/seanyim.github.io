@@ -99,7 +99,7 @@
 
         <div class="projects-grid">
             {% for project in items %}
-            <article class="project-card card" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openProjectModal({{ project|tojson }})'
+            <article class="project-card card" data-reveal tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openProjectModal({{ project|tojson }})'
                 style="cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
                 {% if project.cover_url %}
                 <img class="project-cover" src="{{ project.cover_url }}" alt="" loading="lazy">

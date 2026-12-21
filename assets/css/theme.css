@@ -93,3 +93,15 @@ dialog::backdrop { backdrop-filter: blur(3px); }
 .card-figure { width: 100%; max-height: 15rem; object-fit: contain; margin-block: .8rem; }
 .project-card > .card-figure { margin-block: 0; }
 .project-modal-content img { max-width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .section-reveal { animation: section-arrival 450ms cubic-bezier(.2, .7, .2, 1) both; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .read-more { transition: transform 180ms ease; }
+    .project-card:hover .read-more, .timeline-item:hover .read-more { transform: translateX(4px); }
+}
+@keyframes section-arrival {
+    from { opacity: .45; transform: translateY(.8rem); }
+    to { opacity: 1; transform: translateY(0); }
+}

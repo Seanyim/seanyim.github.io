@@ -2,7 +2,7 @@
 
 {% block title %}{{ profile.name }} · Personal Blog{% endblock %}
 {% block page_head %}
-    <link rel="stylesheet" href="./assets/css/home.css?v=9">
+    <link rel="stylesheet" href="./assets/css/home.css?v=10">
 {% endblock %}
 
 {% block content %}
@@ -39,8 +39,33 @@
 </section>
 
 <div class="container home-columns">
-    <aside class="home-tweets card" aria-labelledby="tweets-title">
+    <div class="home-details">
+        <section class="about-section" aria-labelledby="about-title" data-reveal>
+            <h2 id="about-title" data-zh="关于我">About</h2>
+            {% if profile.about %}<p{% if profile.about_zh %} data-zh="{{ profile.about_zh }}"{% endif %}>{{ profile.about }}</p>{% endif %}
+            <a href="work.html" class="btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span data-zh="查看我的项目">View My Work</span>
+            </a>
+        </section>
+        <section class="home-writing" aria-labelledby="writing-title" data-reveal>
+            <h2 id="writing-title" data-zh="写作">Writing</h2>
+            <ul>
+{% for post in blogs[:3] %}
+                <li><a class="home-inline-link" href="blogs.html?id={{ post.id }}">{{ post.title }} <span aria-hidden="true">→</span></a></li>
+{% else %}
+                <li><a class="home-inline-link" href="blogs.html"><span data-zh="文章归档">Blog archive</span> <span aria-hidden="true">→</span></a></li>
+{% endfor %}
+            </ul>
+        </section>
+    </div>
+    <aside class="home-tweets card" aria-labelledby="tweets-title" data-reveal>
         <h2 id="tweets-title" data-zh="短帖">Tweets</h2>
+        <p class="home-x-profile"><a href="https://x.com/SeanYahn_X" target="_blank" rel="noopener noreferrer" data-zh="在 X 上查看 @SeanYahn_X ↗">@SeanYahn_X on X ↗</a></p>
+        <details id="public-x-timeline" hidden>
+            <summary data-zh="加载公开 X 动态">Load public X timeline</summary>
+            <a class="twitter-timeline" data-dnt="true" data-height="460" href="https://twitter.com/SeanYahn_X" target="_blank" rel="noopener noreferrer">View public posts on X</a>
+        </details>
         <ul>
 {% for note in home_notes %}
             <li>
@@ -54,26 +79,7 @@
         </ul>
         <a class="home-inline-link" href="tweets.html"><span data-zh="查看全部短帖">View all tweets</span> <span aria-hidden="true">→</span></a>
     </aside>
-    <div class="home-details">
-        <section class="about-section" aria-labelledby="about-title">
-            <h2 id="about-title" data-zh="关于我">About</h2>
-            {% if profile.about %}<p{% if profile.about_zh %} data-zh="{{ profile.about_zh }}"{% endif %}>{{ profile.about }}</p>{% endif %}
-            <a href="work.html" class="btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                <span data-zh="查看我的项目">View My Work</span>
-            </a>
-        </section>
-        <section class="home-writing" aria-labelledby="writing-title">
-            <h2 id="writing-title" data-zh="写作">Writing</h2>
-            <ul>
-{% for post in blogs[:3] %}
-                <li><a class="home-inline-link" href="blogs.html?id={{ post.id }}">{{ post.title }} <span aria-hidden="true">→</span></a></li>
-{% else %}
-                <li><a class="home-inline-link" href="blogs.html"><span data-zh="文章归档">Blog archive</span> <span aria-hidden="true">→</span></a></li>
-{% endfor %}
-            </ul>
-        </section>
-    </div>
 </div>
 <script src="./assets/js/x-post.js?v=10" defer></script>
+<script src="./assets/js/x-profile.js?v=1" defer></script>
 {% endblock %}

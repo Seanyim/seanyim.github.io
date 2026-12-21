@@ -173,7 +173,7 @@
 
     <section class="timeline-container">
         {% for blog in blogs %}
-        <article class="timeline-item" data-blog-id="{{ blog.id }}" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openBlogDetail({{ blog|tojson }})' style="cursor: pointer;">
+        <article class="timeline-item" data-reveal data-blog-id="{{ blog.id }}" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openBlogDetail({{ blog|tojson }})' style="cursor: pointer;">
             <div class="timeline-marker"></div>
             <div class="timeline-content card">
                 <span class="date">{{ blog.date }}</span>
