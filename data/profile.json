@@ -4,5 +4,7 @@
     "about": "I’m Sean Yim. I build software for networking and investment research. My public projects include TailRocket, which keeps Shadowrocket configurations up to date, and Stock-Ward and deepalpha, which help trace financial research back to its sources.\n\nI also write about the businesses behind the technology. On Medium I’ve looked at data-center connectivity, Federal Reserve policy, and China’s economic outlook. Here I’ll write more about investment research, networks, software, and ASIC design, including how choices about silicon affect the systems built around it.",
     "avatar_url": "/assets/img/avatar.jpeg",
     "github_link": "https://github.com/Seanyim",
-    "linkedin_link": ""
+    "linkedin_link": "",
+    "tagline_zh": "记录我在学习和创造的事。",
+    "about_zh": "我是 Sean Yim。我为网络管理和投资研究开发软件。公开项目包括用于更新 Shadowrocket 配置的 TailRocket，以及用来追溯金融研究数据来源的 Stock-Ward 和 deepalpha。\n\n我也关注技术背后的商业问题。在 Medium 上，我写过数据中心互连、美联储政策和中国经济前景。今后，我会在这里记录更多关于投资研究、网络、软件和 ASIC 设计的思考，包括芯片中的设计选择如何影响整个系统。"
 }

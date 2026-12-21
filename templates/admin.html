@@ -418,6 +418,14 @@
                     <input type="text" name="linkedin_link" value="{{ profile.linkedin_link }}" class="form-input">
                 </div>
             </div>
+            <div class="form-group">
+                <label for="tagline-zh">Tagline in Simplified Chinese</label>
+                <input id="tagline-zh" name="tagline_zh" class="form-input" value="{{ profile.tagline_zh | default('') }}">
+            </div>
+            <div class="form-group">
+                <label for="about-zh">About in Simplified Chinese</label>
+                <textarea id="about-zh" name="about_zh" class="form-input" rows="4">{{ profile.about_zh | default('') }}</textarea>
+            </div>
             <button type="button" onclick="saveProfile()" class="btn-pill primary"
                 style="padding: 0.8rem 2rem; width: 100%; justify-content: center; font-size: 16px;">Save profile draft</button>
         </form>

@@ -2,7 +2,7 @@
 
 {% block title %}{{ profile.name }} · Personal Blog{% endblock %}
 {% block page_head %}
-    <link rel="stylesheet" href="./assets/css/home.css?v=8">
+    <link rel="stylesheet" href="./assets/css/home.css?v=9">
 {% endblock %}
 
 {% block content %}
@@ -19,7 +19,7 @@
         {% endif %}
 
         <h1>{{ profile.name }}</h1>
-        <p class="lead">{{ profile.tagline }}</p>
+        <p class="lead"{% if profile.tagline_zh %} data-zh="{{ profile.tagline_zh }}"{% endif %}>{{ profile.tagline }}</p>
 
         <div class="social-links">
             {% if profile.github_link | web_url %}
@@ -40,7 +40,7 @@
 
 <div class="container home-columns">
     <aside class="home-tweets card" aria-labelledby="tweets-title">
-        <h2 id="tweets-title">Tweets</h2>
+        <h2 id="tweets-title" data-zh="短帖">Tweets</h2>
         <ul>
 {% for note in home_notes %}
             <li>
@@ -49,27 +49,27 @@
                 {% if note.embed %}{% with media=note.embed %}{% include "media.html" %}{% endwith %}{% endif %}
             </li>
 {% else %}
-            <li>No tweets yet.</li>
+            <li data-zh="暂无短帖。">No tweets yet.</li>
 {% endfor %}
         </ul>
-        <a class="home-inline-link" href="tweets.html">View all tweets <span aria-hidden="true">→</span></a>
+        <a class="home-inline-link" href="tweets.html"><span data-zh="查看全部短帖">View all tweets</span> <span aria-hidden="true">→</span></a>
     </aside>
     <div class="home-details">
         <section class="about-section" aria-labelledby="about-title">
-            <h2 id="about-title">About</h2>
-            {% if profile.about %}<p>{{ profile.about }}</p>{% endif %}
+            <h2 id="about-title" data-zh="关于我">About</h2>
+            {% if profile.about %}<p{% if profile.about_zh %} data-zh="{{ profile.about_zh }}"{% endif %}>{{ profile.about }}</p>{% endif %}
             <a href="work.html" class="btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                View My Work
+                <span data-zh="查看我的项目">View My Work</span>
             </a>
         </section>
         <section class="home-writing" aria-labelledby="writing-title">
-            <h2 id="writing-title">Writing</h2>
+            <h2 id="writing-title" data-zh="写作">Writing</h2>
             <ul>
 {% for post in blogs[:3] %}
                 <li><a class="home-inline-link" href="blogs.html?id={{ post.id }}">{{ post.title }} <span aria-hidden="true">→</span></a></li>
 {% else %}
-                <li><a class="home-inline-link" href="blogs.html">Blog archive <span aria-hidden="true">→</span></a></li>
+                <li><a class="home-inline-link" href="blogs.html"><span data-zh="文章归档">Blog archive</span> <span aria-hidden="true">→</span></a></li>
 {% endfor %}
             </ul>
         </section>

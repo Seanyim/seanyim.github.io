@@ -3,8 +3,8 @@
 {% block content %}
 <section class="hero section-header">
     <div class="container">
-        <h1>Selected Work</h1>
-        <p class="lead">A collection of projects and experiments.</p>
+        <h1 data-zh="精选项目">Selected Work</h1>
+        <p class="lead" data-zh="项目与实验记录。">A collection of projects and experiments.</p>
     </div>
 </section>
 
@@ -103,10 +103,13 @@
                 style="cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
                 {% if project.cover_url %}
                 <img class="project-cover" src="{{ project.cover_url }}" alt="" loading="lazy">
+                {% elif project.card_image %}
+                <img class="card-figure" src="{{ project.card_image.src }}" alt="{{ project.card_image.alt }}" loading="lazy">
                 {% endif %}
                 <div class="card-content" style="padding: 1.5rem;">
                     <h3 class="project-title" style="margin-top: 0;">{{ project.title }}</h3>
                     <p class="project-desc">{{ project.description }}</p>
+                    <p class="read-more" data-zh="查看项目详情 →">Project details &rarr;</p>
                     {% if preview and project.status == "draft" %}<p class="editor-state">Draft only</p>{% endif %}
                 </div>
             </article>

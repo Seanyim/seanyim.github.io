@@ -4,7 +4,7 @@
 
 .home-columns {
     display: grid;
-    grid-template-columns: minmax(19rem, .75fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(20rem, 1fr) minmax(0, 1.18fr);
     gap: clamp(1.5rem, 5vw, 4rem);
     align-items: start;
 }
@@ -45,7 +45,7 @@
     .home-hero .avatar-hero-img:hover, .home-inline-link:hover span { transform: none; }
 }
 
-@media (max-width: 670px) {
+@media (max-width: 740px) {
     .home-columns { grid-template-columns: minmax(0, 1fr); }
 }
 

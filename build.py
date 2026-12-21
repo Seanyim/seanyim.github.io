@@ -1,4 +1,5 @@
 import json
+from html.parser import HTMLParser
 import re
 from urllib.parse import urlsplit
 from pathlib import Path
@@ -79,6 +80,39 @@ def public_content(content):
     }
 
 
+class CardContent(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.image = None
+        self.excerpt = ""
+        self.paragraph = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "p" and not self.excerpt:
+            self.paragraph = []
+        if tag == "img" and not self.image:
+            attributes = dict(attrs)
+            source = attributes.get("src") or ""
+            if source.startswith(("/assets/", "./assets/", "/draft-media/")) or web_url(source):
+                self.image = {"src": source, "alt": attributes.get("alt") or ""}
+
+    def handle_data(self, data):
+        if self.paragraph is not None:
+            self.paragraph.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.paragraph is not None:
+            self.excerpt = " ".join("".join(self.paragraph).split())
+            self.paragraph = None
+
+
+def entry_preview(entry, text):
+    output = render_markdown(text)
+    card = CardContent()
+    card.feed(output)
+    return {**entry, "html": output, "card_image": card.image, "excerpt": card.excerpt}
+
+
 def page_context(page, content, preview=False):
     navigation = json.loads((ROOT / "data/navigation.json").read_text(encoding="utf-8"))
     projects = sorted(content["projects"], key=lambda item: item.get("date", ""), reverse=True)
@@ -95,12 +129,12 @@ def page_context(page, content, preview=False):
         "active_page": Path(page).stem,
         "preview": preview,
         "projects": [
-            {**item, "html": render_markdown(item.get("details") or item.get("description", "")),
+            {**entry_preview(item, item.get("details") or item.get("description", "")),
              "link": item.get("link", "") if web_url(item.get("link")) else ""}
             for item in projects
         ] if page == "work.html" else projects,
         "blogs": [
-            {**item, "html": render_markdown(item.get("content", ""))}
+            entry_preview(item, item.get("content", ""))
             for item in blogs
         ] if page == "blogs.html" else blogs,
         "tweets": notes,

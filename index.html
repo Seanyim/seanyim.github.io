@@ -79,8 +79,9 @@
         .dropdown-item svg { width: 16px; height: 16px; opacity: 0.7; }
         .dropdown-item.active svg { opacity: 1; stroke: var(--color-accent); }
     </style>
-    <link rel="stylesheet" href="/assets/css/theme.css?v=8">
-    <link rel="stylesheet" href="./assets/css/home.css?v=8">
+    <link rel="stylesheet" href="/assets/css/theme.css?v=9">
+    <script src="/assets/js/site-language.js?v=1" defer></script>
+    <link rel="stylesheet" href="./assets/css/home.css?v=9">
 </head>
 <body>
     <nav class="navbar">
@@ -88,28 +89,34 @@
             <!-- Logo Removed as per user request -->
             <!-- <a href="/" class="nav-logo">...</a> -->
             <div class="nav-links">
-                <a href="index.html" class="nav-link active">Home</a>
-                <a href="work.html" class="nav-link ">Projects</a>
-                <a href="blogs.html" class="nav-link ">Writing</a>
+                <a href="index.html" class="nav-link active" data-zh="首页">Home</a>
+                <a href="work.html" class="nav-link " data-zh="项目">Projects</a>
+                <a href="blogs.html" class="nav-link " data-zh="写作">Writing</a>
                 <div class="dropdown" id="theme-dropdown-container">
-                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Toggle Theme" aria-expanded="false" aria-controls="theme-dropdown">
+                    <button onclick="toggleThemeDropdown(event)" id="theme-toggle" style="background:none; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:18px; padding:6px; display:flex; align-items:center;" aria-label="Appearance and language" data-zh-label="外观与语言" aria-expanded="false" aria-controls="theme-dropdown">
                         <svg id="theme-icon-system" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                         <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                         <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                     </button>
                     <div class="dropdown-menu" id="theme-dropdown">
+                        <p class="settings-label" data-zh="主题">Theme</p>
                         <button type="button" class="dropdown-item" onclick="setTheme('system')" data-theme-val="system">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                            System
+                            <span data-zh="跟随系统">System</span>
                         </button>
                         <button type="button" class="dropdown-item" onclick="setTheme('light')" data-theme-val="light">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
-                            Light
+                            <span data-zh="浅色">Light</span>
                         </button>
                         <button type="button" class="dropdown-item" onclick="setTheme('dark')" data-theme-val="dark">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-                            Dark
+                            <span data-zh="深色">Dark</span>
                         </button>
+                        <div class="settings-language" role="group" aria-labelledby="settings-language-label">
+                            <p class="settings-label" id="settings-language-label" data-zh="语言">Language</p>
+                            <button type="button" class="dropdown-item" data-site-language="en" aria-pressed="true" lang="en">English</button>
+                            <button type="button" class="dropdown-item" data-site-language="zh-CN" aria-pressed="false" lang="zh-CN">简体中文</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -124,7 +131,7 @@
                 <img src="/assets/img/avatar.jpeg" alt="" class="avatar-hero-img" width="96" height="96">
 
         <h1>Sean Yim</h1>
-        <p class="lead">Notes on what I’m learning and making.</p>
+        <p class="lead" data-zh="记录我在学习和创造的事。">Notes on what I’m learning and making.</p>
 
         <div class="social-links">
                         <a href="https://github.com/Seanyim" target="_blank" rel="noopener" class="social-link">
@@ -137,7 +144,7 @@
 
 <div class="container home-columns">
     <aside class="home-tweets card" aria-labelledby="tweets-title">
-        <h2 id="tweets-title">Tweets</h2>
+        <h2 id="tweets-title" data-zh="短帖">Tweets</h2>
         <ul>
             <li>
                 <time datetime="2026-09-14">2026-09-14</time>
@@ -152,20 +159,22 @@
                 <time datetime="2026-02-12">2026-02-12</time>
                 <p>working on static web turning into dynamic web</p>                            </li>
         </ul>
-        <a class="home-inline-link" href="tweets.html">View all tweets <span aria-hidden="true">→</span></a>
+        <a class="home-inline-link" href="tweets.html"><span data-zh="查看全部短帖">View all tweets</span> <span aria-hidden="true">→</span></a>
     </aside>
     <div class="home-details">
         <section class="about-section" aria-labelledby="about-title">
-            <h2 id="about-title">About</h2>
-            <p>I’m Sean Yim. I build software for networking and investment research. My public projects include TailRocket, which keeps Shadowrocket configurations up to date, and Stock-Ward and deepalpha, which help trace financial research back to its sources.
+            <h2 id="about-title" data-zh="关于我">About</h2>
+            <p data-zh="我是 Sean Yim。我为网络管理和投资研究开发软件。公开项目包括用于更新 Shadowrocket 配置的 TailRocket，以及用来追溯金融研究数据来源的 Stock-Ward 和 deepalpha。
+
+我也关注技术背后的商业问题。在 Medium 上，我写过数据中心互连、美联储政策和中国经济前景。今后，我会在这里记录更多关于投资研究、网络、软件和 ASIC 设计的思考，包括芯片中的设计选择如何影响整个系统。">I’m Sean Yim. I build software for networking and investment research. My public projects include TailRocket, which keeps Shadowrocket configurations up to date, and Stock-Ward and deepalpha, which help trace financial research back to its sources.
 
 I also write about the businesses behind the technology. On Medium I’ve looked at data-center connectivity, Federal Reserve policy, and China’s economic outlook. Here I’ll write more about investment research, networks, software, and ASIC design, including how choices about silicon affect the systems built around it.</p>            <a href="work.html" class="btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                View My Work
+                <span data-zh="查看我的项目">View My Work</span>
             </a>
         </section>
         <section class="home-writing" aria-labelledby="writing-title">
-            <h2 id="writing-title">Writing</h2>
+            <h2 id="writing-title" data-zh="写作">Writing</h2>
             <ul>
                 <li><a class="home-inline-link" href="blogs.html?id=8">What 13.8-bit ENOB meant in my noise-shaping SAR ADC simulation <span aria-hidden="true">→</span></a></li>
                 <li><a class="home-inline-link" href="blogs.html?id=4">Bullish Short-Term, Bearish Long-Term: The Future Remains Uncertain <span aria-hidden="true">→</span></a></li>
@@ -267,7 +276,7 @@ I also write about the businesses behind the technology. On Medium I’ve looked
         // Theme Toggle Logic
         function updateThemeIcon() {
             const currentTheme = localStorage.getItem('theme') || 'system';
-            document.querySelectorAll('.dropdown-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('[data-theme-val]').forEach(el => el.classList.remove('active'));
             const activeItem = document.querySelector(`.dropdown-item[data-theme-val="${currentTheme}"]`);
             if (activeItem) activeItem.classList.add('active');
 

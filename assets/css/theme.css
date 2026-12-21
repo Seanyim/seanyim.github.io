@@ -86,3 +86,10 @@ dialog::backdrop { backdrop-filter: blur(3px); }
     .dropdown.open .dropdown-menu, dialog[open] { animation: none; }
 }
 
+
+.settings-label { padding: .2rem .9rem; color: var(--color-text-secondary); font-size: .78rem; font-weight: 700; }
+.settings-language { border-top: 1px solid var(--color-border); margin-top: .45rem; padding-top: .45rem; }
+.dropdown-menu .dropdown-item[aria-pressed="true"] { color: var(--color-accent); background: var(--color-accent-glow); }
+.card-figure { width: 100%; max-height: 15rem; object-fit: contain; margin-block: .8rem; }
+.project-card > .card-figure { margin-block: 0; }
+.project-modal-content img { max-width: 100%; height: auto; }

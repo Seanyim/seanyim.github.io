@@ -3,8 +3,8 @@
 {% block content %}
 <section class="hero section-header">
     <div class="container">
-        <h1>Blogs</h1>
-        <p class="lead">Thoughts, tutorials, and snippets.</p>
+        <h1 data-zh="写作">Blogs</h1>
+        <p class="lead" data-zh="随笔、教程和短文。">Thoughts, tutorials, and snippets.</p>
     </div>
 </section>
 
@@ -167,13 +167,13 @@
         <button class="search-icon-btn" onclick="toggleSearch()" aria-label="Toggle search">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
-        <input type="text" id="search-input" class="search-input-alt" placeholder="Search blogs..."
+        <input type="text" id="search-input" class="search-input-alt" placeholder="Search blogs..." data-zh-placeholder="搜索文章…"
             oninput="performSearch()" onblur="handleSearchBlur()">
     </div>
 
     <section class="timeline-container">
         {% for blog in blogs %}
-        <article class="timeline-item" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openBlogDetail({{ blog|tojson }})' style="cursor: pointer;">
+        <article class="timeline-item" data-blog-id="{{ blog.id }}" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openBlogDetail({{ blog|tojson }})' style="cursor: pointer;">
             <div class="timeline-marker"></div>
             <div class="timeline-content card">
                 <span class="date">{{ blog.date }}</span>
@@ -184,9 +184,12 @@
                 {% if preview and blog.status == "draft" %}<p class="editor-state">Draft only</p>{% endif %}
                 <p
                     style="color: var(--color-text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                    {{ blog.content }}
+                    {{ blog.excerpt | truncate(260) }}
                 </p>
-                <div class="read-more">Read Entry &rarr;</div>
+                {% if blog.card_image %}
+                <img class="card-figure" src="{{ blog.card_image.src }}" alt="{{ blog.card_image.alt }}" loading="lazy">
+                {% endif %}
+                <div class="read-more" data-zh="阅读全文 →">Read Entry &rarr;</div>
             </div>
         </article>
         {% endfor %}
@@ -286,6 +289,8 @@
         }
     });
 
+    const blogContents = new Map(blogsData.map(post => [String(post.id), post.content.toLowerCase()]));
+
     function performSearch() {
         const searchInput = document.getElementById('search-input');
         const query = searchInput ? searchInput.value.toLowerCase() : '';
@@ -293,7 +298,7 @@
 
         items.forEach(item => {
             const title = item.querySelector('h3').textContent.toLowerCase();
-            const content = item.querySelector('p').textContent.toLowerCase();
+            const content = blogContents.get(item.dataset.blogId) || '';
             const tag = item.querySelector('.category-tag').textContent.toLowerCase();
 
             if (title.includes(query) || content.includes(query) || tag.includes(query)) {
