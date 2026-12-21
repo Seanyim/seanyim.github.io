@@ -12,6 +12,12 @@ The public site stays on GitHub Pages. The editor prepares files in the current 
 
 Run `python build.py` with `requirements.txt` installed to regenerate static pages from the repository’s approved content.
 
+## Share an X post from your phone
+
+Copy the link to a public post in X. Open [Share an X post](https://github.com/Seanyim/seanyim.github.io/actions/workflows/share-x-post.yml) in your phone’s browser while signed in to GitHub. Tap **Run workflow**, paste the link under **Public X post link**, and tap **Run workflow** again. For a repost, copy the original post’s link and tick the repost box. The optional comment is public.
+
+The share appears as an embedded post on the homepage and in the Tweets archive once GitHub serves the updated feed. The workflow requires GitHub write access and uses the free public embeds.
+
 ## Embedded media
 
 The editor supports public X posts, YouTube videos (including Shorts), Vimeo videos, Spotify media, and direct HTTPS links to supported images, audio, and video files.

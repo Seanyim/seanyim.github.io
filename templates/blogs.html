@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block page_head %}
+<link rel="stylesheet" href="./assets/css/entry-covers.css?v=1">
+{% endblock %}
+
 {% block content %}
 <section class="hero section-header">
     <div class="container">
@@ -175,21 +179,26 @@
         {% for blog in blogs %}
         <article class="timeline-item" data-reveal data-blog-id="{{ blog.id }}" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openBlogDetail({{ blog|tojson }})' style="cursor: pointer;">
             <div class="timeline-marker"></div>
-            <div class="timeline-content card">
-                <span class="date">{{ blog.date }}</span>
-                <span class="category-tag"
-                    style="background: rgba(34, 197, 94, 0.1); color: var(--color-accent); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-left: 0.5rem;">{{
-                    blog.category }}</span>
-                <h3>{{ blog.title }}</h3>
-                {% if preview and blog.status == "draft" %}<p class="editor-state">Draft only</p>{% endif %}
-                <p
-                    style="color: var(--color-text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                    {{ blog.excerpt | truncate(260) }}
-                </p>
-                {% if blog.card_image %}
-                <img class="card-figure" src="{{ blog.card_image.src }}" alt="{{ blog.card_image.alt }}" loading="lazy">
+            <div class="timeline-content card{% if blog.card_cover %} writing-with-cover{% endif %}">
+                <div class="writing-card-copy">
+                    <span class="date">{{ blog.date }}</span>
+                    <span class="category-tag"
+                        style="background: rgba(34, 197, 94, 0.1); color: var(--color-accent); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-left: 0.5rem;">{{
+                        blog.category }}</span>
+                    <h3>{{ blog.title }}</h3>
+                    {% if preview and blog.status == "draft" %}<p class="editor-state">Draft only</p>{% endif %}
+                    <p
+                        style="color: var(--color-text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ blog.excerpt | truncate(260) }}
+                    </p>
+                    {% if not blog.card_cover and blog.card_image %}
+                    <img class="card-figure" src="{{ blog.card_image.src }}" alt="{{ blog.card_image.alt }}" loading="lazy">
+                    {% endif %}
+                    <div class="read-more" data-zh="阅读全文 →">Read Entry &rarr;</div>
+                </div>
+                {% if blog.card_cover %}
+                <img class="entry-cover" src="{{ blog.card_cover }}" alt="" width="1000" height="600" loading="lazy">
                 {% endif %}
-                <div class="read-more" data-zh="阅读全文 →">Read Entry &rarr;</div>
             </div>
         </article>
         {% endfor %}

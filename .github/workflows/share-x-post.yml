@@ -1,0 +1,51 @@
+name: Share an X post
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_url:
+        description: Public X post link
+        required: true
+        type: string
+      note:
+        description: Optional comment for the homepage (up to 280 characters)
+        type: string
+      repost:
+        description: Label this as a repost you shared
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  share:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the embed
+        env:
+          POST_URL: ${{ inputs.post_url }}
+          POST_NOTE: ${{ inputs.note }}
+          POST_REPOST: ${{ inputs.repost }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            # Apply the share to the latest version again if another publisher pushed first.
+            git fetch origin main
+            git switch --detach FETCH_HEAD
+            python3 scripts/share_x_post.py
+            if git diff --quiet -- data/shared-x-posts.json; then
+              exit 0
+            fi
+            git add -- data/shared-x-posts.json
+            git commit -m "Share an X post"
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+          done
+          echo "Could not publish due to a concurrent update or push error."
+          exit 1

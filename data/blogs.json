@@ -5,7 +5,8 @@
         "date": "2026-12-21",
         "id": 8,
         "status": "published",
-        "title": "What 13.8-bit ENOB meant in my noise-shaping SAR ADC simulation"
+        "title": "What 13.8-bit ENOB meant in my noise-shaping SAR ADC simulation",
+        "card_cover": "/assets/img/covers/wang-writing.webp"
     },
     {
         "id": 1,
@@ -29,7 +30,8 @@
         "date": "2024-12-30",
         "id": 4,
         "status": "published",
-        "title": "Bullish Short-Term, Bearish Long-Term: The Future Remains Uncertain"
+        "title": "Bullish Short-Term, Bearish Long-Term: The Future Remains Uncertain",
+        "card_cover": "/assets/img/covers/china-writing.webp"
     },
     {
         "category": "Semiconductors",
@@ -37,7 +39,8 @@
         "date": "2024-12-25",
         "id": 5,
         "status": "published",
-        "title": "Astera Labs: A Comprehensive Analysis of Product Lines and Market Positioning"
+        "title": "Astera Labs: A Comprehensive Analysis of Product Lines and Market Positioning",
+        "card_cover": "/assets/img/covers/astera-writing.webp"
     },
     {
         "category": "Macro",
@@ -45,6 +48,7 @@
         "date": "2024-12-22",
         "id": 6,
         "status": "published",
-        "title": "How Strong is the US Economy Really After the FOMC Meeting?"
+        "title": "How Strong is the US Economy Really After the FOMC Meeting?",
+        "card_cover": "/assets/img/covers/fomc-writing.webp"
     }
 ]

@@ -1,0 +1,41 @@
+.entry-cover {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: contain;
+    border-radius: .75rem;
+    background: var(--color-bg-secondary);
+}
+
+.project-card > .entry-cover {
+    border-radius: 0;
+}
+
+.writing-with-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+.writing-with-cover .read-more {
+    margin-top: .85rem;
+}
+
+.writing-with-cover .entry-cover {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+@media (max-width: 42rem) {
+    .writing-with-cover {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .writing-with-cover .entry-cover {
+        grid-column: 1;
+    }
+}
+
+.home-project-figure.entry-cover { max-height: none; }

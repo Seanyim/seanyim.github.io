@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block page_head %}
+<link rel="stylesheet" href="./assets/css/entry-covers.css?v=1">
+{% endblock %}
+
 {% block content %}
 <section class="hero section-header">
     <div class="container">
@@ -101,7 +105,9 @@
             {% for project in items %}
             <article class="project-card card" data-reveal tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick='openProjectModal({{ project|tojson }})'
                 style="cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
-                {% if project.cover_url %}
+                {% if project.card_cover %}
+                <img class="entry-cover" src="{{ project.card_cover }}" alt="" width="1000" height="600" loading="lazy">
+                {% elif project.cover_url %}
                 <img class="project-cover" src="{{ project.cover_url }}" alt="" loading="lazy">
                 {% elif project.card_image %}
                 <img class="card-figure" src="{{ project.card_image.src }}" alt="{{ project.card_image.alt }}" loading="lazy">

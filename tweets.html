@@ -149,6 +149,28 @@
                                         <button class="filter-chip" data-filter="Life" onclick="filterItemsWithSearch(this.dataset.filter, this)">Life</button>
                                     </div>
 
+    <div data-shared-x>
+        <template>
+            <article class="card tweet-card" data-category="X">
+                <div class="tweet-header">
+                    <div class="tweet-avatar">
+                        <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <div class="tweet-meta">
+                        <span class="tweet-name">Sean Yim</span>
+                        <time class="tweet-date"></time>
+                        <span data-shared-repost hidden data-zh="来自 X 的转发">Repost from X</span>
+                    </div>
+                </div>
+                <div class="tweet-content" data-shared-note hidden></div>
+                <div class="x-post">
+    <a href="#" rel="noopener noreferrer" target="_blank">Open to repost on X ↗</a>
+    <button type="button" class="x-load">Show embedded tweet</button>
+</div>            </article>
+        </template>
+    </div>
+
         <div class="card tweet-card" data-category="Repost">
         <div class="tweet-header">
             <div class="tweet-avatar">
@@ -252,6 +274,7 @@
     </div>
 
 <script src="./assets/js/x-post.js?v=10" defer></script>
+<script src="./assets/js/shared-x.js?v=1" defer></script>
 <script>
     function showTweetDetail(btn) {
         const fullContent = btn.nextElementSibling;
