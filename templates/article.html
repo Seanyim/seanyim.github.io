@@ -6,11 +6,11 @@
 <meta property="og:title" content="{{ reader.title }}">
 <meta property="og:type" content="article">
 {% if preview %}<meta name="robots" content="noindex">{% endif %}
-<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<link rel="stylesheet" href="/assets/css/reading.css?v=2">
 {% endblock %}
 
 {% block content %}
-<article class="reader">
+<article class="reader{% if reader.report_abstract %} reader--report{% elif collection.section == "blogs" %} reader--editorial{% endif %}">
     <header class="reader-header">
         <a class="reader-back" href="{{ page_root }}{{ archive_page }}">
             <span aria-hidden="true">←</span>
@@ -28,7 +28,12 @@
         <p class="reader-byline">{{ profile.name }}</p>
     </header>
 
-    {% if reader.cover %}
+    {% if reader.report_abstract %}
+    <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
+        <p>{{ reader.report_abstract }}</p>
+    </section>
+    {% elif reader.cover %}
     <img class="reader-cover" src="{{ reader.cover }}" alt="" width="1000" height="600" fetchpriority="high">
     {% endif %}
 

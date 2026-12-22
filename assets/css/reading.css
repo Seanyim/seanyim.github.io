@@ -209,3 +209,55 @@
     .archive-entry-copy p { font-size: .875rem; }
     .reader { width: min(100% - 1.75rem, 56rem); }
 }
+
+/* Report pages share the text column and keep evidence close to the discussion. */
+.reader--report .reader-header h1 {
+    font-size: clamp(2rem, 5.2vw, 3.3rem);
+}
+.report-abstract {
+    max-width: 43rem;
+    margin: clamp(1.5rem, 4vw, 2rem) auto 0;
+    padding: .95rem 1.15rem;
+    border-inline-start: .2rem solid var(--color-accent);
+    background: var(--color-bg-card);
+}
+.report-abstract h2 {
+    margin: 0 0 .32rem;
+    font: 700 1rem/1.35 var(--font-heading);
+}
+.report-abstract p {
+    margin: 0;
+    font: clamp(1rem, 2.35vw, 1.1rem)/1.65 Georgia, Cambria, serif;
+}
+.reader--report .article-prose { font-size: clamp(1.025rem, 2.2vw, 1.145rem); }
+.reader--report .article-prose h2 {
+    padding-top: .7rem;
+    border-top: 1px solid var(--color-border);
+}
+.reader--report .article-prose figure { scroll-margin-top: 6.5rem; }
+.reader--report .article-prose figcaption { text-align: center; margin-inline: auto; max-width: 57ch; }
+.article-prose table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    margin-block: 1.35rem;
+    font: clamp(.88rem, 2.2vw, .98rem)/1.42 var(--font-body);
+}
+.article-prose caption {
+    margin-block-end: .45rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+.article-prose th, .article-prose td {
+    padding: .46rem .6rem;
+    text-align: start;
+    border-block-end: 1px solid var(--color-border);
+    vertical-align: top;
+}
+.article-prose th { background: var(--color-bg-card); }
+.reader--editorial .article-prose > p:first-child {
+    color: var(--color-text-secondary);
+    font-size: clamp(1.18rem, 3.2vw, 1.4rem);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+}
+.reader--editorial .article-prose > h2 { margin-top: 1.9em; }

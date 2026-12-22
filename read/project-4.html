@@ -85,7 +85,7 @@
 <meta name="description" content="A Claude skill that routes equity, crypto, and macro questions to focused research modules and Python calculators.">
 <meta property="og:title" content="deepalpha">
 <meta property="og:type" content="article">
-<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<link rel="stylesheet" href="/assets/css/reading.css?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -128,7 +128,7 @@
     </nav>
 
         <main class="main-content">
-        <article class="reader">
+        <article class="reader reader--report">
     <header class="reader-header">
         <a class="reader-back" href="/work.html">
             <span aria-hidden="true">←</span>
@@ -141,19 +141,29 @@
                 <p class="reader-byline">Sean Yim</p>
     </header>
 
-        <img class="reader-cover" src="/assets/img/covers/deepalpha.webp" alt="" width="1000" height="600" fetchpriority="high">
+        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
+        <p>deepalpha routes research questions to evidence and calculation modules that record the source and observation date. A worked example uses 2024 U.S. Treasury observations to reproduce the month-end spread between 10-year and 2-year yields.</p>
+    </section>
 
     <div class="article-prose">
-        <h2>From a research question to a reproducible calculation</h2>
-<p>I built deepalpha around the type of evidence a question calls for. A question about earnings may start with a company filing, while a question about rates uses a Treasury series and a calculation with an explicit time window. The router chooses the relevant modules, and for U.S. company fundamentals it prefers SEC filings when the EDGAR connection is available.</p>
-<figure><a href="/assets/img/figures/deepalpha-us-treasury-spread.png"><img src="/assets/img/figures/deepalpha-us-treasury-spread.png" alt="2024 month-end spread between 10-year and 2-year Treasury yields, ending at positive 33 basis points" loading="lazy" /></a><figcaption>2024 month-end spread between 10-year and 2-year Treasury yields, ending at positive 33 basis points</figcaption></figure>
-<h2>A worked example with Treasury yields</h2>
-<p>I ran the repository’s yield-curve calculator on month-end U.S. Treasury par yields for 2024. The chart shows the spread entering that calculation. On December 31 the 10-year yield was 4.58% and the 2-year yield was 4.25%, yielding a spread of 33 basis points. The calculator’s six-month average was 7.5 basis points. Seeing the individual months makes that lower average easier to explain.</p>
-<p>This is the kind of trail I want a research draft to leave behind. It should record the data source, the observation date and the calculation so I can revisit an interpretation when a new release arrives.</p>
-<h2>How I check a research result</h2>
-<p>For fundamentals I want the draft to record which filing and reporting period supplied each figure. For market or policy data, the observation date matters just as much. The first pass can use a date-stamped web source when a feed is unavailable. I can then revisit the same question with a filing or a direct data series as soon as it is available.</p>
-<p>In the Treasury example, the latest month answers what the spread was on December 31. The six-month average describes how far the curve had moved by that point over a longer window. A report that includes both gives me a way to challenge its interpretation. I can inspect which months produced the average and check that the input switches in sign where the figure shows the inversion ending.</p>
-<p><a href="https://github.com/Seanyim/deepalpha/blob/main/README.md">deepalpha README</a> · <a href="https://github.com/Seanyim/deepalpha/blob/a89c433642c04d0f3e777792c7047b05eacff1e5/scripts/technical_macro_regime/yield_curve_calculator.py">Yield-curve calculator</a> · <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2024">U.S. Treasury daily par yields</a></p>
+        <h2>I. Objective</h2>
+<p>The project connects a question to the kind of evidence it requires. A company earnings question calls for filings and reporting periods. A question about interest rates calls for an observed series and an explicit time window. Each answer should preserve enough information to revisit its calculations.</p>
+<h2>II. Design and methodology</h2>
+<p>The router selects a research module based on the question. For U.S. company fundamentals it prefers SEC filings when the EDGAR connection is available. When a direct source is unavailable, a dated web source can support the first pass. The research record should retain the source, its date and the input used in the calculation. [1]</p>
+<p>For the rates example, I ran the repository's yield-curve calculator on month-end U.S. Treasury par yields in 2024. The quantity plotted is the 10-year yield minus the 2-year yield, expressed in basis points. [2], [3]</p>
+<h2>III. Results</h2>
+<p>On December 31, 2024, the 10-year yield was 4.58% and the 2-year yield was 4.25%, giving a spread of 33 basis points. The calculator's six-month average was 7.5 basis points. <a href="#figure-1">Fig. 1</a> shows the monthly inputs and where the sign of the spread changes.</p>
+<figure id="figure-1"><a href="/assets/img/figures/deepalpha-us-treasury-spread.png"><img src="/assets/img/figures/deepalpha-us-treasury-spread.png" alt="Month-end U.S. Treasury 10-year minus 2-year par yield spread in 2024, in basis points." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Month-end U.S. Treasury 10-year minus 2-year par yield spread in 2024, in basis points.</figcaption></figure>
+<h2>IV. Discussion and limitations</h2>
+<p>The latest observation gives the spread at year-end. The six-month average summarizes its path over a longer window. Keeping both alongside the inputs makes it possible to reproduce the difference and revisit the interpretation when updated data are available.</p>
+<p>This example validates a particular calculation on a dated dataset. The value of the same process for company research depends on selecting the relevant filing and matching the reporting period to the question.</p>
+<h2>References</h2>
+<ol>
+<li><a href="https://github.com/Seanyim/deepalpha/blob/main/README.md">deepalpha README and module documentation</a></li>
+<li><a href="https://github.com/Seanyim/deepalpha/blob/a89c433642c04d0f3e777792c7047b05eacff1e5/scripts/technical_macro_regime/yield_curve_calculator.py">Yield-curve calculator used in the example</a></li>
+<li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2024">U.S. Treasury daily par yields for 2024</a></li>
+</ol>
 
     </div>
 

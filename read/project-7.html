@@ -85,7 +85,7 @@
 <meta name="description" content="A 130 nm transistor-level study of a noise-shaping SAR ADC, with a verified pin-to-spectrum measurement workflow.">
 <meta property="og:title" content="Wang-inspired noise-shaping SAR ADC">
 <meta property="og:type" content="article">
-<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<link rel="stylesheet" href="/assets/css/reading.css?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -128,7 +128,7 @@
     </nav>
 
         <main class="main-content">
-        <article class="reader">
+        <article class="reader reader--report">
     <header class="reader-header">
         <a class="reader-back" href="/work.html">
             <span aria-hidden="true">←</span>
@@ -141,24 +141,95 @@
                 <p class="reader-byline">Sean Yim</p>
     </header>
 
-        <img class="reader-cover" src="/assets/img/covers/wang-adc.webp" alt="" width="1000" height="600" fetchpriority="high">
+        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
+        <p>A 130 nm transistor-level study based on the noise-shaping successive-approximation analog-to-digital converter (NS-SAR ADC) reported by Wang et al. yielded **13.8068-bit effective number of bits (ENOB)** over a 100 kHz bandwidth in one nominal simulation. This report documents the residue feedback, digital word reconstruction and spectral analysis that produced the result.</p>
+    </section>
 
     <div class="article-prose">
-        <h2>Project context</h2>
-<p>I used Wang et al.’s noise-shaping successive-approximation ADC as the reference for a 130 nm transistor-level design study. The design combines coarse/fine conversion with residue feedback, capacitor mismatch error shaping and digital prediction. My focus was the measurement chain from the simulated output pins to a spectrum I can reproduce.</p>
-<figure><a href="/assets/img/figures/wang-ns-sar-full-spectrum.png"><img src="/assets/img/figures/wang-ns-sar-full-spectrum.png" alt="Full saved Virtuoso simulation spectrum through the 2.5 MHz Nyquist frequency, with the 100 kHz measurement band shaded" loading="lazy" /></a><figcaption>Full saved Virtuoso simulation spectrum through the 2.5 MHz Nyquist frequency, with the 100 kHz measurement band shaded</figcaption></figure>
-<p>The saved nominal run yielded <strong>13.8068-bit ENOB</strong>, with <strong>84.877 dB SNDR</strong> and <strong>97.685 dBc SFDR</strong> over the first 100 kHz. The plot extends to Nyquist so the shaded integration band and the shaped out-of-band spectrum are visible together. These values describe the stated simulation conditions.</p>
-<h2>Where the residue goes</h2>
-<figure><a href="/assets/img/figures/wang-ns-sar-residue-path.png"><img src="/assets/img/figures/wang-ns-sar-residue-path.png" alt="Functional ADC signal-flow drawing with the during-conversion DAC decision loop and next-conversion residue feedback" loading="lazy" /></a><figcaption>Functional ADC signal-flow drawing with the during-conversion DAC decision loop and next-conversion residue feedback</figcaption></figure>
-<p>The comparator and asynchronous SAR logic update the capacitive DAC during conversion. Once the decision sequence is complete, the remaining analog residue is held and fed into the next conversion. The diagram uses the sample index to show the distinction between the DAC decision loop and the sample-to-sample feedback path.</p>
-<h2>From simulated pins to the spectrum</h2>
-<p>I sampled the output on the conversion grid, checked the validity signal and reconstructed the signed code words. The 5,000 settled samples at 5 MS/s span 1 ms and give 1 kHz FFT bins. The 25 kHz tone makes 25 complete cycles in that record. For SNDR I summed the power of the remaining positive-frequency bins through 100 kHz, excluding DC and the tone. The largest remaining in-band spur was at 80 kHz. I checked the reconstructed words and spectral values against the saved simulation.</p>
-<h2>What would make the comparison stronger</h2>
-<p>I would compare design revisions using long records at the same input amplitude, sample rate and bandwidth, then vary process, temperature and device-noise seeds explicitly. The reset-based static linearity check covered the central code range under a separate timing condition. Wang et al. report 13.25 ENOB over 100 kHz for their measured silicon prototype, under their published test conditions.</p>
-<h2>What I check before comparing another run</h2>
-<p>The first check is that a new record has a consistent sample interval, valid code words and no unsettled startup samples. Otherwise, deviations in the spectrum can come from the decoding or the measurement window. With a coherent tone, I can derive the bin locations directly from the sample rate and record length. In this run the tone falls on bin 25 and the 100 kHz measurement edge falls on bin 100.</p>
-<p>There are two useful ways to look at the result. SFDR follows the single largest residual line, here bin 80. SNDR includes the power in every eligible bin, so a lower noise floor can improve SNDR even while the same spur dominates SFDR. I keep both values alongside the record length, sampling frequency and analysis bandwidth so a later simulation comparison uses the same conditions.</p>
-<p><a href="/read/writing-8.html">Detailed FFT and measurement write-up</a> · <a href="https://doi.org/10.1109/ISCAS56072.2025.11043689">Wang et al., ISCAS 2025</a></p>
+        <h2>I. Objective</h2>
+<p>The study examines a coarse/fine converter with residue feedback, capacitor mismatch error shaping and digital prediction. The measurement objective was to derive the reported dynamic metrics directly from the saved simulated output pin waveforms. [1]</p>
+<h2>II. Converter and test method</h2>
+<p>The comparator and asynchronous SAR logic update the capacitive digital-to-analog converter during the conversion. Once the final decision is complete, the circuit holds the remaining analog residue and feeds it into the next conversion. <a href="#figure-1">Fig. 1</a> distinguishes that sample-to-sample path from the decision loop inside a conversion.</p>
+<figure id="figure-1"><a href="/assets/img/figures/wang-ns-sar-residue-path.png"><img src="/assets/img/figures/wang-ns-sar-residue-path.png" alt="Functional signal path showing the conversion decision loop and the analog residue carried into the next sample." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Functional signal path showing the conversion decision loop and the analog residue carried into the next sample.</figcaption></figure>
+<p>I sampled the output pins on the conversion grid, checked the validity signal and reconstructed the signed code words. The accepted record covers 25 complete cycles of the input tone. Its 1 kHz fast Fourier transform (FFT) bin spacing places the tone at bin 25 and the measurement edge at bin 100.</p>
+<table>
+<caption><strong>Table I.</strong> Nominal simulation and FFT settings</caption>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process</td>
+<td>130 nm</td>
+</tr>
+<tr>
+<td>Conversion rate</td>
+<td>5 MS/s</td>
+</tr>
+<tr>
+<td>Input tone</td>
+<td>25 kHz</td>
+</tr>
+<tr>
+<td>Settled samples</td>
+<td>5,000</td>
+</tr>
+<tr>
+<td>Record duration</td>
+<td>1 ms</td>
+</tr>
+<tr>
+<td>FFT bin spacing</td>
+<td>1 kHz</td>
+</tr>
+<tr>
+<td>Analysis bandwidth</td>
+<td>100 kHz</td>
+</tr>
+</tbody>
+</table>
+<h2>III. Simulation results</h2>
+<p>For signal-to-noise-and-distortion ratio (SNDR), I summed the power in the positive-frequency measurement band after excluding DC and the fundamental. The largest remaining spur was at 80 kHz and determined the spurious-free dynamic range (SFDR). The full saved spectrum in <a href="#figure-2">Fig. 2</a> extends to the 2.5 MHz Nyquist frequency. [2]</p>
+<figure id="figure-2"><a href="/assets/img/figures/wang-ns-sar-full-spectrum.png"><img src="/assets/img/figures/wang-ns-sar-full-spectrum.png" alt="Saved Virtuoso simulation spectrum to 2.5 MHz. The shaded region marks the 100 kHz measurement bandwidth." loading="lazy" /></a><figcaption><strong>Fig. 2.</strong> Saved Virtuoso simulation spectrum to 2.5 MHz. The shaded region marks the 100 kHz measurement bandwidth.</figcaption></figure>
+<table>
+<caption><strong>Table II.</strong> Dynamic metrics from one nominal simulation</caption>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENOB</td>
+<td><strong>13.8068 bits</strong></td>
+</tr>
+<tr>
+<td>SNDR</td>
+<td>84.877 dB</td>
+</tr>
+<tr>
+<td>In-band SFDR</td>
+<td>97.685 dBc</td>
+</tr>
+<tr>
+<td>Largest in-band spur</td>
+<td>80 kHz</td>
+</tr>
+</tbody>
+</table>
+<h2>IV. Discussion and limitations</h2>
+<p>ENOB summarizes integrated noise and distortion in this record. SFDR follows the strongest eligible spur. Keeping both metrics alongside the sample count, rate and bandwidth gives a reproducible basis for comparing future simulations.</p>
+<p>For a design comparison, I would use long runs at matched input amplitude, rate and bandwidth, then vary process, temperature and device-noise seeds explicitly. The reset-based static-linearity check used a separate timing condition and covered the central code range. Wang et al. report 13.25 ENOB over 100 kHz for their measured prototype under their published conditions. [1]</p>
+<h2>References</h2>
+<ol>
+<li><a href="https://doi.org/10.1109/ISCAS56072.2025.11043689">Wang et al., ISCAS 2025, DOI 10.1109/ISCAS56072.2025.11043689</a></li>
+<li><a href="/read/writing-8.html">Detailed FFT and measurement write-up</a></li>
+</ol>
 
     </div>
 

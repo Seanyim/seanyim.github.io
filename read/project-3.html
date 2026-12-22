@@ -85,7 +85,7 @@
 <meta name="description" content="Automatically refreshed Shadowrocket profiles that preserve the upstream rule sets and add consistent Tailscale routing.">
 <meta property="og:title" content="tailrocket">
 <meta property="og:type" content="article">
-<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<link rel="stylesheet" href="/assets/css/reading.css?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -128,7 +128,7 @@
     </nav>
 
         <main class="main-content">
-        <article class="reader">
+        <article class="reader reader--report">
     <header class="reader-header">
         <a class="reader-back" href="/work.html">
             <span aria-hidden="true">←</span>
@@ -141,20 +141,28 @@
                 <p class="reader-byline">Sean Yim</p>
     </header>
 
-        <img class="reader-cover" src="/assets/img/covers/tailrocket.webp" alt="" width="1000" height="600" fetchpriority="high">
+        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
+        <p>TailRocket builds Shadowrocket subscription profiles from an upstream configuration set. The build applies shared DNS, IPv6 preference, and Tailscale routing settings while preserving each profile&#39;s traffic policy. A comparison of six generated profiles quantifies the effect of selecting different rule sets.</p>
+    </section>
 
     <div class="article-prose">
-        <h2>What TailRocket publishes</h2>
-<p>TailRocket tracks an upstream collection of Shadowrocket configurations. I use it to keep the subscription URLs stable as the upstream files change, while applying common settings for system DNS, IPv6 preference and Tailscale routing. Each profile still has its own decision for traffic that reaches the final rule.</p>
-<figure><a href="/assets/img/figures/tailrocket-published-profile-rules.png"><img src="/assets/img/figures/tailrocket-published-profile-rules.png" alt="Horizontal bar chart of rule-entry counts for six published TailRocket profiles" loading="lazy" /></a><figcaption>Horizontal bar chart of rule-entry counts for six published TailRocket profiles</figcaption></figure>
-<h2>What changes when I select a profile</h2>
-<p>The figure counts entries in the [Rule] section of six generated files from the same GitHub snapshot. The China IP pair grows from 393 entries to 59,456 with ad filtering. The Top 500 blocklist and allowlist have different default actions for unmatched traffic, so I check the final rule alongside the count when choosing a subscription. The count shows how much rule data each file contains.</p>
-<h2>How the update runs</h2>
-<p>The workflow reads the upstream list, retries failed downloads and applies the shared network settings. It validates each generated file before serving it through GitHub Pages. Each profile also has a GitHub Raw address that serves the same file if the Pages URL is temporarily unavailable.</p>
-<h2>How I choose between profiles</h2>
-<p>For the China IP configuration, the default for unmatched traffic is PROXY. In the Top 500 blocklist configuration, the default is DIRECT. Those two settings matter more than the file size when deciding which profile suits a device. In the figure, adding the ad-filter variant to China IP increases the raw rule count by 59,063. That count comes from the generated file, so it includes whatever rule ordering and exceptions the upstream profile already uses.</p>
-<p>The subscription is a configuration file. It describes how Shadowrocket should decide where traffic goes. The device still needs its own proxy endpoints where those rules call for them. To audit an update, I can compare the published configuration with a known version and check the DNS settings, the fallback rule and the extra route that makes Tailscale traffic stay local.</p>
-<p><a href="https://github.com/Seanyim/tailrocket/blob/main/README.md">TailRocket README and subscription table</a> · <a href="https://github.com/Seanyim/tailrocket/tree/86a53926ac30afdcb6aec0991d6be1b322a64a90/profiles">Generated profiles used for the figure</a></p>
+        <h2>I. Objective</h2>
+<p>A subscription should keep the same published URL across upstream updates. A device also needs to retain the routing behavior selected for its profile. The repository supports both requirements by maintaining a shared settings layer above upstream profiles with distinct fallback rules. [1]</p>
+<h2>II. Build method</h2>
+<p>The workflow reads the upstream list, retries failed downloads, applies shared settings, and validates each generated configuration. The validated files are served through GitHub Pages. Each subscription also has a GitHub Raw address for the same generated file.</p>
+<p>To compare the output, I counted entries in the rule section of six generated configurations from a single repository revision. The snapshot pins the inputs readers need to reproduce the figure. [2]</p>
+<h2>III. Results</h2>
+<p>The China IP configuration contains 393 rule entries. With ad filtering, the corresponding file contains 59,456 entries, an increase of 59,063. <a href="#figure-1">Fig. 1</a> places that change alongside the other profile families.</p>
+<figure id="figure-1"><a href="/assets/img/figures/tailrocket-published-profile-rules.png"><img src="/assets/img/figures/tailrocket-published-profile-rules.png" alt="Rule-entry counts from six configurations in the pinned TailRocket snapshot." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Rule-entry counts from six configurations in the pinned TailRocket snapshot.</figcaption></figure>
+<h2>IV. Discussion and limitations</h2>
+<p>Profile choice also depends on how it handles unmatched traffic. The China IP configuration ends in PROXY, while the Top 500 blocklist ends in DIRECT. A configuration with proxy rules still requires suitable proxy endpoints on the device.</p>
+<p>Rule counts describe the generated files. A runtime comparison would require traffic measurements under matched device and network conditions. For an update audit, the DNS settings, fallback rule and local Tailscale route are useful comparison points.</p>
+<h2>References</h2>
+<ol>
+<li><a href="https://github.com/Seanyim/tailrocket/blob/main/README.md">TailRocket README and subscription table</a></li>
+<li><a href="https://github.com/Seanyim/tailrocket/tree/86a53926ac30afdcb6aec0991d6be1b322a64a90/profiles">Pinned generated configurations used for the figure</a></li>
+</ol>
 
     </div>
 

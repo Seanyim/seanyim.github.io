@@ -85,7 +85,7 @@
 <meta name="description" content="A local, bilingual equity-research terminal that compares providers and shows where each financial figure came from.">
 <meta property="og:title" content="Stock-Ward">
 <meta property="og:type" content="article">
-<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<link rel="stylesheet" href="/assets/css/reading.css?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -128,7 +128,7 @@
     </nav>
 
         <main class="main-content">
-        <article class="reader">
+        <article class="reader reader--report">
     <header class="reader-header">
         <a class="reader-back" href="/work.html">
             <span aria-hidden="true">←</span>
@@ -141,19 +141,29 @@
                 <p class="reader-byline">Sean Yim</p>
     </header>
 
-        <img class="reader-cover" src="/assets/img/covers/stock-ward.webp" alt="" width="1000" height="600" fetchpriority="high">
+        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
+        <p>Stock-Ward combines company financial statements, provider comparisons and valuation tools in one research workspace. The validation example uses the bundled NVIDIA records to compare the same fiscal quarter across years and check the values against the company release.</p>
+    </section>
 
     <div class="article-prose">
-        <h2>Keeping a financial input traceable</h2>
-<p>Stock-Ward puts company statements, watchlists and valuation models in one workspace. I built it around a practical research problem. When two providers give different figures for the same company and period, I want to see which source supplied each one and where to check the underlying statement. The data-quality view compares metrics and reporting periods across providers such as SEC EDGAR, Nasdaq and yfinance.</p>
-<figure><a href="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png"><img src="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png" alt="Stock-Ward’s public NVDA dataset showing first-quarter revenue and net income in fiscal 2025 and 2026" loading="lazy" /></a><figcaption>Stock-Ward’s public NVDA dataset showing first-quarter revenue and net income in fiscal 2025 and 2026</figcaption></figure>
-<h2>A comparison from the bundled dataset</h2>
-<p>I plotted NVIDIA’s Q1 records for fiscal 2025 and 2026 from the public JSON snapshot and checked the plotted figures against NVIDIA’s release. Both groups use USD billions and the same fiscal quarter. Watching the fiscal label matters because NVIDIA’s fiscal 2026 first quarter ended in April 2025. The repository also stores half-year and year-to-date totals, which are useful for a separate comparison with matched periods.</p>
-<p>FastAPI and SQLite handle the local research data. I can inspect a statement behind an input, then carry the chosen value into a valuation and see how the result changes with the other assumptions. The interface can run in a browser or a desktop window with English and Chinese support.</p>
-<h2>How a disputed figure affects a model</h2>
-<p>I start with one ticker, a metric and a fiscal period. If two providers disagree, the Data Quality view shows the underlying observations and their provenance. The repository documents a consensus priority of SEC EDGAR, then Nasdaq, then yfinance. A consensus value can be convenient when building a model, and the underlying figures stay available for review.</p>
-<p>The valuation tools answer different questions. In a forward discounted cash-flow model I supply assumptions about growth and discount rates, then inspect the implied value. In a reverse DCF I start from a market price and ask what growth assumptions it implies. Keeping those calculations next to the reporting-period checks makes it easier to notice a mismatched input before spending time adjusting model assumptions.</p>
-<p><a href="https://github.com/Seanyim/Stock-Ward/blob/main/README.md">Stock-Ward README</a> · <a href="https://github.com/Seanyim/Stock-Ward/blob/4647a4b55332121f1a7bc37dcd319bb139a461f0/financial_data.json">Public JSON used for the figure</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026">NVIDIA fiscal 2026 Q1 release</a></p>
+        <h2>I. Objective</h2>
+<p>Financial datasets can disagree on a figure because they use different periods, units, or definitions. Stock-Ward keeps source observations next to any consensus value so a researcher can inspect a surprising input before using it in a model.</p>
+<h2>II. System design</h2>
+<p>FastAPI and SQLite handle local research data. The interface is available in a browser or desktop window and supports English and Chinese. The Data Quality view organizes observations by company, metric and fiscal period so a researcher can compare providers and inspect their provenance.</p>
+<p>The repository documents a consensus priority of SEC EDGAR, Nasdaq and then yfinance. Individual observations remain available when a consensus value is selected. [1]</p>
+<h2>III. Validation</h2>
+<p>I took NVIDIA's fiscal 2025 and fiscal 2026 first-quarter records from the public JSON snapshot and checked the displayed figures against NVIDIA's fiscal 2026 Q1 release. [2], [3] The values in <a href="#figure-1">Fig. 1</a> use USD billions and matched fiscal quarters. NVIDIA's fiscal 2026 Q1 ended in April 2025, so the fiscal year label is essential to reproducing the comparison.</p>
+<figure id="figure-1"><a href="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png"><img src="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png" alt="NVIDIA first-quarter revenue and net income for fiscal 2025 and fiscal 2026, in USD billions." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> NVIDIA first-quarter revenue and net income for fiscal 2025 and fiscal 2026, in USD billions.</figcaption></figure>
+<h2>IV. Application and limitations</h2>
+<p>A forward discounted cash-flow model translates growth and discount-rate assumptions into an implied value. A reverse discounted cash-flow model starts from a market price and asks what assumptions would support it. Both calculations depend on choosing the correct fiscal-period input.</p>
+<p>The example checks a matched pair of quarters against a company release. Other periods in the repository include half-year and year-to-date totals, which require separate comparisons on the same basis.</p>
+<h2>References</h2>
+<ol>
+<li><a href="https://github.com/Seanyim/Stock-Ward/blob/main/README.md">Stock-Ward README and provider priority</a></li>
+<li><a href="https://github.com/Seanyim/Stock-Ward/blob/4647a4b55332121f1a7bc37dcd319bb139a461f0/financial_data.json">Public financial data snapshot used in the figure</a></li>
+<li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026">NVIDIA fiscal 2026 Q1 release</a></li>
+</ol>
 
     </div>
 

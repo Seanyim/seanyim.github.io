@@ -82,10 +82,10 @@
     <link rel="stylesheet" href="/assets/css/theme.css?v=10">
     <script src="/assets/js/site-language.js?v=1" defer></script>
     <script src="/assets/js/site-motion.js?v=1" defer></script>
-<meta name="description" content="I’ve been working through Wang et al.’s noise-shaping SAR ADC in a 130 nm transistor-level design study. The paper combines coarse/fine comparison, capacitor mismatch...">
+<meta name="description" content="A 13.8068-bit effective resolution is a result of a particular transistor-level simulation and analysis band. This article walks through the output code record, the...">
 <meta property="og:title" content="What 13.8-bit ENOB meant in my noise-shaping SAR ADC simulation">
 <meta property="og:type" content="article">
-<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<link rel="stylesheet" href="/assets/css/reading.css?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -128,7 +128,7 @@
     </nav>
 
         <main class="main-content">
-        <article class="reader">
+        <article class="reader reader--editorial">
     <header class="reader-header">
         <a class="reader-back" href="/blogs.html">
             <span aria-hidden="true">←</span>
@@ -143,8 +143,10 @@
         <img class="reader-cover" src="/assets/img/covers/wang-writing.webp" alt="" width="1000" height="600" fetchpriority="high">
 
     <div class="article-prose">
-        <p>I’ve been working through Wang et al.’s noise-shaping SAR ADC in a 130 nm transistor-level design study. The paper combines coarse/fine comparison, capacitor mismatch error shaping, and digital prediction in an asynchronous converter. I wanted to be able to follow the result all the way from the simulated circuit pins to the number shown in the spectrum plot.</p>
+        <p>A 13.8068-bit effective resolution is a result of a particular transistor-level simulation and analysis band. This article walks through the output code record, the FFT and the checks needed to reproduce it.</p>
+<p>I’ve been working through Wang et al.’s noise-shaping SAR ADC in a 130 nm transistor-level design study. The paper combines coarse/fine comparison, capacitor mismatch error shaping, and digital prediction in an asynchronous converter. I wanted to be able to follow the result all the way from the simulated circuit pins to the number shown in the spectrum plot.</p>
 <p>One saved nominal run gave <strong>13.8068 effective bits</strong>. Here is the setup that makes that figure interpretable.</p>
+<h2>The measurement record</h2>
 <ul>
 <li><strong>Conversion rate</strong> — 5 MS/s</li>
 <li><strong>Input tone</strong> — 25 kHz</li>
@@ -154,21 +156,23 @@
 <li><strong>SFDR</strong> — 97.685 dBc</li>
 <li><strong>Largest in-band spur</strong> — 80 kHz</li>
 </ul>
-<h2>Start with the actual output words</h2>
 <p>I sampled the digital output pins on the conversion grid and checked the output-valid signal before rebuilding each signed code. That step is worth doing before looking at the FFT. A swapped bit, an invalid word, or a strobe that fires too early can change the spectrum without any corresponding change in the analog circuit.</p>
 <p>At 5 MS/s, the 5,000 settled samples span 1 ms. The 25 kHz tone makes 25 cycles in that interval, so it falls on a coherent FFT bin. I calculated SNDR over the specified 100 kHz band and converted it to ENOB using the usual sine-wave relationship. I checked the decoded record and spectral result independently against the saved waveforms.</p>
-<h2>Keep the workflow check separate</h2>
+<h2>What the saved spectrum shows</h2>
+<p>I rendered this plot from the saved Virtuoso/ViVA spectrum. The bin spacing is 5 MS/s divided by 5,000 samples, or 1 kHz. I used the 25 kHz bin as the reference level and integrated all the other positive-frequency bins through 100 kHz. Converting each dBc value back to linear power before summing gave 84.877 dB SNDR. Applying (SNDR − 1.76) / 6.02 gave <strong>13.8068-bit ENOB</strong> for this nominal transistor-level simulation.</p>
+<figure><a href="/assets/img/figures/wang-ns-sar-in-band-bins.png"><img src="/assets/img/figures/wang-ns-sar-in-band-bins.png" alt="Actual in-band FFT bins from 1 through 100 kHz, showing the 25 kHz tone and the 80 kHz spur at −97.685 dBc" loading="lazy" /></a><figcaption>Actual in-band FFT bins from 1 through 100 kHz, showing the 25 kHz tone and the 80 kHz spur at −97.685 dBc</figcaption></figure>
+<p>The highest remaining bin is the 80 kHz spur at −97.685 dBc. It determines SFDR for this band. SNDR uses the sum of the residual powers, which is why a single spur cannot reproduce the ENOB figure.</p>
+<h2>Workflow checks and scope</h2>
 <p>A short, one-period run with device noise disabled gave about 15.38 effective bits. I use that case to catch measurement problems quickly: missing outputs, a bad time window, or an expression that fails when the result viewer returns a family of waveforms. The longer saved transient-noise record is the evidence for the 13.8-bit figure.</p>
 <p>Linearity is another separate check. I also examined transition widths in both directions using a reset-based search. That test covered a central part of the code range under its own timing conditions. Its results belong alongside the FFT with those conditions attached.</p>
-<h2>What I would compare next</h2>
+<h2>Conditions for a design comparison</h2>
 <p>I’d start with fresh long runs at matched input amplitude, bandwidth, and sampling conditions before comparing design revisions or noise seeds. I’d also keep the calculation tied to the physical code pins, so a revised circuit still has to pass the validity and bit-order checks.</p>
 <p>This was a transistor-level simulation study. Wang et al.’s published 130 nm silicon prototype reported 13.25 ENOB over a 100 kHz bandwidth. I keep the measured paper benchmark and the simulated result separate when I record them.</p>
-<p><a href="https://doi.org/10.1109/ISCAS56072.2025.11043689">Chen Wang et al., ISCAS 2025</a></p>
-<h2>Recomputing the result from the saved FFT bins</h2>
-<figure><a href="/assets/img/figures/wang-ns-sar-in-band-bins.png"><img src="/assets/img/figures/wang-ns-sar-in-band-bins.png" alt="Actual in-band FFT bins from 1 through 100 kHz, showing the 25 kHz tone and the 80 kHz spur at −97.685 dBc" loading="lazy" /></a><figcaption>Actual in-band FFT bins from 1 through 100 kHz, showing the 25 kHz tone and the 80 kHz spur at −97.685 dBc</figcaption></figure>
-<p>I rendered this plot from the saved Virtuoso/ViVA spectrum. The bin spacing is 5 MS/s divided by 5,000 samples, or 1 kHz. I used the 25 kHz bin as the reference level and integrated all the other positive-frequency bins through 100 kHz. Converting each dBc value back to linear power before summing gave 84.877 dB SNDR. Applying (SNDR − 1.76) / 6.02 gave <strong>13.8068-bit ENOB</strong> for this nominal transistor-level simulation.</p>
-<p>The highest remaining bin is the 80 kHz spur at −97.685 dBc. It determines SFDR for this band. SNDR uses the sum of the residual powers, which is why a single spur cannot reproduce the ENOB figure.</p>
-<p><a href="/read/project-7.html">Project and full spectrum</a></p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/ISCAS56072.2025.11043689">Chen Wang et al., ISCAS 2025</a></li>
+<li><a href="/read/project-7.html">Project and full spectrum</a></li>
+</ul>
 
     </div>
 

@@ -85,7 +85,7 @@
 <meta name="description" content="A static GitHub Pages site with a private editor for drafting, previewing, and preparing updates.">
 <meta property="og:title" content="Personal site and private editor">
 <meta property="og:type" content="article">
-<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<link rel="stylesheet" href="/assets/css/reading.css?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -128,7 +128,7 @@
     </nav>
 
         <main class="main-content">
-        <article class="reader">
+        <article class="reader reader--report">
     <header class="reader-header">
         <a class="reader-back" href="/work.html">
             <span aria-hidden="true">←</span>
@@ -141,19 +141,27 @@
                 <p class="reader-byline">Sean Yim</p>
     </header>
 
-        <img class="reader-cover" src="/assets/img/covers/personal-site.webp" alt="" width="1000" height="600" fetchpriority="high">
+        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
+        <p>This site uses a private editing workspace and a static public build. Both use the same templates and media rules. A local fixture checks that the preview can render unpublished content and that the corresponding public route becomes available only after the content is marked for publication.</p>
+    </section>
 
     <div class="article-prose">
-        <h2>Editing the site with a preview</h2>
-<p>The public site is generated with Python, Jinja and Markdown and served through GitHub Pages. I use a private GitHub Codespace as the editing workspace. The screenshot is from the running editor loaded with published site content. It shows the Projects tab and the preview links used to check how a revision will read on the site.</p>
-<figure><a href="/assets/img/figures/site-editor-projects.webp"><img src="/assets/img/figures/site-editor-projects.webp" alt="Actual Projects tab in the site editor, with the homepage, blog and project preview controls" loading="lazy" /></a><figcaption>Actual Projects tab in the site editor, with the homepage, blog and project preview controls</figcaption></figure>
-<h2>Where the draft and published pages diverge</h2>
-<p>The editor saves a draft in the Codespace and renders it with the same public templates. I can open the homepage, Writing or Projects preview and check the layout, Markdown and embeds in context. X, YouTube, Vimeo, Spotify and direct media use the same renderer across short notes and longer pages.</p>
-<p>When I’m ready to publish, the editor prepares the selected content for source control. The static build produces the HTML that GitHub Pages serves. This keeps publishing tied to a reviewable Git change and gives me a way to revise a long article in several sessions.</p>
-<h2>A publishing example</h2>
-<p>For a project like this one, I can save the text, attach a figure and open the project preview while the public page is still serving the last published version. The preparation step checks whether the published data changed since my draft began. That helps prevent an older editor session from overwriting content I revised elsewhere.</p>
-<p>For a short X share, I can now copy a public link and submit it through GitHub Actions from a phone. The form adds it to a small public feed using the same embed component as the editor. The rest of the editing workflow remains available for longer posts and projects, where I can review the full page layout before publishing.</p>
-<p><a href="https://github.com/Seanyim/seanyim.github.io/blob/main/README.md">Site source and editor setup</a></p>
+        <h2>I. System design</h2>
+<p>The public site uses Python, Jinja and Markdown to build the HTML served by GitHub Pages. The editor runs in a private GitHub Codespace. Draft changes remain in that workspace while the homepage, project or writing preview renders the draft through the site's templates. [1]</p>
+<p>X, YouTube, Vimeo, Spotify and direct media use the same renderer across previews and published content. Short X shares can also enter the public feed through GitHub Actions. The report editor handles longer entries that need layout and figure review.</p>
+<h2>II. Verification method</h2>
+<p>I used a synthetic article in a local FastAPI test. I requested its private preview route and public reader route while the fixture was marked as a draft, then repeated the public request with the fixture marked as published. The figure records the HTTP status returned at each step.</p>
+<figure id="figure-1"><a href="/assets/img/figures/site-editor-publication-check.png"><img src="/assets/img/figures/site-editor-publication-check.png" alt="Measured responses for the private draft preview and the public reader, before and after the local fixture is marked published." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Measured responses for the private draft preview and the public reader, before and after the local fixture is marked published.</figcaption></figure>
+<h2>III. Results</h2>
+<p><a href="#figure-1">Fig. 1</a> shows a successful private preview, a missing public route for the draft, and a successful public response after the change in publication state. <a href="#figure-2">Fig. 2</a> shows the editor controls that let me preview a revised project alongside published content.</p>
+<figure id="figure-2"><a href="/assets/img/figures/site-editor-projects.webp"><img src="/assets/img/figures/site-editor-projects.webp" alt="Projects tab in the running editor, with controls for opening the site previews." loading="lazy" /></a><figcaption><strong>Fig. 2.</strong> Projects tab in the running editor, with controls for opening the site previews.</figcaption></figure>
+<h2>IV. Discussion</h2>
+<p>At preparation time, the editor checks whether the public files changed after a draft was opened. The check helps protect a newer published version from an older editing session. The local fixture verifies reader route behavior. Production publishing also depends on the approved files being committed and GitHub Pages deploying that revision.</p>
+<h2>References</h2>
+<ol>
+<li><a href="https://github.com/Seanyim/seanyim.github.io/blob/main/README.md">Site source, editor setup and publishing instructions</a></li>
+</ol>
 
     </div>
 

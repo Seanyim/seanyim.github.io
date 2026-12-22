@@ -40,7 +40,7 @@ templates = Environment(
 )
 
 
-markdown = MarkdownIt("commonmark", {"html": False})
+markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
 def web_url(value):
@@ -80,10 +80,11 @@ def article_tokens(children, preview):
                 token.attrSet(attr, reader_url(legacy[1], legacy[2], preview))
 
 
-def render_markdown(text, *, article=False, preview=False):
+def render_markdown(text, *, article=False, preview=False, report=False):
     env = {}
     tokens = markdown.parse(text, env)
     rendered = []
+    figure_count = 0
     index = 0
     while index < len(tokens):
         token = tokens[index]
@@ -94,6 +95,13 @@ def render_markdown(text, *, article=False, preview=False):
         if token.type == "paragraph_open" and token.level == 0 and index + 2 < len(tokens):
             inline, close = tokens[index + 1 : index + 3]
             if inline.type == "inline" and close.type == "paragraph_close":
+                table = re.fullmatch(r"Table ([IVXLCDM]+)\. (.+)", inline.content) if report else None
+                if table and index + 3 < len(tokens) and tokens[index + 3].type == "table_open":
+                    caption = Token("html_block", "", 0)
+                    caption.content = f"<caption><strong>Table {table[1]}.</strong> {escape(table[2])}</caption>\n"
+                    rendered.extend((tokens[index + 3], caption))
+                    index += 4
+                    continue
                 media = media_source(inline.content)
                 if media:
                     block = Token("html_block", "", 0)
@@ -111,8 +119,11 @@ def render_markdown(text, *, article=False, preview=False):
                         caption = markdown.renderer.renderInlineAsText(image.children or [], markdown.options, env)
                         image_html = markdown.renderer.renderInline(children, markdown.options, env)
                         block = Token("html_block", "", 0)
-                        figcaption = f"<figcaption>{escape(caption)}</figcaption>" if caption.strip() else ""
-                        block.content = f"<figure>{image_html}{figcaption}</figure>\n"
+                        figure_count += 1
+                        figure_id = f' id="figure-{figure_count}"' if report else ""
+                        number = f'<strong>Fig. {figure_count}.</strong> ' if report else ""
+                        figcaption = f"<figcaption>{number}{escape(caption)}</figcaption>" if number or caption.strip() else ""
+                        block.content = f"<figure{figure_id}>{image_html}{figcaption}</figure>\n"
                         rendered.append(block)
                         index += 3
                         continue
@@ -167,8 +178,8 @@ class CardContent(HTMLParser):
             self.paragraph = None
 
 
-def entry_preview(entry, text, *, article=False, preview=False):
-    output = render_markdown(text, article=article, preview=preview)
+def entry_preview(entry, text, *, article=False, preview=False, report=False):
+    output = render_markdown(text, article=article, preview=preview, report=report)
     card = CardContent()
     card.feed(output)
     return {**entry, "html": output, "card_image": card.image, "excerpt": card.excerpt}
@@ -214,7 +225,10 @@ def page_context(page, content, preview=False):
 
 def archive_entry(page, entry, preview=False):
     text = (entry.get("details") or entry.get("description", "")) if page == "work.html" else article_source(entry.get("content", ""))
-    item = entry_preview(entry, text, article=True, preview=preview)
+    abstract = re.match(r"^## Abstract\n\n(.+?)\n\n(?=## )", text, re.S) if page == "work.html" else None
+    body = text[abstract.end():] if abstract else text
+    item = entry_preview(entry, body, article=True, preview=preview, report=bool(abstract))
+    item["report_abstract"] = abstract[1] if abstract else ""
     cover = item.get("card_cover") or item.get("cover_url") or ""
     if cover.startswith(("./assets/", "assets/")):
         cover = "/" + cover.removeprefix("./")
