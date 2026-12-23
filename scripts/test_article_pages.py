@@ -6,7 +6,7 @@ from unittest.mock import patch
 from fastapi import HTTPException
 
 import app
-from build import load_content, render_site
+from build import load_content, render_reader, render_site
 
 
 class ArticlePrivacyTests(unittest.TestCase):
@@ -60,6 +60,28 @@ class ArticlePrivacyTests(unittest.TestCase):
             self.assertFalse(stale.exists())
             self.assertTrue(unrelated.exists())
             self.assertTrue((readers / "writing-301.html").exists())
+
+
+class ReportReaderTests(unittest.TestCase):
+    def test_report_headings_drive_contents_and_tables_have_anchors(self):
+        content = load_content()
+        content["projects"] = [{
+            "id": 200,
+            "title": "Converter",
+            "details": (
+                "## Abstract\n\nA **verified** figure <script>unsafe</script>.\n\n"
+                "## I. Setup\n\n## II. Setup\n\n"
+                "Table I. Dynamic metrics\n\n| Parameter | Value |\n| --- | --- |\n| SNDR | 84 dB |"
+            ),
+        }]
+        report = render_reader("project-200.html", content)
+        for anchor in ("section-setup", "section-setup-2"):
+            self.assertIn(f'href="#{anchor}"', report)
+            self.assertIn(f'id="{anchor}"', report)
+        self.assertIn('id="table-I"', report)
+        self.assertIn("<strong>verified</strong>", report)
+        self.assertIn("&lt;script&gt;unsafe&lt;/script&gt;", report)
+        self.assertNotIn("<script>unsafe</script>", report)
 
 
 if __name__ == "__main__":

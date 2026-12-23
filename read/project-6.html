@@ -86,6 +86,7 @@
 <meta property="og:title" content="Personal site and private editor">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="/assets/css/reading.css?v=2">
+<link rel="stylesheet" href="/assets/css/report.css?v=1">
 </head>
 <body>
     <nav class="navbar">
@@ -138,41 +139,94 @@
             <span>Web</span>                                </div>
         <h1>Personal site and private editor</h1>
                 <p class="reader-deck">A static GitHub Pages site with a private editor for drafting, previewing, and preparing updates.</p>
-                <p class="reader-byline">Sean Yim</p>
+                <p class="reader-byline">Sean Yim                        <a href="https://github.com/Seanyim/seanyim.github.io" data-zh="项目来源">Project source <span aria-hidden="true">↗</span></a>
+        </p>
     </header>
 
-        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <aside class="report-contents">
+        <details open data-report-contents>
+            <summary data-zh="目录">Contents</summary>
+            <nav aria-label="Report contents" data-zh-label="报告目录">
+                <ol>
+                    <li><a href="#report-abstract-title" data-zh="摘要" aria-current="location">Abstract</a></li>
+                                        <li><a href="#section-introduction">I. Introduction</a></li>
+                                        <li><a href="#section-architecture">II. Architecture</a></li>
+                                        <li><a href="#section-verification-method">III. Verification method</a></li>
+                                        <li><a href="#section-results">IV. Results</a></li>
+                                        <li><a href="#section-discussion">V. Discussion</a></li>
+                                        <li><a href="#section-conclusion">VI. Conclusion</a></li>
+                                        <li><a href="#section-references">References</a></li>
+                                    </ol>
+            </nav>
+        </details>
+        <button class="report-print" type="button" data-print-report hidden data-zh="打印报告">Print report</button>
+    </aside>
+    <section class="report-abstract" aria-labelledby="report-abstract-title">
         <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
-        <p>This site uses a private editing workspace and a static public build. Both use the same templates and media rules. A local fixture checks that the preview can render unpublished content and that the corresponding public route becomes available only after the content is marked for publication.</p>
+        <p>The homepage separates private authoring from static publication while using the same templates for preview and public pages. A local fixture returned <strong>HTTP 200</strong> for a private draft preview, <strong>404</strong> for the public draft route, and <strong>200</strong> when the same article was marked for publication. That route test verifies the publication boundary for article content.</p>
     </section>
 
     <div class="article-prose">
-        <h2>I. System design</h2>
-<p>The public site uses Python, Jinja and Markdown to build the HTML served by GitHub Pages. The editor runs in a private GitHub Codespace. Draft changes remain in that workspace while the homepage, project or writing preview renders the draft through the site's templates. [1]</p>
-<p>X, YouTube, Vimeo, Spotify and direct media use the same renderer across previews and published content. Short X shares can also enter the public feed through GitHub Actions. The report editor handles longer entries that need layout and figure review.</p>
-<h2>II. Verification method</h2>
-<p>I used a synthetic article in a local FastAPI test. I requested its private preview route and public reader route while the fixture was marked as a draft, then repeated the public request with the fixture marked as published. The figure records the HTTP status returned at each step.</p>
-<figure id="figure-1"><a href="/assets/img/figures/site-editor-publication-check.png"><img src="/assets/img/figures/site-editor-publication-check.png" alt="Measured responses for the private draft preview and the public reader, before and after the local fixture is marked published." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Measured responses for the private draft preview and the public reader, before and after the local fixture is marked published.</figcaption></figure>
-<h2>III. Results</h2>
-<p><a href="#figure-1">Fig. 1</a> shows a successful private preview, a missing public route for the draft, and a successful public response after the change in publication state. <a href="#figure-2">Fig. 2</a> shows the editor controls that let me preview a revised project alongside published content.</p>
-<figure id="figure-2"><a href="/assets/img/figures/site-editor-projects.webp"><img src="/assets/img/figures/site-editor-projects.webp" alt="Projects tab in the running editor, with controls for opening the site previews." loading="lazy" /></a><figcaption><strong>Fig. 2.</strong> Projects tab in the running editor, with controls for opening the site previews.</figcaption></figure>
-<h2>IV. Discussion</h2>
-<p>At preparation time, the editor checks whether the public files changed after a draft was opened. The check helps protect a newer published version from an older editing session. The local fixture verifies reader route behavior. Production publishing also depends on the approved files being committed and GitHub Pages deploying that revision.</p>
-<h2>References</h2>
+        <h2 id="section-introduction">I. Introduction</h2>
+<p>A writer needs to check an article with the same navigation, figures and media that readers will see. The editing system needs to make that possible before a draft is selected for publication. The homepage keeps the editable working copy inside a GitHub Codespace and has a distinct public build for GitHub Pages.</p>
+<h2 id="section-architecture">II. Architecture</h2>
+<h3>A. Shared rendering</h3>
+<p>Python, Jinja and Markdown produce the published HTML. The FastAPI editor renders previews with those same templates and media rules. The preview routes can resolve drafts and the public renderer uses the published collection. Project reports, articles and short media posts can use the same editor while keeping their reading layouts distinct. [1]</p>
+<h3>B. Publication and shared media</h3>
+<p>Preparing a publication checks whether the public revision changed since editing began. That comparison protects a newer version from being silently replaced by an older draft. Public files are reviewed and committed before GitHub Pages deploys them. Shared X embeds use a separate JSON feed, with the free daily workflow and the manual phone-share workflow both writing to that feed.</p>
+<h2 id="section-verification-method">III. Verification method</h2>
+<p>I used a synthetic article in a local FastAPI fixture. With the record marked as a draft, I requested its private preview and public reader routes. I then changed the publication status and repeated the public request. The test holds the article identity constant so the status change is the only change needed to explain the route responses.</p>
+<h2 id="section-results">IV. Results</h2>
+<p><a href="#figure-1">Fig. 1</a> and <a href="#table-I">Table I</a> record the route responses. The public draft route returned 404. The private preview and public route after publication both returned 200. <a href="#figure-2">Fig. 2</a> shows the editor's Projects tab and its preview controls.</p>
+<figure id="figure-1"><a href="/assets/img/figures/site-editor-publication-check.png"><img src="/assets/img/figures/site-editor-publication-check.png" alt="Measured responses for the private draft preview and the public reader before and after publication in the local fixture." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Measured responses for the private draft preview and the public reader before and after publication in the local fixture.</figcaption></figure>
+<figure id="figure-2"><a href="/assets/img/figures/site-editor-projects.webp"><img src="/assets/img/figures/site-editor-projects.webp" alt="Projects tab in the running site editor. The preview controls open the site view without preparing a publication." loading="lazy" /></a><figcaption><strong>Fig. 2.</strong> Projects tab in the running site editor. The preview controls open the site view without preparing a publication.</figcaption></figure>
+<table id="table-I">
+<caption><strong>Table I.</strong> Route behavior for the same synthetic article</caption>
+<thead>
+<tr>
+<th>State</th>
+<th>Surface</th>
+<th>Observed response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft</td>
+<td>Private preview</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Draft</td>
+<td>Public reader</td>
+<td>404</td>
+</tr>
+<tr>
+<td>Published</td>
+<td>Public reader</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-discussion">V. Discussion</h2>
+<p>The local route test exercises the content-state check. It does not measure GitHub Pages deployment delay or the availability of a third-party embed. A production check can identify the deployed revision and open the actual public reader. When changes involve media, checking the embedded content in the page adds evidence beyond seeing that a frame was created.</p>
+<h2 id="section-conclusion">VI. Conclusion</h2>
+<p>A shared rendering path gives the preview the same layout as publication. The fixture confirms that the public route follows the article's publication state.</p>
+<h2 id="section-references">References</h2>
 <ol>
 <li><a href="https://github.com/Seanyim/seanyim.github.io/blob/main/README.md">Site source, editor setup and publishing instructions</a></li>
+<li><a href="https://github.com/Seanyim/seanyim.github.io/blob/main/scripts/test_article_pages.py">Public and private article route tests</a></li>
 </ol>
 
     </div>
 
     <footer class="reader-footer">
-                <a href="https://github.com/Seanyim/seanyim.github.io" data-zh="查看项目来源">View project source <span aria-hidden="true">↗</span></a>
                 <button type="button" data-copy-entry data-zh="复制链接">Copy link</button>
         <span data-copy-status role="status"></span>
     </footer>
 </article>
 <script src="/assets/js/x-post.js?v=10" defer></script>
 <script src="/assets/js/reader.js?v=1" defer></script>
+<script src="/assets/js/report.js?v=1" defer></script>
     </main>
 
     <footer class="footer">

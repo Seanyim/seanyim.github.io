@@ -86,6 +86,7 @@
 <meta property="og:title" content="deepalpha">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="/assets/css/reading.css?v=2">
+<link rel="stylesheet" href="/assets/css/report.css?v=1">
 </head>
 <body>
     <nav class="navbar">
@@ -138,43 +139,99 @@
             <span>Research Tools</span>                                </div>
         <h1>deepalpha</h1>
                 <p class="reader-deck">A Claude skill that routes equity, crypto, and macro questions to focused research modules and Python calculators.</p>
-                <p class="reader-byline">Sean Yim</p>
+                <p class="reader-byline">Sean Yim                        <a href="https://github.com/Seanyim/deepalpha" data-zh="项目来源">Project source <span aria-hidden="true">↗</span></a>
+        </p>
     </header>
 
-        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <aside class="report-contents">
+        <details open data-report-contents>
+            <summary data-zh="目录">Contents</summary>
+            <nav aria-label="Report contents" data-zh-label="报告目录">
+                <ol>
+                    <li><a href="#report-abstract-title" data-zh="摘要" aria-current="location">Abstract</a></li>
+                                        <li><a href="#section-introduction">I. Introduction</a></li>
+                                        <li><a href="#section-architecture">II. Architecture</a></li>
+                                        <li><a href="#section-verification-method">III. Verification method</a></li>
+                                        <li><a href="#section-results">IV. Results</a></li>
+                                        <li><a href="#section-discussion">V. Discussion</a></li>
+                                        <li><a href="#section-conclusion">VI. Conclusion</a></li>
+                                        <li><a href="#section-references">References</a></li>
+                                    </ol>
+            </nav>
+        </details>
+        <button class="report-print" type="button" data-print-report hidden data-zh="打印报告">Print report</button>
+    </aside>
+    <section class="report-abstract" aria-labelledby="report-abstract-title">
         <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
-        <p>deepalpha routes research questions to evidence and calculation modules that record the source and observation date. A worked example uses 2024 U.S. Treasury observations to reproduce the month-end spread between 10-year and 2-year yields.</p>
+        <p>deepalpha routes research questions to domain modules that select evidence, record dates and run calculations. A worked example reproduces the month-end spread between 10-year and 2-year U.S. Treasury par yields in 2024. The year-end spread was <strong>33 basis points</strong> and the six-month average was <strong>7.5 basis points</strong>, using the inputs and calculator identified below.</p>
     </section>
 
     <div class="article-prose">
-        <h2>I. Objective</h2>
-<p>The project connects a question to the kind of evidence it requires. A company earnings question calls for filings and reporting periods. A question about interest rates calls for an observed series and an explicit time window. Each answer should preserve enough information to revisit its calculations.</p>
-<h2>II. Design and methodology</h2>
-<p>The router selects a research module based on the question. For U.S. company fundamentals it prefers SEC filings when the EDGAR connection is available. When a direct source is unavailable, a dated web source can support the first pass. The research record should retain the source, its date and the input used in the calculation. [1]</p>
-<p>For the rates example, I ran the repository's yield-curve calculator on month-end U.S. Treasury par yields in 2024. The quantity plotted is the 10-year yield minus the 2-year yield, expressed in basis points. [2], [3]</p>
-<h2>III. Results</h2>
-<p>On December 31, 2024, the 10-year yield was 4.58% and the 2-year yield was 4.25%, giving a spread of 33 basis points. The calculator's six-month average was 7.5 basis points. <a href="#figure-1">Fig. 1</a> shows the monthly inputs and where the sign of the spread changes.</p>
-<figure id="figure-1"><a href="/assets/img/figures/deepalpha-us-treasury-spread.png"><img src="/assets/img/figures/deepalpha-us-treasury-spread.png" alt="Month-end U.S. Treasury 10-year minus 2-year par yield spread in 2024, in basis points." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Month-end U.S. Treasury 10-year minus 2-year par yield spread in 2024, in basis points.</figcaption></figure>
-<h2>IV. Discussion and limitations</h2>
-<p>The latest observation gives the spread at year-end. The six-month average summarizes its path over a longer window. Keeping both alongside the inputs makes it possible to reproduce the difference and revisit the interpretation when updated data are available.</p>
-<p>This example validates a particular calculation on a dated dataset. The value of the same process for company research depends on selecting the relevant filing and matching the reporting period to the question.</p>
-<h2>References</h2>
+        <h2 id="section-introduction">I. Introduction</h2>
+<p>An earnings question and a rates question have different evidence requirements. The first needs the correct filing and reporting period. The second needs a dated time series, a defined observation window and a unit convention. deepalpha uses that distinction to decide what information to retrieve and what calculations to perform.</p>
+<h2 id="section-architecture">II. Architecture</h2>
+<h3>A. Routing and sourcing</h3>
+<p>The router selects the relevant research modules for a question. For U.S. company fundamentals it prioritizes SEC EDGAR when the connection is available. When it uses a dated web fallback, the source and date still need to accompany the analysis. The repository documents the modules, their inputs and the calculators that can run on their own. [1]</p>
+<h3>B. Calculation boundary</h3>
+<p>The yield-curve example runs a standalone calculator against a fixed set of Treasury observations. The separation lets a reader reproduce the numeric output before reviewing any interpretation of the curve. An observation date, source and unit must travel with each input so that it can be traced back to the original series. [2], [3]</p>
+<h2 id="section-verification-method">III. Verification method</h2>
+<p>I used the last published Treasury observation of each month in 2024. The calculator subtracts the 2-year par yield from the 10-year par yield at the same date. Since the published inputs are percentages, multiplying their difference by 100 gives basis points. For the six-month statistic, the input window consists of the six month-end observations ending in December.</p>
+<h2 id="section-results">IV. Results</h2>
+<p>On December 31, the two inputs were 4.58% and 4.25%. Their difference was 0.33 percentage points. The monthly trace shows the move through zero before the year ended, making the difference between the latest observation and its six-month average visible.</p>
+<figure id="figure-1"><a href="/assets/img/figures/deepalpha-us-treasury-spread.png"><img src="/assets/img/figures/deepalpha-us-treasury-spread.png" alt="Month-end 10-year minus 2-year U.S. Treasury par yield spread in 2024. Each point uses both maturities from the same published observation date." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Month-end 10-year minus 2-year U.S. Treasury par yield spread in 2024. Each point uses both maturities from the same published observation date.</figcaption></figure>
+<table id="table-I">
+<caption><strong>Table I.</strong> Reproduction checkpoints for the Treasury example</caption>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th style="text-align:right">Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10-year par yield</td>
+<td style="text-align:right">4.58%</td>
+<td>December 31, 2024</td>
+</tr>
+<tr>
+<td>2-year par yield</td>
+<td style="text-align:right">4.25%</td>
+<td>December 31, 2024</td>
+</tr>
+<tr>
+<td>10-year minus 2-year</td>
+<td style="text-align:right">33 bp</td>
+<td>Same-day yield difference</td>
+</tr>
+<tr>
+<td>Six-month average</td>
+<td style="text-align:right">7.5 bp</td>
+<td>Six month-end observations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-discussion">V. Discussion</h2>
+<p>A comparison based on daily observations, calendar averages or different maturities would answer a different question. The dated inputs and the description of the calculation determine which figures are comparable. The worked example exercises one calculator and its unit conversion. A separate company research check would need to reconcile the filing, period and line item before drawing a similar conclusion.</p>
+<h2 id="section-conclusion">VI. Conclusion</h2>
+<p>The rates example traces a published series through a named calculation to a figure and reproducible checkpoints. That trace is the standard the other modules should meet when evidence changes.</p>
+<h2 id="section-references">References</h2>
 <ol>
-<li><a href="https://github.com/Seanyim/deepalpha/blob/main/README.md">deepalpha README and module documentation</a></li>
-<li><a href="https://github.com/Seanyim/deepalpha/blob/a89c433642c04d0f3e777792c7047b05eacff1e5/scripts/technical_macro_regime/yield_curve_calculator.py">Yield-curve calculator used in the example</a></li>
+<li><a href="https://github.com/Seanyim/deepalpha/blob/main/README.md">deepalpha README and research module documentation</a></li>
+<li><a href="https://github.com/Seanyim/deepalpha/blob/a89c433642c04d0f3e777792c7047b05eacff1e5/scripts/technical_macro_regime/yield_curve_calculator.py">Pinned yield-curve calculator</a></li>
 <li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2024">U.S. Treasury daily par yields for 2024</a></li>
 </ol>
 
     </div>
 
     <footer class="reader-footer">
-                <a href="https://github.com/Seanyim/deepalpha" data-zh="查看项目来源">View project source <span aria-hidden="true">↗</span></a>
                 <button type="button" data-copy-entry data-zh="复制链接">Copy link</button>
         <span data-copy-status role="status"></span>
     </footer>
 </article>
 <script src="/assets/js/x-post.js?v=10" defer></script>
 <script src="/assets/js/reader.js?v=1" defer></script>
+<script src="/assets/js/report.js?v=1" defer></script>
     </main>
 
     <footer class="footer">

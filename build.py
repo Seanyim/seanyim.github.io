@@ -80,16 +80,31 @@ def article_tokens(children, preview):
                 token.attrSet(attr, reader_url(legacy[1], legacy[2], preview))
 
 
-def render_markdown(text, *, article=False, preview=False, report=False):
+def render_markdown(text, *, article=False, preview=False, report_sections=None):
     env = {}
+    report = report_sections is not None
     tokens = markdown.parse(text, env)
     rendered = []
     figure_count = 0
+    section_ids = set()
     index = 0
     while index < len(tokens):
         token = tokens[index]
         if article and token.type in {"heading_open", "heading_close"} and token.tag == "h1":
             token.tag = "h2"
+        if report and token.type == "heading_open" and token.tag == "h2" and token.level == 0:
+            inline = tokens[index + 1]
+            title = markdown.renderer.renderInlineAsText(inline.children or [], markdown.options, env)
+            text_slug = re.sub(r"^[IVXLCDM]+\.\s+", "", title)
+            slug = re.sub(r"[^\w]+", "-", text_slug.lower()).strip("-") or "heading"
+            stem = anchor = f"section-{slug}"
+            suffix = 1
+            while anchor in section_ids:
+                suffix += 1
+                anchor = f"{stem}-{suffix}"
+            section_ids.add(anchor)
+            token.attrSet("id", anchor)
+            report_sections.append({"id": anchor, "title": title})
         if article and token.children:
             article_tokens(token.children, preview)
         if token.type == "paragraph_open" and token.level == 0 and index + 2 < len(tokens):
@@ -98,6 +113,7 @@ def render_markdown(text, *, article=False, preview=False, report=False):
                 table = re.fullmatch(r"Table ([IVXLCDM]+)\. (.+)", inline.content) if report else None
                 if table and index + 3 < len(tokens) and tokens[index + 3].type == "table_open":
                     caption = Token("html_block", "", 0)
+                    tokens[index + 3].attrSet("id", f"table-{table[1]}")
                     caption.content = f"<caption><strong>Table {table[1]}.</strong> {escape(table[2])}</caption>\n"
                     rendered.extend((tokens[index + 3], caption))
                     index += 4
@@ -179,10 +195,12 @@ class CardContent(HTMLParser):
 
 
 def entry_preview(entry, text, *, article=False, preview=False, report=False):
-    output = render_markdown(text, article=article, preview=preview, report=report)
+    report_sections = [] if report else None
+    output = render_markdown(text, article=article, preview=preview, report_sections=report_sections)
     card = CardContent()
     card.feed(output)
-    return {**entry, "html": output, "card_image": card.image, "excerpt": card.excerpt}
+    return {**entry, "html": output, "card_image": card.image, "excerpt": card.excerpt,
+            "report_sections": report_sections}
 
 
 def page_context(page, content, preview=False):
@@ -228,7 +246,7 @@ def archive_entry(page, entry, preview=False):
     abstract = re.match(r"^## Abstract\n\n(.+?)\n\n(?=## )", text, re.S) if page == "work.html" else None
     body = text[abstract.end():] if abstract else text
     item = entry_preview(entry, body, article=True, preview=preview, report=bool(abstract))
-    item["report_abstract"] = abstract[1] if abstract else ""
+    item["report_abstract"] = markdown.renderInline(abstract[1]) if abstract else ""
     cover = item.get("card_cover") or item.get("cover_url") or ""
     if cover.startswith(("./assets/", "assets/")):
         cover = "/" + cover.removeprefix("./")

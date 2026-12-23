@@ -7,6 +7,8 @@
 <meta property="og:type" content="article">
 {% if preview %}<meta name="robots" content="noindex">{% endif %}
 <link rel="stylesheet" href="/assets/css/reading.css?v=2">
+{% if reader.report_abstract %}<link rel="stylesheet" href="/assets/css/report.css?v=1">
+{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -25,13 +27,30 @@
         {% if collection.section == "projects" and reader.description %}
         <p class="reader-deck">{{ reader.description }}</p>
         {% endif %}
-        <p class="reader-byline">{{ profile.name }}</p>
+        <p class="reader-byline">{{ profile.name }}{% if reader.report_abstract and reader.link %}
+            {% set is_paper = reader.link.startswith("https://doi.org/") %}
+            <a href="{{ reader.link }}" data-zh="{{ '参考论文' if is_paper else '项目来源' }}">{{ 'Reference paper' if is_paper else 'Project source' }} <span aria-hidden="true">↗</span></a>
+        {% endif %}</p>
     </header>
 
     {% if reader.report_abstract %}
+    <aside class="report-contents">
+        <details open data-report-contents>
+            <summary data-zh="目录">Contents</summary>
+            <nav aria-label="Report contents" data-zh-label="报告目录">
+                <ol>
+                    <li><a href="#report-abstract-title" data-zh="摘要" aria-current="location">Abstract</a></li>
+                    {% for section in reader.report_sections %}
+                    <li><a href="#{{ section.id }}">{{ section.title }}</a></li>
+                    {% endfor %}
+                </ol>
+            </nav>
+        </details>
+        <button class="report-print" type="button" data-print-report hidden data-zh="打印报告">Print report</button>
+    </aside>
     <section class="report-abstract" aria-labelledby="report-abstract-title">
         <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
-        <p>{{ reader.report_abstract }}</p>
+        <p>{{ reader.report_abstract|safe }}</p>
     </section>
     {% elif reader.cover %}
     <img class="reader-cover" src="{{ reader.cover }}" alt="" width="1000" height="600" fetchpriority="high">
@@ -42,7 +61,7 @@
     </div>
 
     <footer class="reader-footer">
-        {% if reader.link %}
+        {% if reader.link and not reader.report_abstract %}
         <a href="{{ reader.link }}" data-zh="查看项目来源">View project source <span aria-hidden="true">↗</span></a>
         {% endif %}
         <button type="button" data-copy-entry data-zh="复制链接">Copy link</button>
@@ -51,4 +70,6 @@
 </article>
 <script src="/assets/js/x-post.js?v=10" defer></script>
 <script src="/assets/js/reader.js?v=1" defer></script>
+{% if reader.report_abstract %}<script src="/assets/js/report.js?v=1" defer></script>
+{% endif %}
 {% endblock %}

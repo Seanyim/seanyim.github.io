@@ -86,6 +86,7 @@
 <meta property="og:title" content="tailrocket">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="/assets/css/reading.css?v=2">
+<link rel="stylesheet" href="/assets/css/report.css?v=1">
 </head>
 <body>
     <nav class="navbar">
@@ -138,42 +139,97 @@
             <span>Networking</span>                                </div>
         <h1>tailrocket</h1>
                 <p class="reader-deck">Automatically refreshed Shadowrocket profiles that preserve the upstream rule sets and add consistent Tailscale routing.</p>
-                <p class="reader-byline">Sean Yim</p>
+                <p class="reader-byline">Sean Yim                        <a href="https://github.com/Seanyim/tailrocket" data-zh="项目来源">Project source <span aria-hidden="true">↗</span></a>
+        </p>
     </header>
 
-        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <aside class="report-contents">
+        <details open data-report-contents>
+            <summary data-zh="目录">Contents</summary>
+            <nav aria-label="Report contents" data-zh-label="报告目录">
+                <ol>
+                    <li><a href="#report-abstract-title" data-zh="摘要" aria-current="location">Abstract</a></li>
+                                        <li><a href="#section-introduction">I. Introduction</a></li>
+                                        <li><a href="#section-architecture">II. Architecture</a></li>
+                                        <li><a href="#section-verification-method">III. Verification method</a></li>
+                                        <li><a href="#section-results">IV. Results</a></li>
+                                        <li><a href="#section-discussion">V. Discussion</a></li>
+                                        <li><a href="#section-conclusion">VI. Conclusion</a></li>
+                                        <li><a href="#section-references">References</a></li>
+                                    </ol>
+            </nav>
+        </details>
+        <button class="report-print" type="button" data-print-report hidden data-zh="打印报告">Print report</button>
+    </aside>
+    <section class="report-abstract" aria-labelledby="report-abstract-title">
         <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
-        <p>TailRocket builds Shadowrocket subscription profiles from an upstream configuration set. The build applies shared DNS, IPv6 preference, and Tailscale routing settings while preserving each profile&#39;s traffic policy. A comparison of six generated profiles quantifies the effect of selecting different rule sets.</p>
+        <p>TailRocket builds reproducible Shadowrocket subscriptions from upstream configuration files. It applies a common network configuration while keeping the routing policy of each subscription intact. In a pinned snapshot, adding the ad filter increased the size of each of three profile families by <strong>59,063 rule entries</strong>. The comparison separates the effect of the filter from the choice of default route.</p>
     </section>
 
     <div class="article-prose">
-        <h2>I. Objective</h2>
-<p>A subscription should keep the same published URL across upstream updates. A device also needs to retain the routing behavior selected for its profile. The repository supports both requirements by maintaining a shared settings layer above upstream profiles with distinct fallback rules. [1]</p>
-<h2>II. Build method</h2>
-<p>The workflow reads the upstream list, retries failed downloads, applies shared settings, and validates each generated configuration. The validated files are served through GitHub Pages. Each subscription also has a GitHub Raw address for the same generated file.</p>
-<p>To compare the output, I counted entries in the rule section of six generated configurations from a single repository revision. The snapshot pins the inputs readers need to reproduce the figure. [2]</p>
-<h2>III. Results</h2>
-<p>The China IP configuration contains 393 rule entries. With ad filtering, the corresponding file contains 59,456 entries, an increase of 59,063. <a href="#figure-1">Fig. 1</a> places that change alongside the other profile families.</p>
-<figure id="figure-1"><a href="/assets/img/figures/tailrocket-published-profile-rules.png"><img src="/assets/img/figures/tailrocket-published-profile-rules.png" alt="Rule-entry counts from six configurations in the pinned TailRocket snapshot." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Rule-entry counts from six configurations in the pinned TailRocket snapshot.</figcaption></figure>
-<h2>IV. Discussion and limitations</h2>
-<p>Profile choice also depends on how it handles unmatched traffic. The China IP configuration ends in PROXY, while the Top 500 blocklist ends in DIRECT. A configuration with proxy rules still requires suitable proxy endpoints on the device.</p>
-<p>Rule counts describe the generated files. A runtime comparison would require traffic measurements under matched device and network conditions. For an update audit, the DNS settings, fallback rule and local Tailscale route are useful comparison points.</p>
-<h2>References</h2>
+        <h2 id="section-introduction">I. Introduction</h2>
+<p>A subscription URL needs to survive changes upstream. It also needs to retain the routing behavior a device selected when it first subscribed. TailRocket keeps the published file names stable and exposes separate profiles for different traffic policies. The useful distinction is what a profile does with traffic that matches no explicit rule. [1]</p>
+<h2 id="section-architecture">II. Architecture</h2>
+<h3>A. Inputs and policy</h3>
+<p>A manifest identifies the upstream downloads and output names. The profile has two layers that need to remain distinguishable. The shared settings cover DNS, IPv6 preference and the routes used for Tailscale. Each upstream profile supplies a different traffic classification and final fallback rule. The ad-filter variant adds a filter list to the corresponding routing profile.</p>
+<h3>B. Validation and delivery</h3>
+<p>The update workflow retries downloads and validates the generated outputs before publication. The project documentation describes preserving the previous output when a build fails and committing the validated profiles together when it succeeds. GitHub Pages and GitHub Raw provide two URLs for the same generated files. The client still chooses a subscription and supplies the proxy endpoints required by its selected policy. [1]</p>
+<h2 id="section-verification-method">III. Verification method</h2>
+<p>The comparison uses six generated configuration files from snapshot [2]. Inspect the <code>[Rule]</code> section of the China IP, Top 500 blocklist and Top 500 allowlist files with and without the ad filter. Count entries within that section, then compare the last routing rule separately. Pairing profiles this way distinguishes the number of filter entries added from a change to the default route.</p>
+<h2 id="section-results">IV. Results</h2>
+<p><a href="#figure-1">Fig. 1</a> shows the count for each file. All three comparisons give the same difference of 59,063 entries. The base counts vary more than seventyfold, from 393 to 30,275. That difference explains why a filtered allowlist and blocklist can have very different total sizes even though they gain the same number of entries.</p>
+<figure id="figure-1"><a href="/assets/img/figures/tailrocket-published-profile-rules.png"><img src="/assets/img/figures/tailrocket-published-profile-rules.png" alt="Rule-entry counts for the six published configurations in snapshot 86a5392. Each ad-filter variant adds 59,063 entries to its paired profile." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Rule-entry counts for the six published configurations in snapshot 86a5392. Each ad-filter variant adds 59,063 entries to its paired profile.</figcaption></figure>
+<table id="table-I">
+<caption><strong>Table I.</strong> Rule counts and fallback behavior for the paired profiles</caption>
+<thead>
+<tr>
+<th>Profile family</th>
+<th style="text-align:right">Base rules</th>
+<th style="text-align:right">Filtered rules</th>
+<th>Unmatched traffic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>China IP</td>
+<td style="text-align:right">393</td>
+<td style="text-align:right">59,456</td>
+<td>PROXY</td>
+</tr>
+<tr>
+<td>Top 500 blocklist</td>
+<td style="text-align:right">30,275</td>
+<td style="text-align:right">89,338</td>
+<td>DIRECT</td>
+</tr>
+<tr>
+<td>Top 500 allowlist</td>
+<td style="text-align:right">781</td>
+<td style="text-align:right">59,844</td>
+<td>PROXY</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-discussion">V. Discussion</h2>
+<p>The counts quantify the size of the generated input to the client. Device performance depends on how the client indexes the rules, on the distribution of matched destinations and on the network path. A matched-device experiment would record config load time and route selection under the same DNS, proxy and traffic conditions. For subsequent update audits, compare the rule count and fallback together, then check the shared DNS settings and the local Tailscale route.</p>
+<h2 id="section-conclusion">VI. Conclusion</h2>
+<p>The paired comparison isolates the filter's contribution without conflating it with routing policy. The pinned files provide a reference for future upstream updates.</p>
+<h2 id="section-references">References</h2>
 <ol>
-<li><a href="https://github.com/Seanyim/tailrocket/blob/main/README.md">TailRocket README and subscription table</a></li>
-<li><a href="https://github.com/Seanyim/tailrocket/tree/86a53926ac30afdcb6aec0991d6be1b322a64a90/profiles">Pinned generated configurations used for the figure</a></li>
+<li><a href="https://github.com/Seanyim/tailrocket/blob/main/README.md">TailRocket README, profile choices and update mechanism</a></li>
+<li><a href="https://github.com/Seanyim/tailrocket/tree/86a53926ac30afdcb6aec0991d6be1b322a64a90/profiles">Pinned generated configurations used in the comparison</a></li>
 </ol>
 
     </div>
 
     <footer class="reader-footer">
-                <a href="https://github.com/Seanyim/tailrocket" data-zh="查看项目来源">View project source <span aria-hidden="true">↗</span></a>
                 <button type="button" data-copy-entry data-zh="复制链接">Copy link</button>
         <span data-copy-status role="status"></span>
     </footer>
 </article>
 <script src="/assets/js/x-post.js?v=10" defer></script>
 <script src="/assets/js/reader.js?v=1" defer></script>
+<script src="/assets/js/report.js?v=1" defer></script>
     </main>
 
     <footer class="footer">

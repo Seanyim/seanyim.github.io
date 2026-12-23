@@ -86,6 +86,7 @@
 <meta property="og:title" content="Stock-Ward">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="/assets/css/reading.css?v=2">
+<link rel="stylesheet" href="/assets/css/report.css?v=1">
 </head>
 <body>
     <nav class="navbar">
@@ -138,43 +139,89 @@
             <span>Research Tools</span>                                </div>
         <h1>Stock-Ward</h1>
                 <p class="reader-deck">A local, bilingual equity-research terminal that compares providers and shows where each financial figure came from.</p>
-                <p class="reader-byline">Sean Yim</p>
+                <p class="reader-byline">Sean Yim                        <a href="https://github.com/Seanyim/Stock-Ward" data-zh="项目来源">Project source <span aria-hidden="true">↗</span></a>
+        </p>
     </header>
 
-        <section class="report-abstract" aria-labelledby="report-abstract-title">
+        <aside class="report-contents">
+        <details open data-report-contents>
+            <summary data-zh="目录">Contents</summary>
+            <nav aria-label="Report contents" data-zh-label="报告目录">
+                <ol>
+                    <li><a href="#report-abstract-title" data-zh="摘要" aria-current="location">Abstract</a></li>
+                                        <li><a href="#section-introduction">I. Introduction</a></li>
+                                        <li><a href="#section-architecture">II. Architecture</a></li>
+                                        <li><a href="#section-verification-method">III. Verification method</a></li>
+                                        <li><a href="#section-results">IV. Results</a></li>
+                                        <li><a href="#section-discussion">V. Discussion</a></li>
+                                        <li><a href="#section-conclusion">VI. Conclusion</a></li>
+                                        <li><a href="#section-references">References</a></li>
+                                    </ol>
+            </nav>
+        </details>
+        <button class="report-print" type="button" data-print-report hidden data-zh="打印报告">Print report</button>
+    </aside>
+    <section class="report-abstract" aria-labelledby="report-abstract-title">
         <h2 id="report-abstract-title" data-zh="摘要">Abstract</h2>
-        <p>Stock-Ward combines company financial statements, provider comparisons and valuation tools in one research workspace. The validation example uses the bundled NVIDIA records to compare the same fiscal quarter across years and check the values against the company release.</p>
+        <p>Stock-Ward is a local equity-research workspace that retains financial observations alongside their selected consensus values. I checked four NVIDIA statement values across the first quarters of fiscal 2025 and fiscal 2026. The figures in the bundled snapshot agree with NVIDIA's published release after converting both sources to USD billions.</p>
     </section>
 
     <div class="article-prose">
-        <h2>I. Objective</h2>
-<p>Financial datasets can disagree on a figure because they use different periods, units, or definitions. Stock-Ward keeps source observations next to any consensus value so a researcher can inspect a surprising input before using it in a model.</p>
-<h2>II. System design</h2>
-<p>FastAPI and SQLite handle local research data. The interface is available in a browser or desktop window and supports English and Chinese. The Data Quality view organizes observations by company, metric and fiscal period so a researcher can compare providers and inspect their provenance.</p>
-<p>The repository documents a consensus priority of SEC EDGAR, Nasdaq and then yfinance. Individual observations remain available when a consensus value is selected. [1]</p>
-<h2>III. Validation</h2>
-<p>I took NVIDIA's fiscal 2025 and fiscal 2026 first-quarter records from the public JSON snapshot and checked the displayed figures against NVIDIA's fiscal 2026 Q1 release. [2], [3] The values in <a href="#figure-1">Fig. 1</a> use USD billions and matched fiscal quarters. NVIDIA's fiscal 2026 Q1 ended in April 2025, so the fiscal year label is essential to reproducing the comparison.</p>
-<figure id="figure-1"><a href="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png"><img src="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png" alt="NVIDIA first-quarter revenue and net income for fiscal 2025 and fiscal 2026, in USD billions." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> NVIDIA first-quarter revenue and net income for fiscal 2025 and fiscal 2026, in USD billions.</figcaption></figure>
-<h2>IV. Application and limitations</h2>
-<p>A forward discounted cash-flow model translates growth and discount-rate assumptions into an implied value. A reverse discounted cash-flow model starts from a market price and asks what assumptions would support it. Both calculations depend on choosing the correct fiscal-period input.</p>
-<p>The example checks a matched pair of quarters against a company release. Other periods in the repository include half-year and year-to-date totals, which require separate comparisons on the same basis.</p>
-<h2>References</h2>
+        <h2 id="section-introduction">I. Introduction</h2>
+<p>A single financial cell can carry different values across providers because of timing, units or accounting definitions. Those disagreements matter when a value is copied into a valuation. Stock-Ward makes the comparison available in the workspace by storing observations and identifying the source of the selected value.</p>
+<h2 id="section-architecture">II. Architecture</h2>
+<h3>A. Data ingestion and reconciliation</h3>
+<p>The FastAPI backend stores research data and provenance in SQLite. The Data Quality view groups observations by company, fiscal period and metric. The documented priority favors SEC EDGAR, followed by Nasdaq and yfinance when a consensus value is needed. A figure reported by a single provider is visible as such, improving the researcher's ability to distinguish corroboration from coverage. [1]</p>
+<h3>B. Research interface</h3>
+<p>The interface can run in a browser or a desktop webview and supports English and Chinese. A user can inspect a financial observation before sending its value into an analysis. The forward discounted cash-flow tool takes assumed growth and discount rates as inputs. The reverse model begins with a price and asks what assumptions could support it. Both depend on using inputs with consistent periods and definitions.</p>
+<h2 id="section-verification-method">III. Verification method</h2>
+<p>I used the bundled NVIDIA snapshot at revision [2] and matched the first fiscal quarter by fiscal year, company and line item. NVIDIA's Q1 FY2026 ended on April 27, 2025. The reported fiscal-year label is part of the join, even though the calendar year is 2025. I checked revenue and GAAP net income against the year-over-year columns of the NVIDIA release and converted its reported USD millions to USD billions. [3]</p>
+<h2 id="section-results">IV. Results</h2>
+<p><a href="#figure-1">Fig. 1</a> gives the magnitude of each value and <a href="#table-I">Table I</a> records the exact comparison. The four selected cells match to the three decimal places shown. Revenue increased by 18.018 billion USD and net income by 3.894 billion USD between the two fiscal quarters in the fixture.</p>
+<figure id="figure-1"><a href="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png"><img src="/assets/img/figures/stock-ward-nvda-quarterly-snapshot.png" alt="Revenue and GAAP net income for NVIDIA Q1 FY2025 and Q1 FY2026 in the bundled Stock-Ward snapshot. Figures are in USD billions." loading="lazy" /></a><figcaption><strong>Fig. 1.</strong> Revenue and GAAP net income for NVIDIA Q1 FY2025 and Q1 FY2026 in the bundled Stock-Ward snapshot. Figures are in USD billions.</figcaption></figure>
+<table id="table-I">
+<caption><strong>Table I.</strong> NVIDIA statement inputs reconciled to the company release</caption>
+<thead>
+<tr>
+<th>Line item (USD billions)</th>
+<th style="text-align:right">Q1 FY2025</th>
+<th style="text-align:right">Q1 FY2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td style="text-align:right">26.044</td>
+<td style="text-align:right">44.062</td>
+</tr>
+<tr>
+<td>GAAP net income</td>
+<td style="text-align:right">14.881</td>
+<td style="text-align:right">18.775</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-discussion">V. Discussion</h2>
+<p>This check establishes agreement on two comparable quarterly metrics for one company. Half-year, year-to-date and non-GAAP values must be compared on their own basis. A wider verification pass would test those distinct periods, capture conflicting values and exercise the single-provider fallback. For valuation work, the observation and its basis should be recorded with the model inputs.</p>
+<h2 id="section-conclusion">VI. Conclusion</h2>
+<p>Matching the fiscal period and metric and keeping the original source visible make an individual Stock-Ward input auditable. The included fixture demonstrates that path for four real values.</p>
+<h2 id="section-references">References</h2>
 <ol>
 <li><a href="https://github.com/Seanyim/Stock-Ward/blob/main/README.md">Stock-Ward README and provider priority</a></li>
-<li><a href="https://github.com/Seanyim/Stock-Ward/blob/4647a4b55332121f1a7bc37dcd319bb139a461f0/financial_data.json">Public financial data snapshot used in the figure</a></li>
-<li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026">NVIDIA fiscal 2026 Q1 release</a></li>
+<li><a href="https://github.com/Seanyim/Stock-Ward/blob/4647a4b55332121f1a7bc37dcd319bb139a461f0/financial_data.json">Pinned public financial data snapshot</a></li>
+<li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026">NVIDIA Q1 FY2026 financial results</a></li>
 </ol>
 
     </div>
 
     <footer class="reader-footer">
-                <a href="https://github.com/Seanyim/Stock-Ward" data-zh="查看项目来源">View project source <span aria-hidden="true">↗</span></a>
                 <button type="button" data-copy-entry data-zh="复制链接">Copy link</button>
         <span data-copy-status role="status"></span>
     </footer>
 </article>
 <script src="/assets/js/x-post.js?v=10" defer></script>
 <script src="/assets/js/reader.js?v=1" defer></script>
+<script src="/assets/js/report.js?v=1" defer></script>
     </main>
 
     <footer class="footer">
