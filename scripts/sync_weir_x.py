@@ -9,7 +9,7 @@ import re
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -198,6 +198,41 @@ def collect_backfill(token):
     return entries
 
 
+def x_image_url(value):
+    if not isinstance(value, str):
+        return ""
+    try:
+        parsed = urlsplit(value)
+    except ValueError:
+        return ""
+    if parsed.scheme == "https" and parsed.netloc == "pbs.twimg.com" and parsed.path.startswith(("/media/", "/profile_images/", "/ext_tw_video_thumb/", "/amplify_video_thumb/", "/tweet_video_thumb/")):
+        return value
+    return ""
+
+
+def presentation_metadata(post):
+    result = {}
+    author = post.get("author")
+    if isinstance(author, dict) and (avatar := x_image_url(author.get("profileImageUrl"))):
+        result["avatar"] = avatar
+    attachments = post.get("media")
+    if not isinstance(attachments, list):
+        return result
+    media = []
+    for attachment in attachments:
+        if not isinstance(attachment, dict):
+            continue
+        kind = attachment.get("type")
+        if kind not in ("photo", "video", "animated_gif"):
+            continue
+        thumb = attachment.get("url") if kind == "photo" else attachment.get("previewImageUrl")
+        if src := x_image_url(thumb):
+            media.append({"kind": kind, "src": src})
+    if media:
+        result["media"] = media[:4]
+    return result
+
+
 def normalized_posts(rows):
     entries = []
     seen = set()
@@ -227,7 +262,8 @@ def normalized_posts(rows):
         except (KeyError, AttributeError, ValueError):
             continue
         seen.add(post_id)
-        entries.append({"url": url, "repost": bool(repost), "activity": created.isoformat()})
+        entries.append({"url": url, "repost": bool(repost), "activity": created.isoformat(),
+                        **presentation_metadata(original)})
     return sorted(entries, key=lambda item: datetime.fromisoformat(item["activity"]), reverse=True)
 
 
@@ -257,19 +293,30 @@ def feed_timestamp(entry):
 
 def apply_embeds(entries):
     seen = previous_ids()
+    feed = ROOT / "data/shared-x-posts.json"
+    existing = json.loads(feed.read_text(encoding="utf-8"))
+    by_id = {item["url"].rsplit("/", 1)[-1]: item for item in existing}
     additions = []
+    updated = False
     for item in entries:
         url = x_post_url(item["url"])
-        post_id = url.rsplit("/", 1)[-1] if url else None
-        if not post_id or post_id in seen:
+        if not url:
+            continue
+        post_id = url.rsplit("/", 1)[-1]
+        meta = {key: item[key] for key in ("avatar", "media") if item.get(key)}
+        if post_id in seen:
+            if post_id in by_id:
+                current = by_id[post_id]
+                for key, value in meta.items():
+                    if current.get(key) != value:
+                        current[key] = value
+                        updated = True
             continue
         activity = datetime.fromisoformat(item["activity"]).astimezone(timezone.utc)
         additions.append({"url": url, "date": activity.isoformat(timespec="minutes"), "note": "",
-                          "repost": item["repost"]})
+                          "repost": item["repost"], **meta})
         seen.add(post_id)
-    if additions:
-        feed = ROOT / "data/shared-x-posts.json"
-        existing = json.loads(feed.read_text(encoding="utf-8"))
+    if additions or updated:
         combined = sorted(existing + additions, key=feed_timestamp, reverse=True)
         feed.write_text(json.dumps(combined, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return len(additions)
@@ -295,14 +342,17 @@ def main():
             return
         rows, charged = collect_timeline(token)
         published = previous_ids()
-        entries = [
+        new = [
             item for item in rows
             if item["url"].rsplit("/", 1)[-1] not in published
             and datetime.fromisoformat(item["activity"]) >= SYNC_START
             and has_full_embed(item["url"])
         ]
-        args.batch.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
-        print(f"One Free plan timeline read used {charged} credits. {len(entries)} new public embeds verified.")
+        updates = [item for item in rows if item["url"].rsplit("/", 1)[-1] in published
+                   and (item.get("avatar") or item.get("media"))]
+        args.batch.write_text(json.dumps(new + updates, indent=2) + "\n", encoding="utf-8")
+        print(f"One Free plan timeline read used {charged} credits. {len(new)} new public posts verified. "
+              f"{len(updates)} existing posts supplied optional X media metadata.")
     except HTTPError as exc:
         sys.exit(f"Weir timeline check stopped at HTTP {exc.code}. No feed changes were published.")
     except RuntimeError as exc:

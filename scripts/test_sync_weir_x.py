@@ -124,10 +124,25 @@ class WeirFeedTests(unittest.TestCase):
             with patch.object(sync, "ROOT", Path(checkout)):
                 self.assertEqual(sync.apply_embeds([older, duplicate, older]), 1)
                 self.assertEqual(sync.apply_embeds([older]), 0)
+                media = [{"kind": "photo", "src": "https://pbs.twimg.com/media/photo"}]
+                self.assertEqual(sync.apply_embeds([{**duplicate, "media": media}]), 0)
             rows = json.loads(feed.read_text(encoding="utf-8"))
-            self.assertEqual(rows[0], existing)
+            self.assertEqual(rows[0], {**existing, "media": media})
             self.assertEqual(rows[1]["date"], "2024-02-01T07:32+00:00")
             self.assertEqual(len(rows), 2)
+
+
+    def test_media_uses_only_the_x_image_cdn(self):
+        avatar = "https://pbs.twimg.com/profile_images/1/photo.jpg"
+        still = "https://pbs.twimg.com/ext_tw_video_thumb/9/image/screen.jpg"
+        data = {"author": {"profileImageUrl": avatar}, "media": [
+            {"type": "video", "url": "https://video.twimg.com/9.mp4", "previewImageUrl": still},
+            {"type": "photo", "url": "https://pbs.twimg.com.evil.example/media/not-x.jpg"},
+            {"type": "photo", "url": "https://not-x.example@pbs.twimg.com/media/not-x.jpg"},
+        ]}
+        self.assertEqual(sync.presentation_metadata(data), {
+            "avatar": avatar, "media": [{"kind": "video", "src": still}]
+        })
 
 
 if __name__ == "__main__":

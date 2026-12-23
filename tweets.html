@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sean's Space</title>
+    <title>Tweets · Sean Yim</title>
     <link rel="stylesheet" href="/assets/css/apple-style.css?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,8 +82,9 @@
     <link rel="stylesheet" href="/assets/css/theme.css?v=10">
     <script src="/assets/js/site-language.js?v=1" defer></script>
     <script src="/assets/js/site-motion.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/css/feed.css?v=1">
 </head>
-<body>
+<body class="site-paper site-paper--archive">
     <nav class="navbar">
         <div class="nav-container">
             <!-- Logo Removed as per user request -->
@@ -124,191 +125,82 @@
     </nav>
 
         <main class="main-content">
-        <section class="hero section-header">
-    <div class="container">
-        <h1 data-zh="短帖">Tweets</h1>
-        <p class="lead" data-zh="简短的动态和想法。">Short updates and random thoughts.</p>
+        <section class="feed-archive" aria-labelledby="tweets-heading" data-shared-x data-owner-avatar="/assets/img/avatar.jpeg">
+    <header class="feed-archive-header">
+        <h1 id="tweets-heading" data-zh="短帖">Tweets</h1>
+        <a href="https://x.com/SeanYim_X" rel="noopener noreferrer" target="_blank">@SeanYim_X <span aria-hidden="true">↗</span></a>
+    </header>
+    <form class="feed-controls" hidden>
+        <fieldset class="feed-types">
+            <legend class="feed-sr-only" data-zh="帖子类型">Post type</legend>
+            <label><input type="radio" name="kind" value="" checked><span data-zh="全部">All</span></label>
+            <label><input type="radio" name="kind" value="post"><span data-zh="我的帖子">My posts</span></label>
+            <label><input type="radio" name="kind" value="repost"><span data-zh="转发">Reposts</span></label>
+        </fieldset>
+        <label class="feed-control"><span id="feed-year-label" data-zh="年份">Year</span>
+            <select name="year" aria-labelledby="feed-year-label"><option value="" data-zh="所有年份">All years</option></select>
+        </label>
+        <label class="feed-control feed-search"><span id="feed-query-label" data-zh="搜索">Search</span>
+            <input type="search" name="query" aria-labelledby="feed-query-label" placeholder="Accounts, notes or loaded text" data-zh-placeholder="账号、备注或已加载的正文">
+        </label>
+    </form>
+    <p class="feed-status" data-feed-status role="status"></p>
+    <div class="feed-items" data-feed-items>
+                    <article class="feed-note" data-feed-note data-date="2026-09-14T22:46" data-x-url="https://x.com/XBusiness/status/2099630869304451454" data-repost="true">
+    <header class="feed-note-header">
+        <span class="feed-note-category">Repost</span>
+        <time datetime="2026-09-14T22:46">2026-09-14</time>
+    </header>
+    <p data-note-copy>Shared from @XBusiness</p>            <a href="https://x.com/XBusiness/status/2099630869304451454" class="feed-source" target="_blank" rel="noopener noreferrer" data-zh="在 X 上查看 ↗">Open on X ↗</a>
+    </article>                    <article class="feed-note" data-feed-note data-date="2026-02-20T13:30">
+    <header class="feed-note-header">
+        <span class="feed-note-category">tech</span>
+        <time datetime="2026-02-20T13:30">2026-02-20</time>
+    </header>
+    <p data-note-copy>Web is now able to auto-update</p>    </article>                    <article class="feed-note" data-feed-note data-date="2026-02-12T23:32">
+    <header class="feed-note-header">
+        <span class="feed-note-category">tech</span>
+        <time datetime="2026-02-12T23:32">2026-02-12</time>
+    </header>
+    <p data-note-copy>working on static web turning into dynamic web</p>    </article>                    <article class="feed-note" data-feed-note data-date="2026-02-11T11:18">
+    <header class="feed-note-header">
+        <span class="feed-note-category">General</span>
+        <time datetime="2026-02-11T11:18">2026-02-11</time>
+    </header>
+    <p data-note-copy>My first tweet from phone! Connected by Tailscale 🔥</p>    </article>                    <article class="feed-note" data-feed-note data-date="2026-02-10">
+    <header class="feed-note-header">
+        <span class="feed-note-category">Life</span>
+        <time datetime="2026-02-10">2026-02-10</time>
+    </header>
+    <p data-note-copy>this is my first tweet here!</p>    </article>                    <article class="feed-note" data-feed-note data-date="2026-02-10">
+    <header class="feed-note-header">
+        <span class="feed-note-category">Life</span>
+        <time datetime="2026-02-10">2026-02-10</time>
+    </header>
+    <p data-note-copy>Hello World from Streamlit!</p>    </article>            </div>
+    <div class="feed-actions">
+        <button type="button" data-feed-more hidden data-zh="加载更早的帖子">Load older posts</button>
     </div>
-</section>
-
-<div class="container" style="max-width: 700px;">
-    <!-- Search Bar -->
-    <div id="search-wrapper" class="search-wrapper">
-        <button class="search-icon-btn" onclick="toggleSearch()" aria-label="Toggle search">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <input type="text" id="search-input" class="search-input-alt" placeholder="Search tweets..."
-            oninput="performSearch()" onblur="handleSearchBlur()">
-    </div>
-
-    <div class="filter-container">
-        <button class="filter-chip active" onclick="filterItemsWithSearch('all', this)">All</button>
-                                        <button class="filter-chip" data-filter="Repost" onclick="filterItemsWithSearch(this.dataset.filter, this)">Repost</button>
-                                        <button class="filter-chip" data-filter="tech" onclick="filterItemsWithSearch(this.dataset.filter, this)">tech</button>
-                                                        <button class="filter-chip" data-filter="General" onclick="filterItemsWithSearch(this.dataset.filter, this)">General</button>
-                                        <button class="filter-chip" data-filter="Life" onclick="filterItemsWithSearch(this.dataset.filter, this)">Life</button>
-                                    </div>
-
-    <div data-shared-x>
-        <template>
-            <article class="card tweet-card" data-category="X">
-                <div class="tweet-header">
-                    <div class="tweet-avatar">
-                        <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
-                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-                    </div>
-                    <div class="tweet-meta">
-                        <span class="tweet-name">Sean Yim</span>
-                        <time class="tweet-date"></time>
-                        <span data-shared-repost hidden data-zh="来自 X 的转发">Repost from X</span>
-                    </div>
-                </div>
-                <div class="tweet-content" data-shared-note hidden></div>
-                <div class="x-post">
-    <a href="#" rel="noopener noreferrer" target="_blank">Open to repost on X ↗</a>
-    <button type="button" class="x-load">Show embedded tweet</button>
-</div>            </article>
-        </template>
-    </div>
-
-        <div class="card tweet-card" data-category="Repost">
-        <div class="tweet-header">
-            <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
-                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-            </div>
-            <div class="tweet-meta">
-                <span class="tweet-name">Sean Yim</span>
-                <span class="tweet-date">2026-09-14 22:46</span>
-                <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">Repost</span>
-            </div>
-        </div>
-        <div class="tweet-content">
-            Shared from @XBusiness
-        </div>
-                    <div class="x-post">
-    <a href="https://x.com/XBusiness/status/2099630869304451454" rel="noopener noreferrer" target="_blank">Open to repost on X ↗</a>
-    <button type="button" class="x-load">Show embedded tweet</button>
-</div>                    </div>
-        <div class="card tweet-card" data-category="tech">
-        <div class="tweet-header">
-            <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
-                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-            </div>
-            <div class="tweet-meta">
-                <span class="tweet-name">Sean Yim</span>
-                <span class="tweet-date">2026-02-20 13:30</span>
-                <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">tech</span>
-            </div>
-        </div>
-        <div class="tweet-content">
-            Web is now able to auto-update
-        </div>
-                    </div>
-        <div class="card tweet-card" data-category="tech">
-        <div class="tweet-header">
-            <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
-                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-            </div>
-            <div class="tweet-meta">
-                <span class="tweet-name">Sean Yim</span>
-                <span class="tweet-date">2026-02-12 23:32</span>
-                <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">tech</span>
-            </div>
-        </div>
-        <div class="tweet-content">
-            working on static web turning into dynamic web
-        </div>
-                    </div>
-        <div class="card tweet-card" data-category="General">
-        <div class="tweet-header">
-            <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
-                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-            </div>
-            <div class="tweet-meta">
-                <span class="tweet-name">Sean Yim</span>
-                <span class="tweet-date">2026-02-11 11:18</span>
-                <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">General</span>
-            </div>
-        </div>
-        <div class="tweet-content">
-            My first tweet from phone! Connected by Tailscale 🔥
-        </div>
-                    </div>
-        <div class="card tweet-card" data-category="Life">
-        <div class="tweet-header">
-            <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
-                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-            </div>
-            <div class="tweet-meta">
-                <span class="tweet-name">Sean Yim</span>
-                <span class="tweet-date">2026-02-10</span>
-                <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">Life</span>
-            </div>
-        </div>
-        <div class="tweet-content">
-            this is my first tweet here!
-        </div>
-                    </div>
-        <div class="card tweet-card" data-category="Life">
-        <div class="tweet-header">
-            <div class="tweet-avatar">
-                <img src="/assets/img/avatar.jpeg" alt="Sean Yim"
-                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-            </div>
-            <div class="tweet-meta">
-                <span class="tweet-name">Sean Yim</span>
-                <span class="tweet-date">2026-02-10</span>
-                <span style="font-size: 12px; color: var(--color-accent); margin-left: 0.5rem;">Life</span>
-            </div>
-        </div>
-        <div class="tweet-content">
-            Hello World from Streamlit!
-        </div>
-                    </div>
-
-    </div>
-
-<script src="./assets/js/x-post.js?v=10" defer></script>
-<script src="./assets/js/shared-x.js?v=1" defer></script>
-<script>
-    function showTweetDetail(btn) {
-        const fullContent = btn.nextElementSibling;
-        openModal(fullContent.innerHTML);
-    }
-
-    let currentCategoryFilter = 'all';
-
-    function filterItemsWithSearch(category, btn) {
-        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        currentCategoryFilter = category;
-        performSearch();
-    }
-
-    function performSearch() {
-        const searchInput = document.getElementById('search-input');
-        const query = searchInput ? searchInput.value.toLowerCase() : '';
-        const items = document.querySelectorAll('.tweet-card');
-
-        items.forEach(item => {
-            const content = item.querySelector('.tweet-content').textContent.toLowerCase();
-            const cat = item.dataset.category || '';
-            const categoryMatch = currentCategoryFilter === 'all' || cat === currentCategoryFilter;
-            const textMatch = content.includes(query) || cat.toLowerCase().includes(query);
-
-            if (categoryMatch && textMatch) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
-        });
-    }
-</script>
+    <template data-native-x>
+    <article class="native-post">
+        <p class="native-repost" data-x-repost hidden></p>
+        <header class="native-post-header">
+            <a class="native-identity" data-x-account target="_blank" rel="noopener noreferrer">
+                <img class="native-avatar" data-x-avatar width="36" height="36" alt="" hidden>
+                <span class="native-author">
+                    <strong data-x-name></strong>
+                    <span data-x-handle></span>
+                </span>
+            </a>
+            <time data-x-date></time>
+        </header>
+        <p class="native-post-copy" data-x-copy></p>
+        <div class="native-media" data-x-media hidden></div>
+        <p class="native-note" data-x-note hidden></p>
+        <a class="feed-source" data-x-view target="_blank" rel="noopener noreferrer"></a>
+    </article>
+</template></section>
+<script src="/assets/js/shared-x.js?v=2" defer></script>
     </main>
 
     <footer class="footer">

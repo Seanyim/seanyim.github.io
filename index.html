@@ -82,10 +82,11 @@
     <link rel="stylesheet" href="/assets/css/theme.css?v=10">
     <script src="/assets/js/site-language.js?v=1" defer></script>
     <script src="/assets/js/site-motion.js?v=1" defer></script>
-    <link rel="stylesheet" href="./assets/css/home.css?v=11">
+    <link rel="stylesheet" href="./assets/css/home.css?v=12">
     <link rel="stylesheet" href="./assets/css/entry-covers.css?v=1">
+    <link rel="stylesheet" href="./assets/css/feed.css?v=1">
 </head>
-<body>
+<body class="site-paper site-paper--home">
     <nav class="navbar">
         <div class="nav-container">
             <!-- Logo Removed as per user request -->
@@ -127,7 +128,6 @@
 
         <main class="main-content">
         <section class="hero home-hero">
-    <div class="hero-glow"></div>
     <div class="container">
         <!-- Avatar -->
                 <img src="/assets/img/avatar.jpeg" alt="" class="avatar-hero-img" width="96" height="96">
@@ -173,30 +173,39 @@ I also write about the businesses behind the technology. On Medium I’ve looked
     <aside class="home-tweets card" aria-labelledby="tweets-title" data-reveal>
         <h2 id="tweets-title" data-zh="短帖">Tweets</h2>
         <p class="home-x-profile"><a href="https://x.com/SeanYim_X" target="_blank" rel="noopener noreferrer" data-zh="在 X 上查看 @SeanYim_X ↗">@SeanYim_X on X ↗</a></p>
-        <ul id="curated-x-posts" data-shared-x data-shared-limit="3">
-            <template>
-                <li>
-                    <time></time>
-                    <p data-shared-repost hidden data-zh="来自 X 的转发">Repost from X</p>
-                    <p data-shared-note hidden></p>
-                    <div class="x-post">
-    <a href="#" rel="noopener noreferrer" target="_blank">Open to repost on X ↗</a>
-    <button type="button" class="x-load">Show embedded tweet</button>
-</div>                </li>
-            </template>
-            <li>
-                <time datetime="2026-09-14T22:46">2026-09-14</time>
-                <p>Shared from @XBusiness</p>                    <div class="x-post">
-    <a href="https://x.com/XBusiness/status/2099630869304451454" rel="noopener noreferrer" target="_blank">Open to repost on X ↗</a>
-    <button type="button" class="x-load">Show embedded tweet</button>
-</div>            </li>
-            <li>
-                <time datetime="2026-02-20T13:30">2026-02-20</time>
-                <p>Web is now able to auto-update</p>                            </li>
-            <li>
-                <time datetime="2026-02-12T23:32">2026-02-12</time>
-                <p>working on static web turning into dynamic web</p>                            </li>
-        </ul>
+        <div data-shared-x data-shared-limit="2" data-owner-avatar="/assets/img/avatar.jpeg">
+            <div data-feed-items>
+                            <article class="feed-note" data-feed-note data-date="2026-09-14T22:46" data-x-url="https://x.com/XBusiness/status/2099630869304451454" data-repost="true">
+    <header class="feed-note-header">
+        <span class="feed-note-category">Repost</span>
+        <time datetime="2026-09-14T22:46">2026-09-14</time>
+    </header>
+    <p data-note-copy>Shared from @XBusiness</p>            <a href="https://x.com/XBusiness/status/2099630869304451454" class="feed-source" target="_blank" rel="noopener noreferrer" data-zh="在 X 上查看 ↗">Open on X ↗</a>
+    </article>                            <article class="feed-note" data-feed-note data-date="2026-02-20T13:30">
+    <header class="feed-note-header">
+        <span class="feed-note-category">tech</span>
+        <time datetime="2026-02-20T13:30">2026-02-20</time>
+    </header>
+    <p data-note-copy>Web is now able to auto-update</p>    </article>                        </div>
+            <template data-native-x>
+    <article class="native-post">
+        <p class="native-repost" data-x-repost hidden></p>
+        <header class="native-post-header">
+            <a class="native-identity" data-x-account target="_blank" rel="noopener noreferrer">
+                <img class="native-avatar" data-x-avatar width="36" height="36" alt="" hidden>
+                <span class="native-author">
+                    <strong data-x-name></strong>
+                    <span data-x-handle></span>
+                </span>
+            </a>
+            <time data-x-date></time>
+        </header>
+        <p class="native-post-copy" data-x-copy></p>
+        <div class="native-media" data-x-media hidden></div>
+        <p class="native-note" data-x-note hidden></p>
+        <a class="feed-source" data-x-view target="_blank" rel="noopener noreferrer"></a>
+    </article>
+</template>        </div>
         <a class="home-inline-link" href="tweets.html"><span data-zh="查看全部短帖">View all tweets</span> <span aria-hidden="true">→</span></a>
     </aside>
         <aside class="home-projects card" aria-labelledby="featured-title" data-reveal>
@@ -225,8 +234,7 @@ I also write about the businesses behind the technology. On Medium I’ve looked
         <a class="home-inline-link" href="work.html"><span data-zh="查看全部项目">View all projects</span> <span aria-hidden="true">→</span></a>
     </aside>
     </div>
-<script src="./assets/js/x-post.js?v=10" defer></script>
-<script src="./assets/js/shared-x.js?v=1" defer></script>
+<script src="./assets/js/shared-x.js?v=2" defer></script>
     </main>
 
     <footer class="footer">

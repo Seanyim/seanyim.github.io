@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 
+{% block body_attributes %} class="site-paper site-paper--home"{% endblock %}
 {% block title %}{{ profile.name }} · Personal Blog{% endblock %}
 {% block page_head %}
-    <link rel="stylesheet" href="./assets/css/home.css?v=11">
+    <link rel="stylesheet" href="./assets/css/home.css?v=12">
     <link rel="stylesheet" href="./assets/css/entry-covers.css?v=1">
+    <link rel="stylesheet" href="./assets/css/feed.css?v=1">
 {% endblock %}
 
 {% block content %}
 {% set x_profile_url = "https://x.com/SeanYim_X" %}
 <section class="hero home-hero">
-    <div class="hero-glow"></div>
     <div class="container">
         <!-- Avatar -->
         {% if profile.avatar_url %}
@@ -68,25 +69,14 @@
     <aside class="home-tweets card" aria-labelledby="tweets-title" data-reveal>
         <h2 id="tweets-title" data-zh="短帖">Tweets</h2>
         <p class="home-x-profile"><a href="{{ x_profile_url }}" target="_blank" rel="noopener noreferrer" data-zh="在 X 上查看 @SeanYim_X ↗">@SeanYim_X on X ↗</a></p>
-        <ul id="curated-x-posts" data-shared-x data-shared-limit="3">
-            <template>
-                <li>
-                    <time></time>
-                    <p data-shared-repost hidden data-zh="来自 X 的转发">Repost from X</p>
-                    <p data-shared-note hidden></p>
-                    {% with media = {"url": "#"} %}{% include "x-post.html" %}{% endwith %}
-                </li>
-            </template>
-{% for note in home_notes %}
-            <li>
-                <time datetime="{{ note.date | replace(" ", "T") }}">{{ note.date[:10] }}</time>
-                {% if note.content %}<p>{{ note.content | truncate(180) }}</p>{% endif %}
-                {% if note.embed %}{% with media=note.embed %}{% include "media.html" %}{% endwith %}{% endif %}
-            </li>
-{% else %}
-            <li data-zh="暂无短帖。">No tweets yet.</li>
-{% endfor %}
-        </ul>
+        <div data-shared-x data-shared-limit="2" data-owner-avatar="{{ profile.avatar_url | default('') }}">
+            <div data-feed-items>
+            {% for note in home_notes[:2] %}
+                {% with tweet=note, compact=true %}{% include "feed-note.html" %}{% endwith %}
+            {% endfor %}
+            </div>
+            {% include "native-x-card.html" %}
+        </div>
         <a class="home-inline-link" href="tweets.html"><span data-zh="查看全部短帖">View all tweets</span> <span aria-hidden="true">→</span></a>
     </aside>
     {% if featured_projects %}
@@ -111,6 +101,5 @@
     </aside>
     {% endif %}
 </div>
-<script src="./assets/js/x-post.js?v=10" defer></script>
-<script src="./assets/js/shared-x.js?v=1" defer></script>
+<script src="./assets/js/shared-x.js?v=2" defer></script>
 {% endblock %}

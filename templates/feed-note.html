@@ -1,0 +1,13 @@
+{% set x_url = tweet.embed.url if tweet.embed and tweet.embed.kind == 'x' else '' %}
+<article class="feed-note" data-feed-note data-date="{{ tweet.date | replace(' ', 'T') }}"{% if x_url %} data-x-url="{{ x_url }}" data-repost="{{ 'true' if (tweet.category or '') | lower == 'repost' else 'false' }}"{% endif %}>
+    <header class="feed-note-header">
+        <span class="feed-note-category">{{ tweet.category }}</span>
+        <time datetime="{{ tweet.date | replace(' ', 'T') }}">{{ tweet.date[:10] }}</time>
+    </header>
+    {% if tweet.content %}<p data-note-copy>{{ tweet.content | truncate(140) if compact else tweet.content }}</p>{% endif %}
+    {% if x_url %}
+        <a href="{{ x_url }}" class="feed-source" target="_blank" rel="noopener noreferrer" data-zh="在 X 上查看 ↗">Open on X ↗</a>
+    {% elif not compact and tweet.embed %}
+        {% with media=tweet.embed %}{% include "media.html" %}{% endwith %}
+    {% endif %}
+</article>
