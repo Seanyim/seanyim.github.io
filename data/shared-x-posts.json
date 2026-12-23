@@ -49,9 +49,11 @@
     "media": [
       {
         "kind": "video",
-        "src": "https://pbs.twimg.com/amplify_video_thumb/2026031854407622657/img/YGXFRZwyEiyJ0YLf.jpg"
+        "src": "https://pbs.twimg.com/amplify_video_thumb/2026031854407622657/img/YGXFRZwyEiyJ0YLf.jpg",
+        "video": "https://video.twimg.com/amplify_video/2026031854407622657/vid/avc1/1280x720/hupumaZWEforq4b-.mp4?tag=21"
       }
-    ]
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/AnthropicAI/status/2027555481699446918",
@@ -99,7 +101,14 @@
     "date": "2025-06-06T00:51+00:00",
     "note": "",
     "repost": false,
-    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg"
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GsuK71zWgAAMYM3.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1918295071147102601",
@@ -161,13 +170,30 @@
     "url": "https://x.com/NateForUtah/status/1908609955533644249",
     "date": "2025-04-06T12:12+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1912169698759692288/WYpoTrIj_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1908609852907413504/img/MFHp7_voJSC3t9Pz.jpg",
+        "video": "https://video.twimg.com/amplify_video/1908609852907413504/vid/avc1/720x1280/2QgJRiPGolVn20r6.mp4?tag=14"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/Michell71078349/status/1908660282936697271",
     "date": "2025-04-06T07:51+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1488535880348356619/28QgOKwL_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GnzsaSSWAAAarLj.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1908789375955329342",
@@ -209,7 +235,15 @@
     "url": "https://x.com/SeanYim_X/status/1907784247227896233",
     "date": "2025-04-03T13:16+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GnnPpvPaMAM3Q_O.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1907783689884348835",
@@ -245,13 +279,30 @@
     "url": "https://x.com/wallstengine/status/1904460171180658949",
     "date": "2025-03-25T15:33+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Gm4AbWzakAAdwsv.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/MarkJCarney/status/1903567614267310182",
     "date": "2025-03-24T11:13+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1881439600113012736/4Htx60in_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1903567523054080000/img/B6pPHS8YiRXec4sI.jpg",
+        "video": "https://video.twimg.com/amplify_video/1903567523054080000/vid/avc1/1280x720/jY_2a0IVX8dyNJZh.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1903049585993584735",
@@ -407,7 +458,15 @@
     "url": "https://x.com/KobeissiLetter/status/1893069550637261227",
     "date": "2025-02-22T03:31+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GkWIaQwWoAE39jq.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1890831188471746732",
@@ -617,7 +676,15 @@
     "url": "https://x.com/SeanYim_X/status/1869080566278357392",
     "date": "2024-12-17T18:01+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GfBO3TYbUAA9sq5.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1868349617534104058",
@@ -731,7 +798,15 @@
     "url": "https://x.com/SeanYim_X/status/1864669643945988414",
     "date": "2024-12-05T13:54+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GeCjKAAaIAAIdw1.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1864661548884742254",
@@ -761,13 +836,29 @@
     "url": "https://x.com/SeanYim_X/status/1864596005376938303",
     "date": "2024-12-05T09:01+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GeBgLfma0AI5BUf.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1864591722828976340",
     "date": "2024-12-05T08:44+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GeBcP7Fa0AIVohd.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1864590941425946885",
@@ -779,13 +870,29 @@
     "url": "https://x.com/SeanYim_X/status/1863919342980845751",
     "date": "2024-12-03T12:12+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/Gd34whgaQAAof4r.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/iFinance/status/1863734937934868615",
     "date": "2024-12-03T00:38+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1800037136013651968/T-7zQ4nN_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Gd1RDJ_WoAExy-f.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1863479364794663421",
@@ -797,7 +904,16 @@
     "url": "https://x.com/elonmusk/status/1863107843337166864",
     "date": "2024-12-02T07:03+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1863014188769021953/pu/img/tTYT36iaW69yDAUZ.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1863014188769021953/pu/vid/avc1/1080x1900/U0cva5gchrFoYw9r.mp4?tag=14"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1863054165322437063",
@@ -809,7 +925,15 @@
     "url": "https://x.com/SeanYim_X/status/1862492738312446117",
     "date": "2024-11-29T13:44+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GdjnRJtWEAEA8Cx.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SOOP_EN/status/1861879192666747353",
@@ -839,7 +963,15 @@
     "url": "https://x.com/SeanYim_X/status/1861464036237566174",
     "date": "2024-11-26T17:36+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GdU_q7PaoAQuMOO.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1861436920519376960",
@@ -881,7 +1013,15 @@
     "url": "https://x.com/MacroAlf/status/1860607569641062901",
     "date": "2024-11-24T13:32+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1344775468663402497/XU5nZPfz_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GdIztl9aMAAPqtf.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1860188635427143946",
@@ -905,19 +1045,43 @@
     "url": "https://x.com/readswithravi/status/1859444165068689520",
     "date": "2024-11-22T02:31+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1560994238434889730/jhqZEwKm_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Gc4Qgb_WEAADXUp.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/EconomyApp/status/1859349275928559947",
     "date": "2024-11-21T01:52+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1246136989818077184/df6iA4_B_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Gc27pprbwAAbzmu.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockSavvyShay/status/1858477110039544143",
     "date": "2024-11-18T16:35+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1878129937737187328/DnEflT4L_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GcqiuJKbcAAJ0lr.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1858516746053058996",
@@ -929,7 +1093,15 @@
     "url": "https://x.com/MichaelDell/status/1858306164775379268",
     "date": "2024-11-18T02:56+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2109341421660413952/9i21pbY6_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GcoFPPTXsAABWap.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1857748363145629999",
@@ -941,13 +1113,29 @@
     "url": "https://x.com/Business_Nerd_/status/1857562518379467138",
     "date": "2024-11-16T07:06+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2049835253473181696/-QAql9mo_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GcdjQ_qWQAA9T0H.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/paulprosseda/status/1857601490447200683",
     "date": "2024-11-16T04:47+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1713066376993128450/y9BDfTTC_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GceGtXXW4AAl0oy.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1857490154568691946",
@@ -959,7 +1147,15 @@
     "url": "https://x.com/TheInsiderPaper/status/1857364578939634053",
     "date": "2024-11-15T13:27+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1247224989348179968/pZ_n8xAa_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GcavO5VWwAAyej1.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1857409757507973621",
@@ -971,7 +1167,15 @@
     "url": "https://x.com/SeanYim_X/status/1857297643992760711",
     "date": "2024-11-15T05:40+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GcZyWugbEAAEl3D.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1856876002154299413",
@@ -989,7 +1193,15 @@
     "url": "https://x.com/SeanYim_X/status/1856677030840218064",
     "date": "2024-11-13T12:34+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GcQ96ygaMAAlId5.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1856578546669629794",
@@ -1019,13 +1231,41 @@
     "url": "https://x.com/SeanYim_X/status/1855061986738159938",
     "date": "2024-11-09T01:36+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Gb6BCeqbwAQvBXb.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1854408598073585851",
     "date": "2024-11-07T06:20+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbwunkPaMAAucqu.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbwurCrbYAAfR8k.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Gbwuvwyb0AAW8Jl.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbwuyYhbgAA6RhM.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1854109058061762793",
@@ -1079,7 +1319,23 @@
     "url": "https://x.com/SeanYim_X/status/1853695136238338092",
     "date": "2024-11-05T07:05+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbmlKVlbMAAPrFz.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbmlPc3aQAAjuO2.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbmlTnTaoAEcGOf.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1853642390906741056",
@@ -1097,7 +1353,15 @@
     "url": "https://x.com/T1LoL/status/1852779920981889050",
     "date": "2024-11-04T06:19+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2125122378112065536/OA4vkQI7_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbZlJ0xb0AA8ZxJ.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1853085189712597064",
@@ -1109,13 +1373,33 @@
     "url": "https://x.com/AHaschi/status/1852237924873523394",
     "date": "2024-11-02T05:36+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2062051685460008960/tIwtyydx_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbR4WghWUAAakZF.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/BarackObama/status/1852443003836653800",
     "date": "2024-11-02T01:39+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1329647526807543809/2SGvnHYV_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbUzF_NWYAAmieS.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbUzF_NWoAAT55w.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1852525847569473732",
@@ -1127,7 +1411,15 @@
     "url": "https://x.com/MikeBloomberg/status/1852024647530754056",
     "date": "2024-11-01T06:34+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1328688091658383360/TN7ZUNgl_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbO2TTQXYAwxi-T.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1852229014926299649",
@@ -1151,7 +1443,15 @@
     "url": "https://x.com/wuguaixing/status/1852072346062041310",
     "date": "2024-11-01T01:59+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1721549986985598976/zjujSZch_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GbPh-1cbQAAYQod.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/AlexChe31659937/status/1852019270542119087",
@@ -1181,43 +1481,108 @@
     "url": "https://x.com/AmericanEthical/status/1850668528828875162",
     "date": "2024-10-29T00:55+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2127162675880943616/hWl_q2N-_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1850668460117807104/img/Qre8tWAkzqlZYdXV.jpg",
+        "video": "https://video.twimg.com/amplify_video/1850668460117807104/vid/avc1/576x1024/HHIEP3gNPD8bM4WY.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/PopBase/status/1850719430831128995",
     "date": "2024-10-29T00:50+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1268086791443230737/BRGz4AiW_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Ga8Tgpeb0AAXucg.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Ga8TgpdasAAhBCh.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/TheGoodLiars/status/1850931723183235365",
     "date": "2024-10-29T00:46+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1181589096428380161/a0xpH4Wv_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1850931632124968960/img/FtOpkC8wUTqcGaAs.jpg",
+        "video": "https://video.twimg.com/amplify_video/1850931632124968960/vid/avc1/1080x1080/cTxiknWtq3bJjPRc.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/BillyBaldwin/status/1850726229441429958",
     "date": "2024-10-28T15:56+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2068779527862616064/k12bZZ3N_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1850725434314682368/img/98bw6hgVhPGARJHy.jpg",
+        "video": "https://video.twimg.com/amplify_video/1850725434314682368/vid/avc1/1920x1080/aAMMW8kYNN1xZit8.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/HQNewsNow/status/1850928797110895048",
     "date": "2024-10-28T15:56+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2019403777715974144/WztWhdNQ_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/media/Ga_R6aBWAAABpcn.jpg",
+        "video": "https://video.twimg.com/amplify_video/1850928731524640768/vid/avc1/1280x720/jCJFta6fYRDnIkro.mp4?tag=14"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/LePapillonBlu2/status/1850614194221011207",
     "date": "2024-10-28T15:41+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1882452299865284609/ij_tQStb_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Ga6zx0zWcAATd0Z.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/JohnZhangSV/status/1850736972022866019",
     "date": "2024-10-28T13:06+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2083996681474060288/c4vixngp_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1850736910765047809/img/rsiddthxasPPsOOr.jpg",
+        "video": "https://video.twimg.com/amplify_video/1850736910765047809/vid/avc1/480x600/cmu685hn4au_GQ3g.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1850750710255858019",
@@ -1229,7 +1594,16 @@
     "url": "https://x.com/JewishWarrior13/status/1850585235194315026",
     "date": "2024-10-28T04:01+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1585979692162719747/2A6c9AuU_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1850585144681263104/pu/img/mKCjIUdbI-Hfou50.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1850585144681263104/pu/vid/avc1/464x848/oiXFibHAMWkgPrsV.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1850740828224028679",
@@ -1241,7 +1615,16 @@
     "url": "https://x.com/VOAChinese/status/1847653942693343249",
     "date": "2024-10-27T10:43+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1643258528218349572/KyNj6ump_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1847423637676281856/img/URHUTcgvElhb1bJM.jpg",
+        "video": "https://video.twimg.com/amplify_video/1847423637676281856/vid/avc1/1280x720/AYxvYmSPfhiCuJKf.mp4?tag=14"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1850380747296960569",
@@ -1259,7 +1642,16 @@
     "url": "https://x.com/johnpavlovitz/status/1850318347205833118",
     "date": "2024-10-27T03:19+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2086508980159885312/7U24myHa_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1850318300590297088/pu/img/Zyq0VboMtr63hUIl.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1850318300590297088/pu/vid/avc1/720x900/BY5xqWX_ke9rJlQR.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1850240178008515023",
@@ -1301,7 +1693,16 @@
     "url": "https://x.com/caijingshujuku/status/1849802779797356838",
     "date": "2024-10-26T03:53+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1645446590541463552/r6f6qEtK_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1849802708536131586/img/8TpTj4g5rCy7F702.jpg",
+        "video": "https://video.twimg.com/amplify_video/1849802708536131586/vid/avc1/1280x720/8OrdSHxYOG-aExTB.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1849813282154307754",
@@ -1331,25 +1732,58 @@
     "url": "https://x.com/HQNewsNow/status/1848787784447733861",
     "date": "2024-10-23T13:53+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2019403777715974144/WztWhdNQ_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GagzbwNXcAAoz8U.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/WhiteHouse46/status/1848796531895283872",
     "date": "2024-10-23T10:54+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1351938473142448133/JQT93Cjo_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Gag-pOXWsAAFu-z.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/artinmemes/status/1848753498122555564",
     "date": "2024-10-23T10:45+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1838932235090907136/g6-1v5Vb_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GagWns8bgAAPeSd.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/HQNewsNow/status/1848885891663605776",
     "date": "2024-10-23T09:11+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2019403777715974144/WztWhdNQ_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/media/GaiP5uWXEAAt-r4.jpg",
+        "video": "https://video.twimg.com/amplify_video/1848885806087159808/vid/avc1/1280x720/oDzTOeWfz1EYDBV7.mp4?tag=14"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1848261553377993176",
@@ -1361,7 +1795,15 @@
     "url": "https://x.com/InvestInAssets/status/1847548662588534790",
     "date": "2024-10-19T09:25+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2008888584674201601/a6vrp-Em_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GaPPt37XgAAbUgP.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1847569435881578685",
@@ -1373,7 +1815,15 @@
     "url": "https://x.com/StockSavvyShay/status/1846886769478000793",
     "date": "2024-10-17T17:54+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1878129937737187328/DnEflT4L_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GaF1L8_aIAE6vws.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1846856182889435418",
@@ -1397,7 +1847,15 @@
     "url": "https://x.com/EconomyApp/status/1846792031232053604",
     "date": "2024-10-17T08:53+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1246136989818077184/df6iA4_B_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GaEe0bwaMAAX9mQ.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/Beth_Kindig/status/1846558157306212469",
@@ -1445,43 +1903,105 @@
     "url": "https://x.com/StockSavvyShay/status/1845760152739430862",
     "date": "2024-10-14T11:47+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1878129937737187328/DnEflT4L_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZ10G_6b0AMpHeo.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZ10G_6asAANPII.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/VeronicaStrac/status/1845291970710896781",
     "date": "2024-10-13T11:28+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/992349859469578241/QhpLQBAU_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1845290821698060288/pu/img/3SMuLGrXRP_lJ1U0.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1845290821698060288/pu/vid/avc1/960x540/55sMZPkdKF4vTdgD.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/MnkeDaniel/status/1845053164015284334",
     "date": "2024-10-13T08:17+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2019885040008642561/ivW7VU93_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZryEuJWcAsyYk3.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/mjfree/status/1845137496893432190",
     "date": "2024-10-13T08:15+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1932598010669568000/7r7PQYFx_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZs-xn1WsAo_GZA.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/OccupyDemocrats/status/1844825767529586758",
     "date": "2024-10-12T04:18+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1570121084476788736/2x2_g5bP_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZojBchXQA0ykHn.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/historyinmemes/status/1844732434019201390",
     "date": "2024-10-11T17:46+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1648334723725361152/ev7V1230_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZk5Jq-XAAw9ZQ8.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/BarackObama/status/1844539876110119393",
     "date": "2024-10-11T13:59+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1329647526807543809/2SGvnHYV_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1844539104807047177/pu/img/TCutYHQRPNHgHKbm.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1844539104807047177/pu/vid/avc1/720x900/ncgXZFuq1YertEPj.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1844591065543954855",
@@ -1493,13 +2013,29 @@
     "url": "https://x.com/cesifoti/status/1844018666465300879",
     "date": "2024-10-10T08:46+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/710582148542103552/zkxAgCQT_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZdEdTPWYAAw2X-.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/y0b1byte/status/1843628951597731870",
     "date": "2024-10-09T15:15+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1376470934769569795/Gx5fqJlw_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZXiwPmW4AEJmoe.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/ylecun/status/1843971316275425609",
@@ -1535,7 +2071,15 @@
     "url": "https://x.com/LisaSu/status/1843637650017927510",
     "date": "2024-10-08T16:21+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/836654735553777664/gWyrS-2a_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZXqrCHasAIACE5.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1843683878235713748",
@@ -1547,7 +2091,15 @@
     "url": "https://x.com/UofT/status/1843603379819557112",
     "date": "2024-10-08T14:48+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1014942894778650626/NyjWU7Fp_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZXJWr2W0AABx4k.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1843563634112557482",
@@ -1565,13 +2117,29 @@
     "url": "https://x.com/JudeNarcisse74/status/1843318096536478009",
     "date": "2024-10-08T06:21+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1197739992111554560/RT-hoJ7v_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GZTICaeWAAEfpTY.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/The_AI_Investor/status/1843425394445504579",
     "date": "2024-10-08T06:14+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZUphSnbsAE8MHf.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1843535253270605839",
@@ -1583,43 +2151,100 @@
     "url": "https://x.com/yanxiaohuaier/status/1843350049511878860",
     "date": "2024-10-08T05:46+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1542419983317479425/Vi8HNwrh_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1843349789838348288/pu/img/V8I9NaBiOsGUW6uX.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1843349789838348288/pu/vid/avc1/720x1280/N5ZWjYETkCVp4zZk.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/TheRealThelmaJ1/status/1843032759989912007",
     "date": "2024-10-07T16:43+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1779030819904090112/0mq7HQCA_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZPEh0rWsAAsI3Q.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/rickawsb/status/1843079597988123047",
     "date": "2024-10-07T04:13+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1577139853585973248/VFH3Pxe3_normal.png",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZPvD3Gb0AAgqGi.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1843137715258458276",
     "date": "2024-10-07T03:54+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZQj-shbcAAkVkY.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/bee_tk_/status/1842490599884349950",
     "date": "2024-10-06T09:03+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1489895229004345344/GKnvjlIG_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZHXbtEa4AADgE2.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockSavvyShay/status/1842549690279371047",
     "date": "2024-10-06T09:02+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1878129937737187328/DnEflT4L_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZIKxp_acAAQ5uU.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockMKTNewz/status/1842574598644334928",
     "date": "2024-10-06T01:23+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GZIjYZIWsAE8J2u.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/economics/status/1842006072522850765",
@@ -1631,7 +2256,15 @@
     "url": "https://x.com/SeanYim_X/status/1841679085522846079",
     "date": "2024-10-03T03:18+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GY71XIObcAAdkeF.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1841673125668573208",
@@ -1649,7 +2282,15 @@
     "url": "https://x.com/brewmarkets/status/1841123367845335171",
     "date": "2024-10-02T03:12+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1790065022716043264/gXLbsY4L_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYz71kBXQAU7aDI.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/Beth_Kindig/status/1840880789774385544",
@@ -1667,19 +2308,43 @@
     "url": "https://x.com/SeanYim_X/status/1840676547742818578",
     "date": "2024-09-30T08:54+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYtljw4bwAA9YcJ.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/iamyesyouareno/status/1840003250436620370",
     "date": "2024-09-29T08:29+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2006676408689422337/9PkSopdh_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYkBM7yWwAAuojH.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockMKTNewz/status/1840051773957890191",
     "date": "2024-09-29T08:20+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYktS9fWsAAQfGg.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1840304724572287046",
@@ -1691,25 +2356,57 @@
     "url": "https://x.com/LibbySnowflak/status/1839541846621487416",
     "date": "2024-09-29T00:21+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2062929941960794112/wc1ZbD4Z_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYddjUNaEAEq4sd.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockMKTNewz/status/1840079387707740401",
     "date": "2024-09-28T23:47+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYlGcw4XUAAJv8a.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/WallStreetMav/status/1839482990109343800",
     "date": "2024-09-28T01:25+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1482179968083836928/7prxRZ4M_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYcoBpobgAADH-A.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InvestInAssets/status/1839605074336575858",
     "date": "2024-09-28T00:56+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2008888584674201601/a6vrp-Em_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYeXEJbWIAA31P2.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1839554142458835344",
@@ -1739,19 +2436,44 @@
     "url": "https://x.com/StockMKTNewz/status/1838565412608348400",
     "date": "2024-09-25T10:53+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYPjan2XQAADwXy.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/The_AI_Investor/status/1838395273661350119",
     "date": "2024-09-24T12:13+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1838395234037710848/pu/img/KZ5vDRRj8xdbSig2.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1838395234037710848/pu/vid/avc1/1280x716/olw14tN6eonSGtRb.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1838197599175856575",
     "date": "2024-09-23T12:43+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GYKW-HpagAATNKc.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1838031495870796086",
@@ -1769,13 +2491,29 @@
     "url": "https://x.com/SeanYim_X/status/1837995907151011990",
     "date": "2024-09-22T23:22+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYHfhWcbUAAdxD7.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockMKTNewz/status/1837570237438611804",
     "date": "2024-09-22T15:59+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GYBcVQbXIAApGVz.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InvestInAssets/status/1837763664641757199",
@@ -1805,7 +2543,15 @@
     "url": "https://x.com/SmokeAwayyy/status/1836998079104389527",
     "date": "2024-09-20T11:25+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1535493957953589249/qFzu0Dqt_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GX5T7OsXEAASPHf.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1836954894449922258",
@@ -1823,7 +2569,15 @@
     "url": "https://x.com/SeanYim_X/status/1836932839490863568",
     "date": "2024-09-20T00:58+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GX4YrGoa0AAn01s.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1836809589846872434",
@@ -1841,7 +2595,15 @@
     "url": "https://x.com/Polymarket/status/1836778599581356183",
     "date": "2024-09-19T15:28+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2005664281002491904/bz2ZO_nU_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GX2MSA3XkAArxHZ.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/Beth_Kindig/status/1836563185253351780",
@@ -1889,7 +2651,16 @@
     "url": "https://x.com/wallstreetbets/status/1836417790942585188",
     "date": "2024-09-18T16:16+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2014881157167345664/NEmNTwOr_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1835734154690121728/img/5qmBrQH64Y5TrBhK.jpg",
+        "video": "https://video.twimg.com/amplify_video/1835734154690121728/vid/avc1/720x782/aeNRMpNO-4MByheU.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1836418655225295075",
@@ -1913,19 +2684,43 @@
     "url": "https://x.com/jimcramer/status/1836183080006201537",
     "date": "2024-09-18T01:52+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1461426655046606860/PzlSk4fZ_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXtuxk9boAA0srO.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/BarackObama/status/1836029256104599766",
     "date": "2024-09-17T15:38+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1329647526807543809/2SGvnHYV_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXri4JUWEAAQ5o9.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/MnkeDaniel/status/1835642703419162770",
     "date": "2024-09-17T13:15+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2019885040008642561/ivW7VU93_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXmDSBvWsAAj81J.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1835853793600417925",
@@ -1937,7 +2732,15 @@
     "url": "https://x.com/SeanYim_X/status/1835713428742393892",
     "date": "2024-09-16T16:12+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GXnDnvnbwAAsmx_.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1835709763008758126",
@@ -1979,7 +2782,15 @@
     "url": "https://x.com/RpsAgainstTrump/status/1835479161689047215",
     "date": "2024-09-16T01:20+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1552023520347099136/tIGoFfQt_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXjug0nXoAATE3O.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1835486837307244670",
@@ -1991,13 +2802,33 @@
     "url": "https://x.com/theapplehub/status/1835363067263381701",
     "date": "2024-09-15T17:12+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1950994510047006723/VEDB1XpP_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXiE-HbbMAAg7iF.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXiE-HeasAET5vc.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/alifarhat79/status/1835347005012394105",
     "date": "2024-09-15T17:00+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1469441193209733127/Iuv1R7sk_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXh2X1gXUAEFjDx.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1835329729312039082",
@@ -2015,7 +2846,16 @@
     "url": "https://x.com/SeanYim_X/status/1835220607438667849",
     "date": "2024-09-15T07:34+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1835220337677811716/pu/img/ed-xfgoKr47W9Hsh.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1835220337677811716/pu/vid/avc1/1280x720/7eAyOPn3IbSnyCLf.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockMKTNewz/status/1835096817660465243",
@@ -2033,7 +2873,15 @@
     "url": "https://x.com/elonmusk/status/1834705030064357812",
     "date": "2024-09-14T04:59+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXYuf64bwAACbq8.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1834639916883706159",
@@ -2051,7 +2899,15 @@
     "url": "https://x.com/SeanYim_X/status/1834635174002532739",
     "date": "2024-09-13T16:48+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXXuBJfb0AA75LH.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1834634014692606004",
@@ -2063,7 +2919,19 @@
     "url": "https://x.com/mressen/status/1834370501822791934",
     "date": "2024-09-13T03:52+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1636688293768097794/7Or2AleD_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXT9a7xXQAE8qsQ.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXT9h-7WgAA55-O.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1834420588628377719",
@@ -2093,13 +2961,29 @@
     "url": "https://x.com/SeanYim_X/status/1834200671744340443",
     "date": "2024-09-12T12:01+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GXRjyI0bgAELxZD.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/The_AI_Investor/status/1834128372986712476",
     "date": "2024-09-12T08:00+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXQhoq6XUAAr7NW.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1834102088680296752",
@@ -2129,7 +3013,15 @@
     "url": "https://x.com/SeanYim_X/status/1833894680578437294",
     "date": "2024-09-11T15:45+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXNM5HnbsAAhuFp.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1833893898189680994",
@@ -2147,7 +3039,15 @@
     "url": "https://x.com/wallstreetbets/status/1833705234457071725",
     "date": "2024-09-11T04:06+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2014881157167345664/NEmNTwOr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXKhLcvW0AEbqJP.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1833703145765245291",
@@ -2177,7 +3077,15 @@
     "url": "https://x.com/StockSavvyShay/status/1833680984392581553",
     "date": "2024-09-11T02:40+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1878129937737187328/DnEflT4L_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXKLIuEbIAAQky3.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/yuyy614893671/status/1833546324559708576",
@@ -2213,13 +3121,42 @@
     "url": "https://x.com/fxtrader/status/1833318040534172123",
     "date": "2024-09-10T05:52+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2056408582779019264/LpiYOnnm_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXE-wrpbMAAQjPt.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXE_Y4rbEAEs8u1.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXE_uebbEAAD9BS.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GXE_0j_bEAIrHUO.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/The_AI_Investor/status/1833022492400849108",
     "date": "2024-09-09T12:20+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1833022318265724928/img/6qDdvtt_ibWIgxGW.jpg",
+        "video": "https://video.twimg.com/amplify_video/1833022318265724928/vid/avc1/1280x720/tjjJSuUFBivwaFvx.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1832596089394098178",
@@ -2231,13 +3168,29 @@
     "url": "https://x.com/MnkeDaniel/status/1832367227695239301",
     "date": "2024-09-07T18:51+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2019885040008642561/ivW7VU93_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GW3esy2W0AAahVc.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/kejca/status/1832456174295253112",
     "date": "2024-09-07T18:47+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1501358361937432580/hTO4M09e_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GW4w8jmWMAE-Jzz.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1832256519079129094",
@@ -2273,13 +3226,33 @@
     "url": "https://x.com/InvestingVisual/status/1832103344099168726",
     "date": "2024-09-06T18:38+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1685714203754037248/MIRQe9H7_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWzp-6aWsAA_XmI.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/rickawsb/status/1831605054220243245",
     "date": "2024-09-06T07:03+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1577139853585973248/VFH3Pxe3_normal.png",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWsiYUJX0AAo_aS.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWsiZwba8AAAup3.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1831936515850825837",
@@ -2327,7 +3300,15 @@
     "url": "https://x.com/KamalaHarris/status/1831438115799756956",
     "date": "2024-09-05T11:00+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1592241313700782081/T2pTYU8d_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWqS60RW0AAqfOH.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1831593136549982551",
@@ -2339,19 +3320,43 @@
     "url": "https://x.com/StockSavvyShay/status/1831303156078346314",
     "date": "2024-09-04T15:52+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1878129937737187328/DnEflT4L_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWoX2frbUAAUAvk.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/NickTimiraos/status/1831334242347020737",
     "date": "2024-09-04T14:14+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1819946702050115584/5Gvbvs3u_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWo0vpNW4AAg1vn.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1831334909056790577",
     "date": "2024-09-04T14:14+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWo1Y0-aoAAtVeM.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1831299269804036403",
@@ -2405,7 +3410,15 @@
     "url": "https://x.com/Barchart/status/1830884443562594468",
     "date": "2024-09-03T12:47+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/896104027179687936/vc5zkLpM_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWibdpXW4AAc5Iv.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1830944723155963924",
@@ -2447,7 +3460,16 @@
     "url": "https://x.com/The_AI_Investor/status/1830459643786920322",
     "date": "2024-09-02T06:06+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1830459571141505024/pu/img/hiZy5AfqZRkbGitp.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1830459571141505024/pu/vid/avc1/1280x708/WoVpg3tmm_8AEKJU.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/hindsight2121/status/1829008380800971141",
@@ -2459,7 +3481,15 @@
     "url": "https://x.com/SeanYim_X/status/1830092454793789789",
     "date": "2024-09-01T03:56+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWXLYi-bQAMRS8d.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InvestInAssets/status/1829867178855698522",
@@ -2471,13 +3501,41 @@
     "url": "https://x.com/ChinaMacroFacts/status/1829858342174671198",
     "date": "2024-09-01T03:11+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1749454541282836480/gUoQN2Y6_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWT2dLXXkAAGVbC.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWT2dLkWYAEx2H2.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWT2dLiWcAEFP5P.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWT2dLLX0AAZ1iX.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InvestingVisual/status/1829858154831569103",
     "date": "2024-09-01T02:40+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1685714203754037248/MIRQe9H7_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWT2NHWXIAAWgSU.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1829813953800614171",
@@ -2489,7 +3547,15 @@
     "url": "https://x.com/SeanYim_X/status/1829664036499439940",
     "date": "2024-08-30T23:34+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GWRFud4bQAAalDK.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1829663000489574814",
@@ -2501,25 +3567,59 @@
     "url": "https://x.com/Quartr_App/status/1829509145235522016",
     "date": "2024-08-30T23:24+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2074824450634051584/I9g4p8A__normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWOwIE_XgAASz7q.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockMKTNewz/status/1829521932565233989",
     "date": "2024-08-30T23:23+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1728799419447840768/img/ldsGgrlwBfmQ8QwY.jpg",
+        "video": "https://video.twimg.com/amplify_video/1728799419447840768/vid/avc1/1248x720/6s-BaOs-GYgrZo7w.mp4?tag=14"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/JonErlichman/status/1829555727322767698",
     "date": "2024-08-30T23:22+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2109790916516904960/ZzMN0mpd_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1761399592162107392/img/5GN9fVgRQWVFHjCq.jpg",
+        "video": "https://video.twimg.com/amplify_video/1761399592162107392/vid/avc1/1300x720/sMIFfgkzJjGVuRPS.mp4?tag=14"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/NickTimiraos/status/1829503648281329957",
     "date": "2024-08-30T23:11+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1819946702050115584/5Gvbvs3u_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWOz2GVWYAItsJ5.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1829405732439232759",
@@ -2537,7 +3637,16 @@
     "url": "https://x.com/Kojima_Hideo/status/1829077721223442869",
     "date": "2024-08-30T01:24+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1932235823925391360/EiPYxGdS_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1829077660795904000/img/R-wwZhRLy-pjaMip.jpg",
+        "video": "https://video.twimg.com/amplify_video/1829077660795904000/vid/avc1/1080x1920/Bh4XK4ixTzY-wHlT.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1828971401241604243",
@@ -2567,7 +3676,15 @@
     "url": "https://x.com/TrendSpider/status/1828613473430823410",
     "date": "2024-08-28T06:08+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1612435685851680769/_4qCMu8F_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWBoYnkasAAzKzW.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1828675457312772297",
@@ -2591,19 +3708,47 @@
     "url": "https://x.com/JesseCohenInv/status/1828404561867923571",
     "date": "2024-08-28T03:27+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/966634456911155201/vsMQLdlR_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GV_MQmbWAAAjyqU.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/NickTimiraos/status/1828509549575438784",
     "date": "2024-08-28T02:29+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1819946702050115584/5Gvbvs3u_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWArt4dbMAABRvX.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GWArt4lakAAH7n7.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/GoshawkTrades/status/1828158131639054423",
     "date": "2024-08-27T04:54+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1704819979038662656/bC1o1heZ_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GV7sIYNX0AAYt0d.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1827921789453758867",
@@ -2669,13 +3814,30 @@
     "url": "https://x.com/Pirat_Nation/status/1826825773350543543",
     "date": "2024-08-24T02:43+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1795139938586890240/fQtS5oQr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVowW4JW4AEn8iH.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/perplexity_ai/status/1827037596452601910",
     "date": "2024-08-24T02:12+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1827035779123560448/pu/img/pmH7eL5ve-vNdi9w.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1827035779123560448/pu/vid/avc1/1200x720/vvcElP80sREW6-id.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/NickTimiraos/status/1827052989791793397",
@@ -2687,13 +3849,29 @@
     "url": "https://x.com/Kojima_Hideo/status/1827010593158811969",
     "date": "2024-08-24T00:50+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1932235823925391360/EiPYxGdS_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVrYc3Db0AAb_18.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/wallstreetbets/status/1827005850575069506",
     "date": "2024-08-23T15:36+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2014881157167345664/NEmNTwOr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVrUHxmW0AAhvKF.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1827000076558098849",
@@ -2717,13 +3895,30 @@
     "url": "https://x.com/wallstreetbets/status/1826428735895036153",
     "date": "2024-08-23T01:16+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2014881157167345664/NEmNTwOr_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1826314737455448064/pu/img/YztXJ1F1O0eri40Z.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1826314737455448064/pu/vid/avc1/720x720/oAz1oz-rY_hHi83d.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/CausMoney/status/1826631709019750687",
     "date": "2024-08-22T17:04+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1310979953056452609/2DcPfBJd_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVl_26lXQAAo3XS.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1826666119333347778",
@@ -2759,7 +3954,15 @@
     "url": "https://x.com/Pirat_Nation/status/1824027418996376053",
     "date": "2024-08-19T02:37+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1795139938586890240/fQtS5oQr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVA_PYtXoAE-5Ow.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1825355303183081867",
@@ -2771,31 +3974,71 @@
     "url": "https://x.com/IManghaila/status/1825121695700484100",
     "date": "2024-08-18T12:33+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1724829421209628672/69BX6cFI_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVQigmbWsAAgm5F.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1825147058069910004",
     "date": "2024-08-18T12:25+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVQ5ku5boAAdEA_.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1825146532024479939",
     "date": "2024-08-18T12:23+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVQ5GLJbcAAO1fv.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/IManghaila/status/1824837249252413494",
     "date": "2024-08-18T01:02+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1724829421209628672/69BX6cFI_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVMfzG3XEAEfbb7.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1824881823954186648",
     "date": "2024-08-17T18:51+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GVNIGIAaEAAJSbD.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1824874697110245463",
@@ -2867,13 +4110,29 @@
     "url": "https://x.com/SeanYim_X/status/1824309181157085615",
     "date": "2024-08-16T04:56+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVE_detbsAAHf8z.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/wallstreetbets/status/1824253399392718911",
     "date": "2024-08-16T02:34+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2014881157167345664/NEmNTwOr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GVEMzGebEAAprYJ.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1824265456301330806",
@@ -2891,7 +4150,16 @@
     "url": "https://x.com/Rainmaker1973/status/1822150888456352162",
     "date": "2024-08-15T08:25+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/914888589670043654/KVvwjcWA_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1821832133331066880/pu/img/K6M9GdCjX2SoteOm.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1821832133331066880/pu/vid/avc1/720x720/-ejabMEWhNNZ-lEX.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1823923785210499180",
@@ -2915,7 +4183,15 @@
     "url": "https://x.com/wallstreetbets/status/1823841542844395742",
     "date": "2024-08-15T01:42+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2014881157167345664/NEmNTwOr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GU-WN2MXgAAPDtD.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1823662576498303095",
@@ -2927,7 +4203,16 @@
     "url": "https://x.com/naiivememe/status/1823159300451336512",
     "date": "2024-08-14T10:05+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1712169020424933376/Y_KdDb2A_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1822933913125416960/pu/img/zODoMTsBpn_23oiW.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1822933913125416960/pu/vid/avc1/720x960/ITPuuta8Px_zfDRk.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1823662104307753003",
@@ -2939,7 +4224,15 @@
     "url": "https://x.com/Morris_LT/status/1823299489559724390",
     "date": "2024-08-14T10:03+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1661240746018754560/8Shwdpaj_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GU2pKP0awAAOAeh.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1823661560847589710",
@@ -2975,31 +4268,76 @@
     "url": "https://x.com/The_AI_Investor/status/1822440166218465547",
     "date": "2024-08-11T03:48+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/media/GUikUucXEAAPTYi.jpg",
+        "video": "https://video.twimg.com/amplify_video/1821886560037449728/vid/avc1/1920x1080/CCfOze4d0ORHY0Nb.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SelmDerSchelm/status/1821671665702728128",
     "date": "2024-08-10T06:13+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1979719575160684544/YR0T12L7_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GUfgYQwXsAAQ594.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GUfgqcAXcAAVCpN.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/naiivememe/status/1821558737834009075",
     "date": "2024-08-09T01:25+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1712169020424933376/Y_KdDb2A_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GUd6A40bAAAdhu9.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/The_AI_Investor/status/1821270812697178416",
     "date": "2024-08-08T01:37+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GUZ0JnfW0AAPxtD.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/wallstreetbets/status/1821014011233657112",
     "date": "2024-08-07T02:54+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2014881157167345664/NEmNTwOr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GUWKl7CW4AA3Nkr.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1821005701474644444",
@@ -3107,19 +4445,43 @@
     "url": "https://x.com/EconomyApp/status/1819765168835846179",
     "date": "2024-08-03T19:17+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1246136989818077184/df6iA4_B_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GUBCE5eb0AEkADa.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/FIBA/status/1819784084182151215",
     "date": "2024-08-03T19:16+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1858812711376699392/LcQ55MY1_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GUEr-feXMAAFSnM.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/TrendSpider/status/1819553776627601613",
     "date": "2024-08-03T19:16+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1612435685851680769/_4qCMu8F_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GUAV6kSW4AAigXl.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1819813234645590226",
@@ -3149,7 +4511,19 @@
     "url": "https://x.com/The_AI_Investor/status/1818548601972277502",
     "date": "2024-08-02T01:31+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GTzH7WXW4AABZLx.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GTzH8ZzWMAAyZ_7.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1819009980344963180",
@@ -3161,7 +4535,15 @@
     "url": "https://x.com/acnewsitics/status/1818060181651018183",
     "date": "2024-07-30T17:20+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1996128474998996993/hZA243rx_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GTsMENlXoAAd6lm.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1818335723394941125",
@@ -3173,13 +4555,29 @@
     "url": "https://x.com/acnewsitics/status/1817665071268413883",
     "date": "2024-07-29T00:37+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1996128474998996993/hZA243rx_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GTmkvW3W0AATx-B.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/alifarhat79/status/1816399503622111546",
     "date": "2024-07-25T12:18+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1469441193209733127/Iuv1R7sk_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GTUluBnWsAERU4_.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1816447885506211869",
@@ -3197,13 +4595,29 @@
     "url": "https://x.com/danmurrays/status/1815401481681383762",
     "date": "2024-07-22T17:39+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1973503401276092416/tzZz1eAe_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GTGaBpLWcAAnG3j.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/EconomyApp/status/1814031798839701565",
     "date": "2024-07-19T06:54+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1246136989818077184/df6iA4_B_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GSy64fdaMAAdI7y.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1814112006682841161",
@@ -3239,13 +4653,33 @@
     "url": "https://x.com/StockMKTNewz/status/1811934326461718576",
     "date": "2024-07-13T07:42+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GSVIqk0X0AA-llB.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/scienceisstrat1/status/1811146873903689780",
     "date": "2024-07-12T01:49+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1375108670300819473/d-akwoc9_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GSJ8eOwW8AADAlR.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GSJ8ePUaUAEAaW-.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1811451692610912536",
@@ -3269,19 +4703,43 @@
     "url": "https://x.com/amitisinvesting/status/1810430928470360538",
     "date": "2024-07-09T00:43+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1691241014659301377/yybT0mFC_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GR_xVCzaAAAHIbf.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/Morris_LT/status/1810215114731044875",
     "date": "2024-07-09T00:28+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1661240746018754560/8Shwdpaj_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GR8tCJ6aIAAdV-O.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/xiaojingcanxue/status/1810433736397492279",
     "date": "2024-07-09T00:26+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1580936544348958721/NARKdSoU_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GR_zuh4aQAI5d1j.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1809843736085688523",
@@ -3305,49 +4763,127 @@
     "url": "https://x.com/QCompounding/status/1809565348561031337",
     "date": "2024-07-07T04:38+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1777587922595688448/TlxCSOXr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRzeF_mW8AEHVmT.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/QCompounding/status/1809622837373857994",
     "date": "2024-07-07T01:23+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1777587922595688448/TlxCSOXr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQcvWl-XwAcqo9-.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/michaelt5656/status/1808867583241646334",
     "date": "2024-07-06T09:45+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1937267057944395776/ozUR8BE-_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRpjecUbMAUay1C.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/gaoyu200812/status/1809303715679203828",
     "date": "2024-07-06T09:42+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1141712055151415296/exuTZuNe_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRvwBGFacAAhy0q.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRvwDb2aoAAL2i1.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRvwFR0bsAAfLO8.png?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRvwHObbQAA0HHC.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/POTUS46Archive/status/1809287379192066342",
     "date": "2024-07-06T09:39+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1380530524779859970/TfwVAbyX_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRvXu23WQAI-UB-.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/AMAZlNGNATURE/status/1808733862379327971",
     "date": "2024-07-05T02:32+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/992795937574604802/FMGk7GZN_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1808733855387385856/pu/img/KgTBtWflDN-H3q0o.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1808733855387385856/pu/vid/avc1/408x720/ZleubTE4NI-93onb.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/CollinRugg/status/1808911017461830005",
     "date": "2024-07-05T02:30+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1325087660428447746/4DL2iq76_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1808910900344336386/img/jtIXOUyuHUSAqK67.jpg",
+        "video": "https://video.twimg.com/amplify_video/1808910900344336386/vid/avc1/720x1280/GZyvwX05XT8zrqoE.mp4?tag=14"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InvestInAssets/status/1808440974378443063",
     "date": "2024-07-04T11:22+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2008888584674201601/a6vrp-Em_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRjfe0wa8AAcjuI.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1808691444401811967",
@@ -3359,31 +4895,75 @@
     "url": "https://x.com/ftr_investors/status/1808509922419548540",
     "date": "2024-07-04T02:35+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2124539440643051520/aXI-H1it_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRkeMIBXoAAw2OH.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRkeMIQW8AA4jCv.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/QCompounding/status/1808115641263513604",
     "date": "2024-07-03T08:00+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1777587922595688448/TlxCSOXr_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRe3l4aWQAAvgct.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/DeepFlowMDL/status/1808144140019871779",
     "date": "2024-07-03T07:49+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1536708731152453632/sPSox2CY_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRfQ3BNXUAEP_Xs.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InvestingVisual/status/1808205639573033389",
     "date": "2024-07-03T07:48+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1685714203754037248/MIRQe9H7_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRgIfgDWsAA3yV1.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InferamAI/status/1808162647462105235",
     "date": "2024-07-03T07:43+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2077305730898755584/58IhuxQF_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRfiVqmXcAApuW9.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/zaobaosg/status/1807748492657332518",
@@ -3401,49 +4981,116 @@
     "url": "https://x.com/SeanYim_X/status/1808031932468584510",
     "date": "2024-07-02T06:56+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GRdrdDYbwAAG6p7.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/bbcchinese/status/1807627387653529650",
     "date": "2024-07-01T06:57+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1004638591308435457/tiacF_Yg_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRX7e53aAAAtbi_.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/DemocraticWins/status/1807247196858765487",
     "date": "2024-06-30T12:50+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1856899866971996161/-Gm6zhGr_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1807189219221340160/img/T9JBhBlz_kLNDpHM.jpg",
+        "video": "https://video.twimg.com/amplify_video/1807189219221340160/vid/avc1/1920x1080/YX6L69SWYhG0jPQY.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/JackedAecus/status/1806962583540216092",
     "date": "2024-06-30T12:43+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1585581813241565184/RqYfo7bu_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GROe5HaXEAM3e4S.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/danmurrays/status/1807066536537968780",
     "date": "2024-06-30T12:24+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1973503401276092416/tzZz1eAe_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRP9b8wX0AAYC-4.png?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/WallStreetMav/status/1807021588165915069",
     "date": "2024-06-30T12:20+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1482179968083836928/7prxRZ4M_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1806954120261365760/img/LXbWJiI3h03ys6Cl.jpg",
+        "video": "https://video.twimg.com/amplify_video/1806954120261365760/vid/avc1/576x768/ZKFs661kaom2E2CN.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/RyanShead/status/1806379758089105907",
     "date": "2024-06-30T03:27+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2099248874682793984/E4FPQg8i_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GRGM0LCbcAAEDPX.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/The_AI_Investor/status/1806109043012079962",
     "date": "2024-06-27T06:42+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/media/GRBA-rjWAAAE6pc.jpg",
+        "video": "https://video.twimg.com/amplify_video/1806014415927390210/vid/avc1/1080x1920/eXV86vTZ6BHNEP85.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/tweetRRANDO/status/1805299463034126789",
@@ -3455,13 +5102,29 @@
     "url": "https://x.com/SeanYim_X/status/1805413409367916644",
     "date": "2024-06-25T01:31+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GQ4d69JbwAEIUWY.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/DudeWhoInvests/status/1805270516644618689",
     "date": "2024-06-25T01:25+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2030418504264908800/tw60uFGx_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQ2TjT9W0AAcnxW.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1805128256519291291",
@@ -3485,31 +5148,75 @@
     "url": "https://x.com/DudeWhoInvests/status/1804497850442854480",
     "date": "2024-06-23T06:39+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2030418504264908800/tw60uFGx_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQrWy8lWEAE9ZDu.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/ftr_investors/status/1803797197542064611",
     "date": "2024-06-22T07:25+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2124539440643051520/aXI-H1it_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQhf_b-WUAEM5Ne.jpg?name=orig"
+      },
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQhf_cMXcAA-8-0.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1804414139110166999",
     "date": "2024-06-22T07:20+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GQqRFsLakAAnACe.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/The_AI_Investor/status/1804165261890851321",
     "date": "2024-06-22T06:43+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQmuvjWWgAA2VsA.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/MichaelAArouet/status/1803689836005495057",
     "date": "2024-06-22T06:40+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1453444745297080320/pfnbbC6A_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQf-WElXYAEW463.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1804043292491038922",
@@ -3527,13 +5234,29 @@
     "url": "https://x.com/LeopoldTracker_/status/1803174569035149610",
     "date": "2024-06-19T14:04+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2133211549049237504/RQ8U4sj7_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQYpsi_aIAEf5SU.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/fintwit/status/1803120346683547777",
     "date": "2024-06-19T14:01+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1898919215177895937/4rx1XKf0_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQX4Zj6WoAAc8Ue.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1803426675864248794",
@@ -3545,7 +5268,15 @@
     "url": "https://x.com/YahooFinance/status/1803164961444692084",
     "date": "2024-06-19T07:12+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1852386668646379524/H-Kso-3l_normal.png",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQYgJJfWQAA1Ris.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/DividendTalks/status/1803025930257883247",
@@ -3557,13 +5288,29 @@
     "url": "https://x.com/SeanYim_X/status/1803324726095540403",
     "date": "2024-06-19T07:11+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/GQayRlSaIAEJ1eX.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/Barchart/status/1803139903850684607",
     "date": "2024-06-19T01:28+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/896104027179687936/vc5zkLpM_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQYKBqjWMAAhZac.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/jimcramer/status/1803123767398285685",
@@ -3593,7 +5340,15 @@
     "url": "https://x.com/InvestInAssets/status/1802309043056160987",
     "date": "2024-06-17T06:56+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2008888584674201601/a6vrp-Em_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQMWhbHXUAAirZu.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1802569401834635668",
@@ -3605,19 +5360,43 @@
     "url": "https://x.com/StockMKTNewz/status/1802421925693538378",
     "date": "2024-06-17T05:06+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQN9MF6WgAAL2Jt.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InvestInAssets/status/1802281341947429215",
     "date": "2024-06-16T12:17+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2008888584674201601/a6vrp-Em_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQL9VDRWwAAp-VL.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/InvestInAssets/status/1801947656068923622",
     "date": "2024-06-16T02:47+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2008888584674201601/a6vrp-Em_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQHN18dWMAAfieQ.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/DividendTalks/status/1802125193063837786",
@@ -3629,13 +5408,29 @@
     "url": "https://x.com/TBusinessaholic/status/1801920122015432855",
     "date": "2024-06-16T02:26+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1431986398056308736/ukEi_TkL_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQGzMEqb0AAJxMi.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/The_AI_Investor/status/1802089046837166114",
     "date": "2024-06-16T01:57+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1750065689636036608/J_zDSQue_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQJOb_XXYAAjvpC.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1802157303111774435",
@@ -3647,25 +5442,60 @@
     "url": "https://x.com/InvestingVisual/status/1801691822705512947",
     "date": "2024-06-15T01:55+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1685714203754037248/MIRQe9H7_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GQDf6rxW4AAxISp.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/historyinmemes/status/1801318618619105291",
     "date": "2024-06-14T15:37+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1648334723725361152/ev7V1230_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1801310491014320128/pu/img/fkXr2tgbee09c4PZ.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1801310491014320128/pu/vid/avc1/780x720/Y4hNTMLPO1rnnA8f.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/caiziboshi/status/1801232121048027256",
     "date": "2024-06-14T15:34+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1276378987888029696/991V7_Ui_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/amplify_video_thumb/1801232046817263616/img/3ETFxCU-0__M7ZsY.jpg",
+        "video": "https://video.twimg.com/amplify_video/1801232046817263616/vid/avc1/1606x720/bbRgSi8LKFA_iTWN.mp4?tag=16"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/TheRoaringKitty/status/1801313585421029445",
     "date": "2024-06-14T13:41+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2116224362164465664/oDfmunwu_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1801312947832061952/pu/img/4DlGkEvhtatuhxUZ.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1801312947832061952/pu/vid/avc1/1280x720/P9GryHoDJZDrrrSM.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/StockMKTNewz/status/1801340525829583224",
@@ -3677,7 +5507,16 @@
     "url": "https://x.com/PicturesFoIder/status/1801146280774602951",
     "date": "2024-06-14T08:29+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/989513875124117504/UNMIb20k_normal.jpg",
+    "media": [
+      {
+        "kind": "video",
+        "src": "https://pbs.twimg.com/ext_tw_video_thumb/1801146237262934016/pu/img/1LbuqZyvfDwQlqRz.jpg",
+        "video": "https://video.twimg.com/ext_tw_video/1801146237262934016/pu/vid/avc1/720x820/FDxNFkIs0GsKpUzp.mp4?tag=12"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1801532001767592286",
@@ -3689,7 +5528,15 @@
     "url": "https://x.com/oguzerkan/status/1801294894570606689",
     "date": "2024-06-14T08:20+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1726230219558678528/DxkXqYqo_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GP98Is9WEAEC8DS.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/EconomyApp/status/1798458868433031414",
@@ -3713,7 +5560,15 @@
     "url": "https://x.com/EconomyApp/status/1800990322765562129",
     "date": "2024-06-13T09:46+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1246136989818077184/df6iA4_B_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GP5mkVga0AAEeOO.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1801179793549103408",
@@ -3737,7 +5592,15 @@
     "url": "https://x.com/EarningsHubHQ/status/1800264110455861310",
     "date": "2024-06-11T06:43+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1841870193221337090/Lpunr1OA_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/GPvShR6XIAEj6qO.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1800416690112749767",
@@ -3755,7 +5618,15 @@
     "url": "https://x.com/LondonAssembly/status/1280413319946481666",
     "date": "2020-07-08T02:51+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/2054851754483752960/9Iw4qv2v_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/EcTwJqDXsAAM9Mz.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SearodRyan/status/1248581122591723521",
@@ -3767,7 +5638,15 @@
     "url": "https://x.com/UofT/status/1243556804170338305",
     "date": "2020-03-27T15:18+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1014942894778650626/NyjWU7Fp_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/EUH_nfzXkAMRNfG.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/PhillyD/status/1237916249339752448",
@@ -3779,31 +5658,71 @@
     "url": "https://x.com/Tmac28838897/status/1181491287410692097",
     "date": "2019-10-08T15:00+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1179037450640871425/LyurIfsy_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/EGWAD7YVAAAO9jS.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/JiepYan01/status/1181020592343879680",
     "date": "2019-10-08T14:59+00:00",
     "note": "",
-    "repost": true
+    "repost": true,
+    "avatar": "https://pbs.twimg.com/profile_images/1871921357413580800/W5Qdzff3_normal.jpg",
+    "media": [
+      {
+        "kind": "animated_gif",
+        "video": "https://video.twimg.com/tweet_video/EGPT9lUU8AAN3it.mp4"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/1089079020946247681",
     "date": "2019-01-26T08:34+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/Dx0vmO_UYAIUerC.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/973831266301816833",
     "date": "2018-03-14T08:00+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/DYO-X8sXUAQdN-4.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/973831193815912448",
     "date": "2018-03-14T08:00+00:00",
     "note": "",
-    "repost": false
+    "repost": false,
+    "avatar": "https://pbs.twimg.com/profile_images/928689186210639872/R7G2Dp3k_normal.jpg",
+    "media": [
+      {
+        "kind": "photo",
+        "src": "https://pbs.twimg.com/media/DYO-TsPWsAEXiEj.jpg?name=orig"
+      }
+    ],
+    "media_checked": true
   },
   {
     "url": "https://x.com/SeanYim_X/status/928688191736918016",
