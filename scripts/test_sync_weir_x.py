@@ -89,6 +89,18 @@ class WeirFeedTests(unittest.TestCase):
             self.assertEqual([call.args[2] for call in reads.call_args_list],
                              [None, "page-two", "page-three", "page-three"])
 
+    def test_backfill_keeps_verified_rows_after_a_network_timeout(self):
+        item = {"url": "https://x.com/SeanYim_X/status/14", "repost": False, "activity": "2024-02-01T00:00:00+00:00"}
+        with patch.object(sync, "scheduled_reserve", return_value=800), \
+             patch.object(sync, "free_budget", return_value=1700), \
+             patch.object(sync, "previous_ids", return_value=set()), \
+             patch.object(sync, "has_full_embed", return_value=True), \
+             patch.object(sync.time, "sleep"), \
+             patch.object(sync, "read_timeline_page", side_effect=[
+                 ([item], 1, 4, "page-two"), TimeoutError(), TimeoutError()
+             ]):
+            self.assertEqual(sync.collect_backfill("fixture"), [item])
+
     def test_backfill_cannot_use_reserved_credits(self):
         with patch.object(sync, "scheduled_reserve", return_value=500), \
              patch.object(sync, "free_budget", return_value=522), \

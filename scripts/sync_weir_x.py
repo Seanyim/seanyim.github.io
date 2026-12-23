@@ -128,6 +128,7 @@ def collect_backfill(token):
     cursor = None
     seen_cursors = set()
     retry_used = False
+    transport_retry_used = False
     stop = "Reached the backfill page limit."
     while pages < 45:
         try:
@@ -146,6 +147,22 @@ def collect_backfill(token):
                 raise
             stop = f"Paused history collection after {exc}."
             break
+        except (TimeoutError, URLError, ConnectionError) as exc:
+            issue = type(exc).__name__
+            if not transport_retry_used:
+                transport_retry_used = True
+                print(f"Weir page {pages + 1} had a temporary {issue}. Retrying once.", flush=True)
+                time.sleep(8)
+                continue
+            stop = f"Paused at Weir page {pages + 1} after a {issue}."
+            if not pages:
+                raise RuntimeError(stop) from None
+            break
+        except (ValueError, TypeError, KeyError, AttributeError) as exc:
+            stop = f"Weir page {pages + 1} could not be validated ({type(exc).__name__})."
+            if not pages:
+                raise RuntimeError(stop) from None
+            break
         except RuntimeError as exc:
             if not pages:
                 raise
@@ -154,6 +171,7 @@ def collect_backfill(token):
         pages += 1
         records += count
         spent += charge
+        print(f"Read timeline page {pages}: {count} rows, {charge} free credits.", flush=True)
         for item in posts:
             post_id = item["url"].rsplit("/", 1)[-1]
             if post_id not in published:
@@ -184,12 +202,18 @@ def normalized_posts(rows):
     entries = []
     seen = set()
     for row in rows:
-        if str((row.get("author") or {}).get("id")) != ACCOUNT_ID:
+        if not isinstance(row, dict):
+            continue
+        author = row.get("author")
+        if not isinstance(author, dict) or str(author.get("id")) != ACCOUNT_ID:
             continue
         if row.get("inReplyToId"):
             continue
         repost = row.get("retweetedPost")
-        if not repost and re.match(r"^RT @[\w]+:", row.get("text") or ""):
+        if repost is not None and not isinstance(repost, dict):
+            continue
+        text = row.get("text")
+        if not repost and isinstance(text, str) and re.match(r"^RT @[\w]+:", text):
             continue
         original = repost or row
         post_id = original.get("id")
@@ -213,8 +237,8 @@ def has_full_embed(url):
         data, _ = request_json("https://publish.x.com/oembed?" + query)
     except (OSError, ValueError):
         return False
-    html = data.get("html") or ""
-    return "twitter-tweet" in html and url.rsplit("/", 1)[-1] in html
+    html = data.get("html") if isinstance(data, dict) else None
+    return isinstance(html, str) and "twitter-tweet" in html and url.rsplit("/", 1)[-1] in html
 
 
 def previous_ids():
