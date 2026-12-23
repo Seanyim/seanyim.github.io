@@ -2,14 +2,18 @@ name: Sync free Weir X embeds
 
 on:
   schedule:
-    - cron: '37 2 * * *'
+    - cron: '37 2,10,18 * * *'
   workflow_dispatch:
     inputs:
       preview:
-        description: Test one free read without publishing
+        description: Verify full embeds without publishing
         required: true
         type: boolean
         default: true
+      backfill:
+        description: Import older public posts and reposts within the free allowance
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,13 +26,17 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
-      - name: Read once within the free allowance
+      - name: Read public posts within the free allowance
         env:
           WEIR_X_API_KEY: ${{ secrets.WEIR_X_API_KEY }}
-        run: python3 scripts/sync_weir_x.py collect "$RUNNER_TEMP/weir-embeds.json"
+          BACKFILL: ${{ github.event_name == 'workflow_dispatch' && inputs.backfill }}
+        run: |
+          args=()
+          if [[ "$BACKFILL" == true ]]; then args+=(--backfill); fi
+          python3 scripts/sync_weir_x.py collect "$RUNNER_TEMP/weir-embeds.json" "${args[@]}"
       - name: Publish verified embeds
         if: github.event_name == 'schedule' || !inputs.preview
         run: |

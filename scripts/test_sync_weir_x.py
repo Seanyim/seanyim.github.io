@@ -1,5 +1,8 @@
 """Focused checks for the free-only feed and X repost attribution."""
 from datetime import datetime, timezone
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -17,7 +20,8 @@ class WeirFeedTests(unittest.TestCase):
             usage["balance"] = 31
             with self.assertRaises(RuntimeError):
                 sync.free_budget("fixture")
-            usage.update(balance=22, available=22, freeGrant={"remaining": 22})
+            short = sync.MAX_CREDITS - 1
+            usage.update(balance=short, available=short, freeGrant={"remaining": short})
             with self.assertRaises(RuntimeError):
                 sync.free_budget("fixture")
             usage.update(tier="t1", balance=30, available=30, freeGrant={"remaining": 30})
@@ -62,6 +66,56 @@ class WeirFeedTests(unittest.TestCase):
                 read.return_value = ({"data": []}, {"x-credits-charged": "24"})
                 with self.assertRaises(RuntimeError):
                     sync.collect_timeline("fixture")
+
+
+    def test_schedule_reserves_the_remaining_free_reads(self):
+        self.assertEqual(sync.scheduled_reserve(datetime(2026, 12, 1, tzinfo=timezone.utc)), 1953)
+        self.assertEqual(sync.scheduled_reserve(datetime(2026, 12, 31, 14, tzinfo=timezone.utc)), 21)
+        self.assertEqual(sync.scheduled_reserve(datetime(2026, 12, 31, 22, tzinfo=timezone.utc)), 0)
+
+    def test_backfill_stops_on_partial_rate_limit_and_keeps_verified_history(self):
+        older = {"url": "https://x.com/SeanYim_X/status/14", "repost": False, "activity": "2024-02-01T00:00:00+00:00"}
+        repost = {"url": "https://x.com/source/status/12", "repost": True, "activity": "2023-06-01T00:00:00+00:00"}
+        limited = sync.WeirRequestError("HTTP 429", 429, 0)
+        with patch.object(sync, "scheduled_reserve", return_value=800), \
+             patch.object(sync, "free_budget", return_value=1700), \
+             patch.object(sync, "previous_ids", return_value=set()), \
+             patch.object(sync, "has_full_embed", return_value=True), \
+             patch.object(sync.time, "sleep"), \
+             patch.object(sync, "read_timeline_page", side_effect=[
+                 ([older], 1, 4, "page-two"), ([older, repost], 2, 3, "page-three"), limited, limited
+             ]) as reads:
+            self.assertEqual(sync.collect_backfill("fixture"), [older, repost])
+            self.assertEqual([call.args[2] for call in reads.call_args_list],
+                             [None, "page-two", "page-three", "page-three"])
+
+    def test_backfill_cannot_use_reserved_credits(self):
+        with patch.object(sync, "scheduled_reserve", return_value=500), \
+             patch.object(sync, "free_budget", return_value=522), \
+             patch.object(sync, "previous_ids", return_value=set()), \
+             patch.object(sync, "read_timeline_page") as reads:
+            self.assertEqual(sync.collect_backfill("fixture"), [])
+            reads.assert_not_called()
+
+    def test_historic_embeds_keep_activity_dates_and_do_not_duplicate_existing_shares(self):
+        existing = {"url": "https://x.com/source/status/25", "date": "2026-12-21T07:10+00:00",
+                    "note": "Keep the user's note", "repost": True}
+        with TemporaryDirectory() as checkout:
+            data = Path(checkout) / "data"
+            data.mkdir()
+            feed = data / "shared-x-posts.json"
+            feed.write_text(json.dumps([existing]), encoding="utf-8")
+            (data / "tweets.json").write_text("[]", encoding="utf-8")
+            older = {"url": "https://x.com/SeanYim_X/status/14", "repost": False,
+                     "activity": "2024-02-01T07:32:00+00:00"}
+            duplicate = {**older, "url": existing["url"], "repost": True}
+            with patch.object(sync, "ROOT", Path(checkout)):
+                self.assertEqual(sync.apply_embeds([older, duplicate, older]), 1)
+                self.assertEqual(sync.apply_embeds([older]), 0)
+            rows = json.loads(feed.read_text(encoding="utf-8"))
+            self.assertEqual(rows[0], existing)
+            self.assertEqual(rows[1]["date"], "2024-02-01T07:32+00:00")
+            self.assertEqual(len(rows), 2)
 
 
 if __name__ == "__main__":

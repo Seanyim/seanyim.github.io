@@ -28,4 +28,6 @@ In a blog post or project’s Markdown, paste each URL on its own line with a bl
 
 ## X sidebar sync
 
-**Sync free Weir X embeds** reads the public X timeline daily at 02:37 UTC. It publishes new public posts and reposts as full embeds using the X account ID. A scoped Weir key is stored as the `WEIR_X_API_KEY` Actions secret. The workflow checks the Free plan balance before every timeline read and skips the update when Weir reports insufficient free credits or rate limits the request. Existing embeds and manual shares stay in the same feed. The paid X sync is disabled.
+**Sync free Weir X embeds** checks the public timeline at 02:37, 10:37 and 18:37 UTC. Each check reads up to 18 posts and uses at most 21 credits. The recurring maximum is 1,953 credits in a 31-day month. It uses the scoped `WEIR_X_API_KEY` Actions secret and skips updates when the free balance or provider capacity is unavailable.
+
+Run the workflow with **backfill** enabled to look for older public posts and reposts. Leave **preview** enabled to check the results without publishing. The backfill reserves enough free credits for the remaining scheduled reads that month. Verified posts and reposts keep their X activity dates, merge with the existing archive and preserve manual shares.

@@ -1,11 +1,13 @@
 """Collect verified public X embeds from Weir's free allowance."""
 import argparse
-from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import os
 import re
 import sys
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -13,12 +15,14 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from media import x_post_url
-from scripts.share_x_post import share_post
 
 ACCOUNT_ID = "928422242496651264"
 SYNC_START = datetime(2026, 12, 23, tzinfo=timezone.utc)
-LIMIT = 20
+LIMIT = 18
+BACKFILL_LIMIT = 20
 MAX_CREDITS = LIMIT + 3
+SYNC_HOURS = (2, 10, 18)
+SYNC_MINUTE = 37
 API = "https://api.weirapp.io/v1"
 
 
@@ -27,16 +31,19 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def request_json(url, token=None, payload=None):
+class WeirRequestError(RuntimeError):
+    def __init__(self, message, status, retry_after):
+        super().__init__(message)
+        self.status = status
+        self.retry_after = retry_after
+
+
+def request_json(url, token=None):
     headers = {"Accept": "application/json", "User-Agent": "seanyim-homepage-feed"}
     if token:
         headers["Authorization"] = "Bearer " + token
-    raw = None
-    if payload is not None:
-        headers["Content-Type"] = "application/json"
-        raw = json.dumps(payload).encode()
     try:
-        with build_opener(NoRedirect).open(Request(url, headers=headers, data=raw), timeout=14) as response:
+        with build_opener(NoRedirect).open(Request(url, headers=headers), timeout=14) as response:
             return json.load(response), response.headers
     except HTTPError as error:
         if not token:
@@ -53,8 +60,11 @@ def request_json(url, token=None, payload=None):
             pass
         route = url.removeprefix(API).split("?", 1)[0]
         retry = error.headers.get("Retry-After", "")
-        delay = f"; Retry-After {retry} seconds" if retry.isdecimal() else ""
-        raise RuntimeError(f"Weir {route}: HTTP {error.code}" + (f" ({reason})" if reason else "") + delay) from None
+        retry_after = int(retry) if retry.isdecimal() else None
+        label = f" ({reason})" if reason else ""
+        delay = f"; Retry-After {retry_after} seconds" if retry_after is not None else ""
+        raise WeirRequestError(f"Weir {route}: HTTP {error.code}{label}{delay}",
+                               error.code, retry_after) from None
 
 
 def free_budget(token):
@@ -75,23 +85,105 @@ def free_budget(token):
         # Weir applies a new workspace's first monthly grant on its first call.
         if not (not grant and balance == available == 0):
             raise RuntimeError(f"Fewer than {MAX_CREDITS} free credits are available for the timeline request.")
-    return allowed
+    return min(available, allowed)
+
+
+def read_timeline_page(token, limit, cursor=None):
+    params = {"limit": limit}
+    if cursor:
+        params["cursor"] = cursor
+    response, headers = request_json(f"{API}/x/users/{ACCOUNT_ID}/posts?{urlencode(params)}", token)
+    charged = headers.get("x-credits-charged", "")
+    maximum = limit + (1 if cursor else 3)
+    if not charged.isdecimal() or not 1 <= int(charged) <= maximum:
+        raise RuntimeError("Weir did not confirm a charge within the expected free-credit range.")
+    rows = response["data"]
+    if not isinstance(rows, list) or len(rows) > limit:
+        raise RuntimeError("Weir returned an unexpected timeline page.")
+    following = (response.get("meta") or {}).get("nextCursor")
+    if following is not None and (not isinstance(following, str) or not 1 <= len(following) <= 4096):
+        raise RuntimeError("Weir returned an invalid timeline cursor.")
+    return normalized_posts(rows), len(rows), int(charged), following
 
 
 def collect_timeline(token):
     free_budget(token)
-    timeline_url = f"{API}/x/users/{ACCOUNT_ID}/posts?limit={LIMIT}"
-    response, headers = request_json(timeline_url, token)
-    charged = headers.get("x-credits-charged", "")
-    if not charged.isdecimal() or not 1 <= int(charged) <= MAX_CREDITS:
-        raise RuntimeError("Weir did not confirm a charge within the expected free-credit range.")
-    return normalized_posts(response["data"]), int(charged)
+    posts, _, charged, _ = read_timeline_page(token, LIMIT)
+    return posts, charged
+
+
+def scheduled_reserve(now):
+    next_month = (now.replace(day=28) + timedelta(days=4)).replace(day=1)
+    remaining_days = (next_month.date() - now.date()).days - 1
+    today = sum(now <= now.replace(hour=hour, minute=SYNC_MINUTE, second=0, microsecond=0)
+                for hour in SYNC_HOURS)
+    return (remaining_days * len(SYNC_HOURS) + today) * MAX_CREDITS
+
+
+def collect_backfill(token):
+    reserve = scheduled_reserve(datetime.now(timezone.utc))
+    published = previous_ids()
+    candidates = []
+    pages = records = spent = 0
+    cursor = None
+    seen_cursors = set()
+    retry_used = False
+    stop = "Reached the backfill page limit."
+    while pages < 45:
+        try:
+            required = BACKFILL_LIMIT + (1 if cursor else 3)
+            if free_budget(token) < reserve + required:
+                stop = f"Stopped to reserve {reserve} free credits for the remaining scheduled reads."
+                break
+            posts, count, charge, following = read_timeline_page(token, BACKFILL_LIMIT, cursor)
+        except WeirRequestError as exc:
+            if exc.status == 429 and exc.retry_after is not None and exc.retry_after <= 900 and not retry_used:
+                retry_used = True
+                print(f"Weir asked for a {exc.retry_after}-second pause. Retrying this page once.", flush=True)
+                time.sleep(max(1, exc.retry_after) + 1)
+                continue
+            if not pages:
+                raise
+            stop = f"Paused history collection after {exc}."
+            break
+        except RuntimeError as exc:
+            if not pages:
+                raise
+            stop = str(exc)
+            break
+        pages += 1
+        records += count
+        spent += charge
+        for item in posts:
+            post_id = item["url"].rsplit("/", 1)[-1]
+            if post_id not in published:
+                published.add(post_id)
+                candidates.append(item)
+        if following is None:
+            stop = "Reached the end of the Weir timeline."
+            break
+        if following in seen_cursors:
+            stop = "Stopped after Weir returned a repeated cursor."
+            break
+        seen_cursors.add(following)
+        cursor = following
+        # A continuation and its usage check cost three requests on the Free rate limit.
+        time.sleep(6)
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        checks = pool.map(has_full_embed, (item["url"] for item in candidates))
+        entries = [item for item, confirmed in zip(candidates, checks) if confirmed]
+    originals = sum(not item["repost"] for item in entries)
+    print(f"{stop} Backfill read {records} rows across {pages} pages and used {spent} free credits. "
+          f"Verified {originals} original posts and {len(entries) - originals} reposts; "
+          f"{len(candidates) - len(entries)} candidates could not be embedded.", flush=True)
+    return entries
 
 
 def normalized_posts(rows):
     entries = []
     seen = set()
-    for row in rows[:LIMIT]:
+    for row in rows:
         if str((row.get("author") or {}).get("id")) != ACCOUNT_ID:
             continue
         if row.get("inReplyToId"):
@@ -134,19 +226,36 @@ def previous_ids():
     return {url.rsplit("/", 1)[-1] for value in urls if (url := x_post_url(value))}
 
 
+def feed_timestamp(entry):
+    day = datetime.fromisoformat(entry["date"])
+    return day if day.tzinfo else day.replace(tzinfo=timezone.utc)
+
+
 def apply_embeds(entries):
-    shared_at = datetime.now(timezone.utc)
-    added = 0
-    for item in reversed(entries):
-        if share_post(ROOT / "data", item["url"], "", item["repost"], shared_at):
-            added += 1
-    return added
+    seen = previous_ids()
+    additions = []
+    for item in entries:
+        url = x_post_url(item["url"])
+        post_id = url.rsplit("/", 1)[-1] if url else None
+        if not post_id or post_id in seen:
+            continue
+        activity = datetime.fromisoformat(item["activity"]).astimezone(timezone.utc)
+        additions.append({"url": url, "date": activity.isoformat(timespec="minutes"), "note": "",
+                          "repost": item["repost"]})
+        seen.add(post_id)
+    if additions:
+        feed = ROOT / "data/shared-x-posts.json"
+        existing = json.loads(feed.read_text(encoding="utf-8"))
+        combined = sorted(existing + additions, key=feed_timestamp, reverse=True)
+        feed.write_text(json.dumps(combined, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return len(additions)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("collect", "apply"))
     parser.add_argument("batch", type=Path)
+    parser.add_argument("--backfill", action="store_true", help="Read older public timeline pages")
     args = parser.parse_args()
     try:
         if args.operation == "apply":
@@ -156,6 +265,10 @@ def main():
         token = os.environ.get("WEIR_X_API_KEY", "")
         if not re.fullmatch(r"weir_live_[A-Za-z0-9_-]+", token):
             raise RuntimeError("The scoped Weir Actions secret is missing.")
+        if args.backfill:
+            entries = collect_backfill(token)
+            args.batch.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+            return
         rows, charged = collect_timeline(token)
         published = previous_ids()
         entries = [
