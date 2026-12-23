@@ -214,7 +214,7 @@ html[data-theme="system"]:not(.system-dark) .site-paper {
     gap: .4rem;
     margin: .55rem 0;
 }
-.native-media :is(img, video) {
+.native-media img {
     display: block;
     max-block-size: min(26rem, 60vh);
     max-block-size: min(26rem, 60svh);
@@ -229,11 +229,73 @@ html[data-theme="system"]:not(.system-dark) .site-paper {
     grid-template-columns: minmax(0, 1fr);
     margin-block: .45rem;
 }
-.site-paper--home .native-media :is(img, video) {
+.site-paper--home .native-media img {
     max-block-size: min(7.25rem, 15vh);
     max-block-size: min(7.25rem, 15svh);
 }
 .native-media a { min-width: 0; }
+.feed-video-trigger {
+    display: block;
+    position: relative;
+    min-width: 0;
+    align-self: start;
+    padding: 0;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--paper-rule);
+    border-radius: .4rem;
+    overflow: hidden;
+    cursor: pointer;
+    font: inherit;
+    min-height: 2.7rem;
+}
+.feed-video-trigger img { border: none; border-radius: 0; }
+.feed-video-trigger span { display: inline-block; margin: .4rem; font-size: .86rem; }
+.feed-video-trigger:has(img) span {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    padding: .3rem .55rem;
+    border-radius: .3rem;
+    color: #fff;
+    background: rgb(15 23 42 / .9);
+}
+.feed-video-trigger:focus-visible { outline: 2px solid var(--paper-link); outline-offset: 2px; }
+.feed-video-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(100% - 1.5rem, 38rem);
+    max-block-size: calc(100vh - 1.5rem);
+    max-block-size: calc(100svh - 1.5rem);
+    overflow: auto;
+    overflow-x: hidden;
+    padding: .85rem;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    border: 1px solid var(--paper-rule);
+    border-radius: .65rem;
+}
+.feed-video-dialog::backdrop { background: rgb(15 23 42 / .68); }
+.feed-video-dialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .55rem;
+}
+.feed-video-dialog h2 { margin: 0; font-size: 1.15rem; }
+.feed-video-dialog button {
+    border: 1px solid var(--paper-rule);
+    border-radius: .4rem;
+    padding: .35rem .65rem;
+    color: var(--color-text-primary);
+    background: var(--color-bg-secondary);
+    font: inherit;
+    cursor: pointer;
+}
+.feed-video-dialog a { color: var(--paper-link); }
+.feed-video-player > div { max-width: 100% !important; }
 .site-paper--home .native-post { padding: .72rem 0; }
 .site-paper--home .native-post-copy {
     display: -webkit-box;

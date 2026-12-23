@@ -127,48 +127,105 @@
         }
     }
 
-    function videoSource(value) {
-        const url = typeof value === 'string' && safeUrl(value);
-        return url && url.hostname === 'video.twimg.com' && url.pathname.toLowerCase().endsWith('.mp4')
-            ? url.href : '';
+    let xWidgets;
+    function loadXWidgets() {
+        if (window.twttr?.widgets) return Promise.resolve(window.twttr.widgets);
+        if (!xWidgets) {
+            xWidgets = new Promise(resolve => {
+                const script = document.createElement('script');
+                script.src = 'https://platform.twitter.com/widgets.js';
+                script.async = true;
+                script.addEventListener('load', () => resolve(window.twttr?.widgets || null), {once: true});
+                script.addEventListener('error', () => resolve(null), {once: true});
+                document.head.append(script);
+            });
+        }
+        return xWidgets;
     }
 
-    function imageLink(src, item, url) {
+    async function openVideo(entry) {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'feed-video-dialog';
+        dialog.setAttribute('aria-label', label('X video', 'X 视频'));
+        const header = document.createElement('header');
+        const title = document.createElement('h2');
+        title.textContent = label('X video', 'X 视频');
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.autofocus = true;
+        close.textContent = label('Close', '关闭');
+        close.addEventListener('click', () => dialog.close());
+        header.append(title, close);
+
+        const player = document.createElement('div');
+        player.className = 'feed-video-player';
+        const embed = document.createElement('blockquote');
+        embed.className = 'twitter-video';
+        embed.dataset.dnt = 'true';
+        const root = document.documentElement;
+        embed.dataset.theme = root.dataset.theme === 'dark' || root.classList.contains('system-dark') ? 'dark' : 'light';
+        const view = document.createElement('a');
+        view.href = entry.url;
+        view.target = '_blank';
+        view.rel = 'noopener noreferrer';
+        view.textContent = label('Open on X ↗', '在 X 上查看 ↗');
+        embed.append(view.cloneNode(true));
+        player.append(embed);
+        dialog.append(header, player, view);
+        dialog.addEventListener('close', () => dialog.remove(), {once: true});
+        document.body.append(dialog);
+        dialog.showModal();
+        embed.dataset.width = String(Math.min(550, Math.round(player.getBoundingClientRect().width)));
+
+        try {
+            const widgets = await loadXWidgets();
+            if (!dialog.open) return;
+            if (widgets) await widgets.load(player);
+            else embed.remove();
+        } catch {
+            embed.remove();
+        }
+    }
+
+    function imageLink(src, url) {
         const link = document.createElement('a');
         link.href = url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         const image = document.createElement('img');
         image.src = src;
-        image.alt = item.kind === 'photo' ? label('Photo from the X post', '帖子照片')
-            : label('Video preview on X', '视频预览');
+        image.alt = label('Photo from the X post', '帖子照片');
         image.loading = 'lazy';
         link.append(image);
         return link;
+    }
+
+    function videoPreview(src, entry) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'feed-video-trigger';
+        if (src) {
+            const image = document.createElement('img');
+            image.src = src;
+            image.alt = '';
+            image.loading = 'lazy';
+            button.append(image);
+        }
+        const caption = document.createElement('span');
+        caption.textContent = label('▶ Play video', '▶ 播放视频');
+        button.append(caption);
+        button.addEventListener('click', () => openVideo(entry));
+        return button;
     }
 
     function renderMedia(card, entry) {
         const media = card.querySelector('[data-x-media]');
         for (const item of entry.media.slice(0, compact ? 1 : 4)) {
             const imageUrl = cdnImage(item?.src);
-            const clipUrl = videoSource(item?.video);
-            if (!clipUrl) {
-                if (imageUrl) media.append(imageLink(imageUrl, item, entry.url));
-                continue;
+            if (item?.kind === 'photo' && imageUrl) media.append(imageLink(imageUrl, entry.url));
+            if (['video', 'animated_gif'].includes(item?.kind) && (imageUrl || item.video)) {
+                media.append(videoPreview(imageUrl, entry));
             }
-            const video = document.createElement('video');
-            video.controls = true;
-            video.playsInline = true;
-            video.preload = 'none';
-            if (imageUrl) video.poster = imageUrl;
-            video.setAttribute('aria-label', label('Video from the X post', 'X 帖子视频'));
-            video.addEventListener('error', () => {
-                if (imageUrl) video.replaceWith(imageLink(imageUrl, item, entry.url));
-                else video.remove();
-                media.hidden = !media.childElementCount;
-            }, {once: true});
-            video.src = clipUrl;
-            media.append(video);
         }
         media.hidden = !media.childElementCount;
     }
