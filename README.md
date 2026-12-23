@@ -28,4 +28,4 @@ In a blog post or project’s Markdown, paste each URL on its own line with a bl
 
 ## X sidebar sync
 
-The paid **Sync public X feed** workflow is disabled. The homepage uses the free individual X embeds published through the site editor or the phone-sharing workflow.
+**Sync free Weir X embeds** reads the public X timeline daily at 02:37 UTC. It publishes new public posts and reposts as full embeds using the X account ID. A scoped Weir key is stored as the `WEIR_X_API_KEY` Actions secret. The workflow checks the Free plan balance before every timeline read and skips the update when Weir reports insufficient free credits or rate limits the request. Existing embeds and manual shares stay in the same feed. The paid X sync is disabled.

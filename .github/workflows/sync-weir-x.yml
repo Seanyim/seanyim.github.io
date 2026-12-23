@@ -1,0 +1,51 @@
+name: Sync free Weir X embeds
+
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Test one free read without publishing
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weir-x-embeds
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read once within the free allowance
+        env:
+          WEIR_X_API_KEY: ${{ secrets.WEIR_X_API_KEY }}
+        run: python3 scripts/sync_weir_x.py collect "$RUNNER_TEMP/weir-embeds.json"
+      - name: Publish verified embeds
+        if: github.event_name == 'schedule' || !inputs.preview
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git switch --detach FETCH_HEAD
+            python3 scripts/sync_weir_x.py apply "$RUNNER_TEMP/weir-embeds.json"
+            if git diff --quiet -- data/shared-x-posts.json; then
+              exit 0
+            fi
+            git add -- data/shared-x-posts.json
+            git commit -m "Update public X embeds from Weir"
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+          done
+          echo "The feed changed during publishing. The next scheduled run can try again."
+          exit 1
