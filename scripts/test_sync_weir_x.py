@@ -141,8 +141,66 @@ class WeirFeedTests(unittest.TestCase):
             {"type": "photo", "url": "https://not-x.example@pbs.twimg.com/media/not-x.jpg"},
         ]}
         self.assertEqual(sync.presentation_metadata(data), {
-            "avatar": avatar, "media": [{"kind": "video", "src": still}]
+            "avatar": avatar, "media": [{"kind": "video", "src": still, "video": "https://video.twimg.com/9.mp4"}]
         })
+
+
+    def test_archive_media_batch_reserves_scheduled_credits(self):
+        first = {"url": "https://x.com/source/status/25", "date": "2024-02-01T12:00:00+00:00",
+                 "note": "", "repost": True}
+        second = {**first, "url": "https://x.com/source/status/26", "date": "2024-01-01T12:00:00+00:00"}
+        playable = "https://video.twimg.com/ext_tw_video/9/pu/vid/1/v.mp4?tag=12"
+        with TemporaryDirectory() as checkout:
+            data = Path(checkout) / "data"
+            data.mkdir()
+            (data / "shared-x-posts.json").write_text(json.dumps([first, second]), encoding="utf-8")
+            (data / "tweets.json").write_text("[]", encoding="utf-8")
+            with patch.object(sync, "ROOT", Path(checkout)), \
+                 patch.object(sync, "scheduled_reserve", return_value=30), \
+                 patch.object(sync, "free_budget", side_effect=[32, 32, 30]), \
+                 patch.object(sync, "public_embed_markup", return_value="<a>pic.twitter.com/video</a>"), \
+                 patch.object(sync, "request_json", return_value=({"data": [
+                     {"id": "25", "media": [{"type": "video", "url": playable}]}
+                 ]}, {"x-credits-charged": "2"})) as reads:
+                updates = sync.collect_media("fixture")
+        reads.assert_called_once_with(sync.API + "/x/posts?ids=25", "fixture")
+        self.assertEqual(updates, [{"url": first["url"], "media_checked": True,
+                                   "media": [{"kind": "video", "video": playable}]}])
+
+    def test_media_lookup_skips_posts_already_checked_or_with_direct_photos(self):
+        with patch.object(sync, "public_embed_markup") as lookup:
+            self.assertFalse(sync.needs_media_lookup({"url": "https://x.com/source/status/25",
+                                                      "media_checked": True}))
+            self.assertFalse(sync.needs_media_lookup({
+                "url": "https://x.com/source/status/25",
+                "media": [{"kind": "photo", "src": "https://pbs.twimg.com/media/photo"}]
+            }))
+            self.assertTrue(sync.needs_media_lookup({
+                "url": "https://x.com/source/status/25",
+                "media": [{"kind": "video", "src": "https://pbs.twimg.com/tweet_video_thumb/video"}]
+            }))
+            lookup.assert_not_called()
+
+    def test_media_enrichment_promotes_only_public_local_x_notes(self):
+        shared = {"x_post_url": "https://x.com/source/status/25", "date": "2025-09-14 22:46",
+                  "content": "Existing note", "category": "Repost"}
+        with TemporaryDirectory() as checkout:
+            data = Path(checkout) / "data"
+            data.mkdir()
+            archive = data / "shared-x-posts.json"
+            archive.write_text("[]", encoding="utf-8")
+            (data / "tweets.json").write_text(json.dumps([shared, {
+                **shared, "x_post_url": "https://x.com/source/status/26", "status": "draft"
+            }]), encoding="utf-8")
+            media = [{"kind": "photo", "src": "https://pbs.twimg.com/media/photo"}]
+            with patch.object(sync, "ROOT", Path(checkout)):
+                self.assertEqual(sync.previous_ids(), {"25"})
+                sync.apply_embeds([{"url": shared["x_post_url"], "media_checked": True, "media": media}])
+                published = json.loads(archive.read_text(encoding="utf-8"))
+                self.assertEqual(len(published), 1)
+                self.assertTrue(published[0]["manual"])
+                self.assertTrue(published[0]["repost"])
+                self.assertEqual(published[0]["note"], shared["content"])
 
 
 if __name__ == "__main__":

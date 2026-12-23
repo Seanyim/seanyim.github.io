@@ -210,6 +210,17 @@ def x_image_url(value):
     return ""
 
 
+def x_video_url(value):
+    if not isinstance(value, str):
+        return ""
+    try:
+        parsed = urlsplit(value)
+    except ValueError:
+        return ""
+    return value if (parsed.scheme == "https" and parsed.netloc == "video.twimg.com"
+                     and parsed.path.lower().endswith(".mp4")) else ""
+
+
 def presentation_metadata(post):
     result = {}
     author = post.get("author")
@@ -225,9 +236,16 @@ def presentation_metadata(post):
         kind = attachment.get("type")
         if kind not in ("photo", "video", "animated_gif"):
             continue
-        thumb = attachment.get("url") if kind == "photo" else attachment.get("previewImageUrl")
-        if src := x_image_url(thumb):
-            media.append({"kind": kind, "src": src})
+        url = attachment.get("url")
+        src = x_image_url(url if kind == "photo" else attachment.get("previewImageUrl"))
+        video = x_video_url(url) if kind != "photo" else ""
+        if src or video:
+            item = {"kind": kind}
+            if src:
+                item["src"] = src
+            if video:
+                item["video"] = video
+            media.append(item)
     if media:
         result["media"] = media[:4]
     return result
@@ -267,23 +285,100 @@ def normalized_posts(rows):
     return sorted(entries, key=lambda item: datetime.fromisoformat(item["activity"]), reverse=True)
 
 
-def has_full_embed(url):
+def public_embed_markup(url):
     query = urlencode({"url": url, "omit_script": "true", "dnt": "true"})
     try:
         data, _ = request_json("https://publish.x.com/oembed?" + query)
     except (OSError, ValueError):
-        return False
+        return ""
     html = data.get("html") if isinstance(data, dict) else None
-    return isinstance(html, str) and "twitter-tweet" in html and url.rsplit("/", 1)[-1] in html
+    if isinstance(html, str) and "twitter-tweet" in html and url.rsplit("/", 1)[-1] in html:
+        return html
+    return ""
+
+
+def has_full_embed(url):
+    return bool(public_embed_markup(url))
+
+
+def site_x_notes():
+    notes = json.loads((ROOT / "data/tweets.json").read_text(encoding="utf-8"))
+    return [
+        {"url": url, "date": item["date"], "note": item.get("content", ""),
+         "repost": (item.get("category") or "").casefold() == "repost", "manual": True}
+        for item in notes if item.get("status") != "draft"
+        if (url := x_post_url(item.get("media_url") or item.get("x_post_url")))
+    ]
 
 
 def previous_ids():
     shares = json.loads((ROOT / "data/shared-x-posts.json").read_text(encoding="utf-8"))
-    tweets = json.loads((ROOT / "data/tweets.json").read_text(encoding="utf-8"))
-    urls = [item["url"] for item in shares] + [
-        item.get("media_url") or item.get("x_post_url") for item in tweets if item.get("status") != "draft"
-    ]
-    return {url.rsplit("/", 1)[-1] for value in urls if (url := x_post_url(value))}
+    return {url.rsplit("/", 1)[-1] for item in shares + site_x_notes() if (url := x_post_url(item["url"]))}
+
+
+def needs_media_lookup(item):
+    if item.get("media_checked"):
+        return False
+    if item.get("media"):
+        return any(asset["kind"] != "photo" and not asset.get("video") for asset in item["media"])
+    return bool(re.search(r">\s*pic\.twitter\.com/", public_embed_markup(item["url"]), re.I))
+
+
+def collect_media(token):
+    reserve = scheduled_reserve(datetime.now(timezone.utc))
+    available = free_budget(token)
+    if available - reserve < 2:
+        print(f"Media lookup skipped to preserve {reserve} credits for scheduled syncs.")
+        return []
+
+    shares = json.loads((ROOT / "data/shared-x-posts.json").read_text(encoding="utf-8"))
+    existing = {item["url"].rsplit("/", 1)[-1]: item for item in site_x_notes() + shares}
+    newest_first = sorted(existing.values(), key=feed_timestamp, reverse=True)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        candidates = [item for item, take in zip(newest_first, pool.map(needs_media_lookup, newest_first)) if take]
+    print(f"Found {len(candidates)} public posts with possible attachments. "
+          f"{available} free credits available, {reserve} reserved for scheduled syncs.", flush=True)
+
+    updates = []
+    spent = checked = found = attempted = 0
+    retried = False
+    while attempted < len(candidates):
+        size = min(100, free_budget(token) - reserve - 1)
+        if size < 1:
+            break
+        batch = candidates[attempted:attempted + size]
+        urls = {item["url"].rsplit("/", 1)[-1]: item["url"] for item in batch}
+        query = urlencode({"ids": ",".join(urls)})
+        try:
+            response, headers = request_json(f"{API}/x/posts?{query}", token)
+        except WeirRequestError as exc:
+            if exc.status == 429 and exc.retry_after is not None and exc.retry_after <= 900 and not retried:
+                retried = True
+                print(f"Weir requested a {exc.retry_after}-second pause before the next media batch.", flush=True)
+                time.sleep(max(1, exc.retry_after) + 1)
+                continue
+            if not updates:
+                raise
+            print(f"Publishing media found before the provider stopped the lookup: {exc}", flush=True)
+            break
+        charged = headers.get("x-credits-charged", "")
+        if not charged.isdecimal() or not 1 <= int(charged) <= len(urls) + 1:
+            raise RuntimeError("Weir did not confirm the expected free charge for media.")
+        posts = response["data"]
+        if not isinstance(posts, list) or len(posts) > len(urls):
+            raise RuntimeError("Weir returned an unexpected media lookup response.")
+        attempted += len(batch)
+        spent += int(charged)
+        for post in posts:
+            if not isinstance(post, dict) or (post_id := post.get("id")) not in urls:
+                continue
+            meta = presentation_metadata(post)
+            checked += 1
+            found += bool(meta.get("media"))
+            updates.append({"url": urls[post_id], "media_checked": True, **meta})
+    print(f"Media lookup used {spent} free credits. Checked {checked} of {len(candidates)} candidates "
+          f"and found direct media for {found} posts. {len(candidates) - attempted} candidates remain unqueried.", flush=True)
+    return updates
 
 
 def feed_timestamp(entry):
@@ -292,10 +387,11 @@ def feed_timestamp(entry):
 
 
 def apply_embeds(entries):
-    seen = previous_ids()
     feed = ROOT / "data/shared-x-posts.json"
     existing = json.loads(feed.read_text(encoding="utf-8"))
     by_id = {item["url"].rsplit("/", 1)[-1]: item for item in existing}
+    notes = {item["url"].rsplit("/", 1)[-1]: item for item in site_x_notes()}
+    seen = set(by_id) | set(notes)
     additions = []
     updated = False
     for item in entries:
@@ -303,10 +399,15 @@ def apply_embeds(entries):
         if not url:
             continue
         post_id = url.rsplit("/", 1)[-1]
-        meta = {key: item[key] for key in ("avatar", "media") if item.get(key)}
+        meta = {key: item[key] for key in ("avatar", "media", "media_checked") if item.get(key)}
         if post_id in seen:
-            if post_id in by_id:
-                current = by_id[post_id]
+            current = by_id.get(post_id)
+            if current is None and post_id in notes and item.get("media_checked"):
+                current = {**notes[post_id], "url": url}
+                existing.append(current)
+                by_id[post_id] = current
+                updated = True
+            if current is not None:
                 for key, value in meta.items():
                     if current.get(key) != value:
                         current[key] = value
@@ -326,7 +427,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("collect", "apply"))
     parser.add_argument("batch", type=Path)
-    parser.add_argument("--backfill", action="store_true", help="Read older public timeline pages")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--backfill", action="store_true", help="Read older public timeline pages")
+    modes.add_argument("--hydrate-media", action="store_true", help="Fill media on public archived posts")
     args = parser.parse_args()
     try:
         if args.operation == "apply":
@@ -336,8 +439,8 @@ def main():
         token = os.environ.get("WEIR_X_API_KEY", "")
         if not re.fullmatch(r"weir_live_[A-Za-z0-9_-]+", token):
             raise RuntimeError("The scoped Weir Actions secret is missing.")
-        if args.backfill:
-            entries = collect_backfill(token)
+        if args.backfill or args.hydrate_media:
+            entries = collect_backfill(token) if args.backfill else collect_media(token)
             args.batch.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
             return
         rows, charged = collect_timeline(token)

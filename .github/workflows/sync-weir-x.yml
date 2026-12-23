@@ -14,6 +14,10 @@ on:
         description: Import older public posts and reposts within the free allowance
         type: boolean
         default: false
+      hydrate_media:
+        description: Find direct media for older posts while reserving credits for scheduled syncs
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,9 +37,11 @@ jobs:
         env:
           WEIR_X_API_KEY: ${{ secrets.WEIR_X_API_KEY }}
           BACKFILL: ${{ github.event_name == 'workflow_dispatch' && inputs.backfill }}
+          HYDRATE_MEDIA: ${{ github.event_name == 'workflow_dispatch' && inputs.hydrate_media }}
         run: |
           args=()
           if [[ "$BACKFILL" == true ]]; then args+=(--backfill); fi
+          if [[ "$HYDRATE_MEDIA" == true ]]; then args+=(--hydrate-media); fi
           python3 scripts/sync_weir_x.py collect "$RUNNER_TEMP/weir-embeds.json" "${args[@]}"
       - name: Publish verified embeds
         if: github.event_name == 'schedule' || !inputs.preview

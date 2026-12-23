@@ -214,15 +214,26 @@ html[data-theme="system"]:not(.system-dark) .site-paper {
     gap: .4rem;
     margin: .55rem 0;
 }
-.native-media img {
+.native-media :is(img, video) {
     display: block;
-    max-height: 24rem;
+    max-block-size: min(26rem, 60vh);
+    max-block-size: min(26rem, 60svh);
+    max-inline-size: 100%;
     width: 100%;
     object-fit: contain;
     background: var(--color-bg-secondary);
     border: 1px solid var(--paper-rule);
     border-radius: .4rem;
 }
+.site-paper--home .native-media {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: .45rem;
+}
+.site-paper--home .native-media :is(img, video) {
+    max-block-size: min(7.25rem, 15vh);
+    max-block-size: min(7.25rem, 15svh);
+}
+.native-media a { min-width: 0; }
 .site-paper--home .native-post { padding: .72rem 0; }
 .site-paper--home .native-post-copy {
     display: -webkit-box;

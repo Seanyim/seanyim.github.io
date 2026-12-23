@@ -127,9 +127,56 @@
         }
     }
 
+    function videoSource(value) {
+        const url = typeof value === 'string' && safeUrl(value);
+        return url && url.hostname === 'video.twimg.com' && url.pathname.toLowerCase().endsWith('.mp4')
+            ? url.href : '';
+    }
+
+    function imageLink(src, item, url) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const image = document.createElement('img');
+        image.src = src;
+        image.alt = item.kind === 'photo' ? label('Photo from the X post', '帖子照片')
+            : label('Video preview on X', '视频预览');
+        image.loading = 'lazy';
+        link.append(image);
+        return link;
+    }
+
+    function renderMedia(card, entry) {
+        const media = card.querySelector('[data-x-media]');
+        for (const item of entry.media.slice(0, compact ? 1 : 4)) {
+            const imageUrl = cdnImage(item?.src);
+            const clipUrl = videoSource(item?.video);
+            if (!clipUrl) {
+                if (imageUrl) media.append(imageLink(imageUrl, item, entry.url));
+                continue;
+            }
+            const video = document.createElement('video');
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = 'none';
+            if (imageUrl) video.poster = imageUrl;
+            video.setAttribute('aria-label', label('Video from the X post', 'X 帖子视频'));
+            video.addEventListener('error', () => {
+                if (imageUrl) video.replaceWith(imageLink(imageUrl, item, entry.url));
+                else video.remove();
+                media.hidden = !media.childElementCount;
+            }, {once: true});
+            video.src = clipUrl;
+            media.append(video);
+        }
+        media.hidden = !media.childElementCount;
+    }
+
     async function loadCard(card) {
         const entry = pending.get(card);
         if (!entry) return;
+        renderMedia(card, entry);
         const post = await getPost(entry);
         if (!card.isConnected) return;
         const copy = card.querySelector('[data-x-copy]');
@@ -139,33 +186,15 @@
             return;
         }
         identify(card, entry, post);
-        const actualDate = new Date(post.date);
+        const actualDate = new Date(post.date ? post.date + ' UTC' : NaN);
         if (entry.kind === 'post' && !Number.isNaN(actualDate.getTime())) {
             entry.displayDate = actualDate.toISOString();
         }
         entry.searchText = [post.name, post.handle, ...post.parts.map(part => part.text)].join(' ');
         delete card.dataset.copyState;
         copy.replaceChildren();
-        const media = card.querySelector('[data-x-media]');
-        if (!compact) {
-            for (const item of entry.media.slice(0, 4)) {
-                const imageUrl = cdnImage(item?.src);
-                if (!imageUrl) continue;
-                const link = document.createElement('a');
-                link.href = entry.url;
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
-                const image = document.createElement('img');
-                image.src = imageUrl;
-                image.alt = item.kind === 'photo' ? label('Photo from the X post', '帖子照片') :
-                    label('Video preview on X', '视频预览');
-                image.loading = 'lazy';
-                link.append(image);
-                media.append(link);
-            }
-            media.hidden = !media.childElementCount;
-        }
         for (const part of post.parts) {
+            if (!card.querySelector('[data-x-media]').hidden && /^pic[.]twitter[.]com\//i.test(part.text.trim())) continue;
             if (!part.url || compact) {
                 copy.append(part.text);
                 continue;
@@ -179,6 +208,7 @@
         }
         if (!entry.searchText.trim()) card.dataset.copyState = 'unavailable';
         localizeCard(card, entry);
+        copy.hidden = !copy.textContent.trim();
     }
 
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver(changes => {

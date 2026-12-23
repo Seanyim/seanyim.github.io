@@ -2,7 +2,7 @@
 {% block body_attributes %} class="site-paper site-paper--archive"{% endblock %}
 {% block title %}Tweets · {{ profile.name }}{% endblock %}
 {% block page_head %}
-<link rel="stylesheet" href="/assets/css/feed.css?v=1">
+<link rel="stylesheet" href="/assets/css/feed.css?v=2">
 {% endblock %}
 {% block content %}
 <section class="feed-archive" aria-labelledby="tweets-heading" data-shared-x data-owner-avatar="{{ profile.avatar_url | default('') }}">
@@ -35,5 +35,5 @@
     </div>
     {% include "native-x-card.html" %}
 </section>
-<script src="/assets/js/shared-x.js?v=2" defer></script>
+<script src="/assets/js/shared-x.js?v=3" defer></script>
 {% endblock %}
